@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo crop preview | Sebastian Becerra</title>
+  <meta name="description" content="Choose a photo to see four crops side by side. Move the focal point to keep your subject in frame and save the crop you like.">
+  <link rel="stylesheet" href="../tools.css">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script defer src="./crop.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Portfolio"><a href="../../#tools">← Portfolio tools</a></nav>
+  <h1>Photo crop preview</h1>
+  <p>Choose a photo to see four crops side by side. Move the focal point to keep your subject in frame and save the crop you like.</p>
+  <label for="photo">Choose a photo</label>
+  <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+  <p><small>JPEG, PNG or WebP. Up to 10 MiB and 24 megapixels. Your photo stays in this tab.</small></p>
+  <p id="notice" role="status"></p>
+  <section id="workspace" hidden aria-labelledby="focus-title">
+    <h2 id="focus-title">Focal point</h2>
+    <div class="fields">
+      <div><label for="horizontal">Left to right</label><input type="range" min="0" max="100" value="50" id="horizontal"></div>
+      <div><label for="vertical">Top to bottom</label><input type="range" min="0" max="100" value="50" id="vertical"></div>
+    </div>
+    <div class="previews" id="previews"></div>
+  </section>
+  <noscript>Turn on JavaScript to use this tool in your browser.</noscript>
+</main>
+</body>
+</html>
