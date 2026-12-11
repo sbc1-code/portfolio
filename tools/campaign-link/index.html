@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campaign link builder | Sebastian Becerra</title>
+  <meta name="description" content="Create a link for each place you share a page. Use a different source for your newsletter and your social posts.">
+  <link rel="stylesheet" href="../tools.css">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script defer src="./builder.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Portfolio"><a href="../../#tools">← Portfolio tools</a></nav>
+  <h1>Campaign link builder</h1>
+  <p>Create a link for each place you share a page. Use a different source for your newsletter and your social posts.</p>
+  <form id="builder">
+    <label for="destination">Page address</label><input id="destination" name="destination" inputmode="url" placeholder="https://example.com/shop" required>
+    <div class="fields">
+      <div><label for="source">Source</label><input id="source" name="source" placeholder="newsletter" required></div>
+      <div><label for="medium">Medium</label><input id="medium" name="medium" placeholder="email" required></div>
+    </div>
+    <label for="campaign">Campaign name</label><input id="campaign" name="campaign" placeholder="winter prints" required>
+    <details>
+      <summary>Optional tags</summary>
+      <label for="term">Search term</label><input id="term" name="term">
+      <label for="content">Content variation</label><input id="content" name="content">
+      <label for="campaign-id">Campaign ID</label><input id="campaign-id" name="id">
+    </details>
+    <label><input type="checkbox" name="normalize" checked> Use lowercase and turn spaces into dashes</label>
+    <div class="buttons"><button type="submit">Build link</button><button type="button" id="example" class="secondary">Try an example</button></div>
+  </form>
+  <section id="result" hidden aria-labelledby="result-label">
+    <h2 id="result-label">Your campaign link</h2>
+    <textarea id="url" aria-label="Campaign link" rows="3" readonly></textarea>
+    <div class="buttons"><button id="copy">Copy link</button><button class="secondary" id="save">Save in this browser</button></div>
+  </section>
+  <p id="notice" role="status"></p>
+  <section id="saved" hidden><h2>Saved links</h2><ul id="history" class="history"></ul></section>
+  <noscript>Turn on JavaScript to use this tool in your browser.</noscript>
+</main>
+</body>
+</html>
