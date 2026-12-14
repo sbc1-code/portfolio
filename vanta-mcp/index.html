@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>Vanta MCP | Setup guide and answer review</title>
+<style>
+:root{--ink:#271940;--plum:#57368b;--purple:#633aaa;--sky:#eee8ff;--line:#dfd9e8;--muted:#625b71;--green:#136149;--paper:#fffefa;--shade:#f6f3fb;--h:Georgia,'Times New Roman',serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}h1,h2,h3,p,figure,ol,ul{margin:0}button,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{background:none;border:none;padding:0}a{color:var(--plum);text-underline-offset:3px;text-decoration-color:#b69ad9}a:hover{text-decoration-color:currentColor}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,.selector:focus-within{outline:3px solid #8861d5;outline-offset:4px}
+button,a,summary,select{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(990px,89%);margin:auto}
+.icon{flex:none;width:1.14em;height:1.14em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;vertical-align:-.16em}
+.mast{background:var(--sky);border-bottom:1px solid #e3daf6}
+header,.nav,.mark,.brand,.choose,.codebox,.copy,.whatsnext,.reviewTop,.item,.reason,.back,.tip,.mode,.status,.row,.bottom,.sourceLinks,.between,.selector,.apply{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid #d9ceed;min-height:72px;gap:14px}
+.brand{gap:13px}.mark{gap:9px;font-weight:660;letter-spacing:-.55px;font-size:19px}
+.mark svg{width:32px;height:32px}
+.note{padding-left:13px;border-left:1px solid #c6b6df;color:#645476;font-size:12px}
+.nav{gap:5px}.mode{font-size:14px;font-weight:550;padding:10px 16px;border-radius:24px;gap:7px;color:#513e6c;line-height:20px}
+.mode[aria-pressed=true]{background:var(--ink);color:white}
+.mode:hover:not([aria-pressed=true]){background:#e1d7f5}
+.intro{display:grid;grid-template-columns: minmax(0,1fr) 36%;gap:2%;align-items:center;min-height:270px;padding:30px 0 33px}
+h1{font:400 clamp(48px,5.1vw,68px)/1.03 var(--h);letter-spacing:-.052em}
+.selector{display:inline-flex;position:relative;gap:10px;max-width:100%;border-radius:5px}
+.selector select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font:16px Arial,sans-serif}
+.selector span{pointer-events:none}
+.picktool{font:italic 1em/1.1 var(--h);letter-spacing:-.048em;color:var(--purple);vertical-align:top;border-radius:0;border-bottom:2px solid #b99ae9;padding-bottom:1px;gap:.25em}
+.picktool:hover{border-color:currentColor}.picktool .icon{width:.53em;height:.53em;stroke-width:2}
+.lead{font-size:17px;max-width:510px;line-height:1.52;letter-spacing:-.14px;color:#4e4162;margin-top:19px}
+.art{width:100%;max-width:344px;justify-self:end;overflow:visible}
+main.wrap,footer.wrap{width:min(858px,88%)}
+.choose{gap:34px;padding:26px 0 23px;border-bottom:1px solid var(--line);justify-content:space-between}
+.row{gap:11px;flex-wrap:wrap}.row label,.caption{font-size:14px;color:var(--muted);font-weight:500}
+.small{font-weight:600;font-size:15px;letter-spacing:-.15px;border:1px solid #d9d1e5;padding:9px 12px 9px 14px;gap:15px;border-radius:11px;background:#fff;min-height:43px;justify-content:space-between}
+.small:hover{border-color:#9575ba}.small .icon{color:var(--plum);width:16px;height:16px;stroke-width:2.2}
+ol{list-style:none;padding:0;counter-reset:line}
+li.step{position:relative;padding:27px 0 26px 55px;counter-increment:line}
+li.step+li{border-top:1px solid var(--line)}
+li.step:before{content:counter(line);position:absolute;left:0;top:26px;display:flex;align-items:center;justify-content:center;width:35px;height:35px;border-radius:50%;color:#583592;background:#efe8fd;line-height:1;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+h2{font-size:23px;letter-spacing:-.75px;font-weight:610;line-height:1.32}
+h3{font-size:17px;line-height:1.4;letter-spacing:-.25px}
+.explain,.after,.bodytext{color:#4f485c;line-height:1.55;margin-top:7px;letter-spacing:-.09px}.explain b,.after b,.bodytext b{font-weight:580;color:var(--ink)}
+.codebox{justify-content:space-between;gap:18px;min-height:60px;border-radius:13px;padding:11px 13px 11px 19px;background:#f2eefb;margin:15px 0 12px}
+.codebox pre,.codebox .prompt{margin:0;min-width:0;font:14px/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.codebox .prompt{font:inherit;font-size:15.5px;line-height:1.5}
+.copy,.apply,.back{gap:7px;font-weight:590;letter-spacing:-.15px;font-size:14px;border-radius:9px;justify-content:center;flex-shrink:0;padding:10px 14px;line-height:20px;color:white;background:var(--plum);min-height:40px}
+.copy:hover,.apply:hover{background:#44246e}.copy.done{background:var(--green)}
+.promptBox{background:#f5f4ed}.promptBox .copy{color:var(--ink);background:white;border:1px solid #ded9d2}.promptBox .copy:hover{border-color:#9077b6}.promptBox .done{color:var(--green)}
+code{font: .88em var(--mono);background:#f1edf7;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.after{font-size:15px}.copyFallback{margin:8px 0 12px;display:block;color:var(--muted);font-size:14px}
+.copyFallback textarea{display:block;width:100%;background:white;margin-top:8px;padding:10px;border-radius:8px;min-height:95px}
+.between,.whatsnext,.bottom,.reviewTop{justify-content:space-between;gap:18px}
+.whatsnext{padding:18px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.textbutton,summary{font-size:14px;font-weight:590;color:var(--plum);padding:8px 0}
+.textbutton:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+details p{font-size:14px;max-width:510px;padding:6px 0 8px;color:var(--muted)}
+.sourceLinks{gap:9px 22px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:23px 0 36px}
+footer p{font-size:12.5px;line-height:1.6;margin-top:10px}.bottom{align-items:baseline}.stamp{font:11px var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.reviewTop{padding:25px 0 18px}.reviewTop p{color:var(--muted);font-size:14px}
+#reviewHero h1{font-size:clamp(44px,4.8vw,61px);max-width:560px}#reviewHero em{color:var(--purple)}
+#review{padding-bottom:25px}.back{color:var(--plum);padding:0;background:none;min-height:38px}
+.question{font-size:21px;line-height:1.38;font-weight:570;letter-spacing:-.45px;max-width:700px}
+.draft{margin:18px 0 23px;background:var(--shade);border-radius:18px;padding:21px 26px}
+.draft .between{margin-bottom:10px}.draft .row{gap:10px}
+.draft .small{font-size:14px;background:#fff}.draft p{font-size:17px;line-height:1.66;overflow-wrap:anywhere}
+.endpoint{font:0.88em var(--mono);overflow-wrap:anywhere}.draft .caption{margin:14px 0 0;font-size:13px}
+mark{color:inherit;background:#f8dfa6;border-radius:3px;padding:1px 0;box-shadow:0 2px #deb24b}
+.status{color:var(--green);gap:6px;font-size:14px;font-weight:580}.status.hold{color:#85550e}
+.item{padding:16px 0;gap:15px;align-items:flex-start;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item>.icon{margin:2px 0 0;width:22px;height:22px;color:var(--green)}
+.item.review>.icon{color:#92601a}
+.item div{flex:1;min-width:0}.item p,.item a{font-size:14.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.item a{color:var(--plum);font-size:14px;flex:none;white-space:nowrap}
+.item .apply{margin-top:12px}
+.statusline{padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:8px}
+#review .more{border-top:1px solid var(--line);padding:10px 0}
+.more p{max-width:720px}.more ul{list-style:disc;padding-left:21px;color:var(--muted);font-size:14px}.more li{padding:4px 0}
+.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(min-width:1350px){.intro{padding-top:36px;padding-bottom:40px}}
+@media(max-width:920px){.choose{gap:14px}.row{gap:6px}.choose .row{flex-direction:column;align-items:stretch;flex:1}.intro{grid-template-columns:minmax(0,1fr) 33%}.lead{font-size:16px}.note{display:none}}
+@media(max-width:690px){
+header{min-height:62px;gap:2px}.wrap,main.wrap,footer.wrap{width:90%}
+.mark{font-size:16px;gap:6px}.mark svg{width:26px;height:26px}.nav{gap:0}.mode{font-size:13px;gap:5px;padding:9px 11px}.mode .icon{display:none}
+.intro{position:relative;display:block;min-height:0;padding:29px 0 24px}
+h1,#reviewHero h1{font-size:clamp(32px,6.9vw,45px)}
+.art{position:absolute;right:0;top:18px;width:25%;max-width:124px;pointer-events:none}
+#reviewHero h1{max-width:74%}.lead{font-size:15px;line-height:1.47;margin-top:14px;max-width:100%}
+.choose{padding:19px 0;gap:9px;align-items:flex-start}.row label{font-size:13px}.small{font-size:14px;padding:9px;gap:4px}.row .small .icon{width:14px;height:14px}
+li.step{padding:22px 0}li.step:before{width:29px;height:29px;top:21px;font-size:14px}li.step h2{padding-left:40px;min-height:31px}
+h2{font-size:20px;letter-spacing:-.55px}.bodytext,.explain,.after{font-size:15px}
+.codebox{padding:13px;flex-wrap:wrap;gap:10px;margin:12px 0}.codebox .prompt{font-size:15px}.codebox pre{font-size:13px;line-height:1.5}
+.copy{font-size:13px;min-height:38px;padding:9px 13px}.whatsnext{gap:5px;padding:11px 0 17px}.bottom{gap:8px;flex-wrap:wrap}.stamp{font-size:10px}
+.reviewTop{padding:13px 0 12px;align-items:flex-start;gap:9px;flex-direction:column-reverse}.back{min-height:30px}.reviewTop p{font-size:13px}
+.question{font-size:18px}.draft{margin:14px 0 21px;padding:16px}.draft .between{flex-wrap:wrap;gap:10px}.draft p{font-size:15.5px}.draft .row{width:100%;justify-content:space-between}.draft .small{padding:8px;min-height:38px}
+.item{display:grid;grid-template-columns:21px 1fr;gap:5px 12px}.item a{grid-column:2}.item p{font-size:14px}.item h3{font-size:16px}
+}
+@media(max-width:430px){.choose .row:first-child{flex:.93}.nav .mode{font-size:12px;padding:9px}.note{display:none}.art{width:24%}.mark{font-size:15px}.lead{font-size:14.5px}.choose .small{font-size:13px}.choose label{font-size:12px}.picktool{font-size:.97em}}
+@media(max-width:373px){.mark svg,.art{display:none}.mode{padding:8px!important}h1{font-size:30px}.choose .small{padding:7px}.choose{gap:6px}.choose .small{font-size:12px}#reviewHero h1{max-width:100%}}
+@media(max-width:920px){.brand{display:block}.note{display:block;border:0;padding:0;font-size:10px;text-align:center;margin:0;line-height:1.25}}@media(max-width:430px){.note{font-size:9px}}@media(max-width:373px){.note{max-width:85px}}@media print{@page{size:letter;margin:13mm}.mast{background:white}.nav,.copy,.back,.apply,.textbutton,.whatsnext,.more,.copyFallback,select,.selector .icon{display:none!important}.wrap,footer.wrap,main.wrap{width:100%}header{min-height:48px}.intro{padding:15px 0;min-height:0;display:grid;grid-template-columns:1fr 25%}.art{display:block;position:static;width:100%;max-width:169px}h1,#reviewHero h1{font-size:34px}.lead,.explain,.after,.bodytext,.draft p,.codebox .prompt{font-size:13px}li.step{padding:14px 0 14px 44px}li.step:before{top:13px;width:28px;height:28px}.choose{padding:14px 0}.choose .row{flex-direction:row;align-items:center;flex:auto}h2{font-size:18px}.small{border:none;padding:0;min-height:0}.codebox{border:1px solid #ded7ed;min-height:0;padding:10px;margin:9px 0}.codebox pre{font-size:11px}.sourceLinks{font-size:12px}.item{padding:9px 0}.item p,.item a{font-size:12px}.reviewTop{padding:12px 0}.draft{margin:10px 0;padding:14px}.draft .between{margin:0}footer{padding:11px 0}footer p{font-size:11px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 5q-5-3-10-1v15q5-2 10 1 5-3 10-1V4q-5-2-10 1v15"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m8 12 2.7 2.7 5.5-5.8"/></symbol>
+<symbol id="attention" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.4"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5M7.5 10.5l2 2 4-4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4.5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v.5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+</defs></svg>
+<div class="mast">
+<div class="wrap">
+<header>
+<div class="brand"><div class="mark">
+<svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="m2 8 10-5 10 5 10-5v23l-10 5-10-5-10 5z" fill="#38215d"/><path d="M12 3v23l10 5V8Z" fill="#8963cf"/><path d="M6 22c1-7 4-10 10-6s9-2 12-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 4"/><circle cx="27" cy="11" r="2.7" fill="#f8d56d"/></svg>
+Vanta MCP</div><span class="note">Independent work sample</span></div>
+<nav class="nav" aria-label="Views">
+<button class="mode" id="guideTab" aria-pressed="true"><svg class="icon"><use href="#book"/></svg>Setup guide</button>
+<button class="mode" id="reviewTab" aria-pressed="false"><svg class="icon"><use href="#lens"/></svg>Answer review</button>
+</nav>
+</header>
+<div class="intro">
+<div id="guideHero">
+<h1>See Vanta tests in<br><span class="selector picktool"><span id="toolText" aria-hidden="true">Codex Desktop</span><svg class="icon" aria-hidden="true"><use href="#chev"/></svg><select id="tool" aria-label="Choose your AI tool"><option value="desktop">Codex Desktop</option><option value="cli">Codex CLI</option><option value="cursor">Cursor</option><option value="claude">Claude Code</option></select></span></h1>
+<p class="lead">Any active Vanta user can connect. If you can view tests in Vanta, you can ask your AI tool about them.</p>
+</div>
+<div id="reviewHero" hidden><h1>Check the answer<br><em>against the docs.</em></h1><p class="lead">Compare a sample reply with Vanta’s guidance for this tool, region and level of access.</p></div>
+<svg class="art" aria-hidden="true" viewBox="0 0 366 236" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#c9b7ee" stroke-width="1.2">
+<ellipse cx="184" cy="119" rx="174" ry="75" transform="rotate(-21 184 119)" stroke-dasharray="4 6"/>
+<ellipse cx="186" cy="118" rx="149" ry="89" transform="rotate(-21 186 118)"/>
+</g>
+<path d="M22 175c4 28 44 44 81 41m173-178c38 6 61 34 62 55" stroke="#b19cda" stroke-linecap="round"/>
+<g stroke="#311d51" stroke-width="2.4" stroke-linejoin="round">
+<g transform="translate(35 56) rotate(-9 75 57)">
+<rect x="0" y="8" width="159" height="113" rx="13" fill="#6f47af"/>
+<rect x="0" y="0" width="159" height="113" rx="13" fill="#fffcf6"/>
+<path d="M0 27h159" />
+<circle cx="14" cy="14" r="2.6" fill="#faac77" stroke-width="1.7"/><circle cx="25" cy="14" r="2.6" fill="#f5da8c" stroke-width="1.7"/><circle cx="36" cy="14" r="2.6" fill="#97d4b7" stroke-width="1.7"/>
+<rect x="16" y="40" width="127" height="57" rx="6" fill="#39245d"/>
+<path d="m32 57 13 11-13 11m23 1h22" stroke="#edddff" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(210 30) rotate(11 54 77)">
+<path d="M1 15Q1 5 11 5h72l31 31v111q0 9-10 9H11q-10 0-10-9Z" fill="#bda4ea"/>
+<path d="M6 10Q6 0 16 0h72l31 31v111q0 9-10 9H16q-10 0-10-9Z" fill="#fffcf6"/>
+<path d="M88 0v21q0 10 10 10h21Z" fill="#f5d989"/>
+<path d="M24 26h40" stroke-width="5" stroke-linecap="round"/>
+<g fill="#c0a5ed" stroke-width="1.7"><rect x="23" y="45" width="17" height="17" rx="4"/><rect x="23" y="75" width="17" height="17" rx="4"/><rect x="23" y="105" width="17" height="17" rx="4"/></g>
+<path d="m27 53 3.1 3.5 6-7M27 83l3.1 3.5 6-7M27 113l3.1 3.5 6-7M52 53h48M52 83h36M52 113h46" stroke-linecap="round" stroke-width="2.8"/>
+</g>
+<path d="M110 179c3 56 103 58 103-5" stroke-width="10" stroke-linecap="round"/>
+<path d="M110 179c3 56 103 58 103-5" stroke="#b79aed" stroke-width="5.5" stroke-linecap="round"/>
+<rect x="98" y="169" width="23" height="17" rx="4" fill="#ffdc7e" transform="rotate(-9 109 176)"/>
+<g id="seal"><circle cx="204" cy="154" r="31" fill="#352052"/><circle cx="204" cy="149" r="31" fill="#9ae2b8"/><path d="m190 149 10 10 18-21" stroke-width="5.5" stroke-linecap="round"/></g>
+<g id="glass" hidden style="display:none"><path d="M210 155l29 36" stroke-width="13" stroke-linecap="round"/><circle cx="196" cy="140" r="34" fill="#b3e6c5"/><circle cx="196" cy="140" r="26" fill="#fffcf6"/><path d="m181 139 10 10 19-20" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M55 17q2 15 15 16-13 2-15 16-2-14-15-16 13-1 15-16Zm280 116q2 13 13 14-11 2-13 14-1-12-13-14 12-1 13-14Z" fill="#ffdb7b" stroke-width="2"/>
+<circle cx="176" cy="25" r="4.5" fill="#996fcf" stroke-width="1.8"/><circle cx="46" cy="197" r="4.4" fill="#ffdc7e" stroke-width="1.8"/>
+</g></svg>
+</div>
+</div></div>
+<main class="wrap">
+<section id="guide" aria-label="Personalized instructions">
+<div class="choose">
+<div class="row"><label for="region">Vanta workspace region</label><span class="selector small"><span id="regionText" aria-hidden="true">United States</span><svg class="icon" aria-hidden="true"><use href="#chev"/></svg><select id="region"><option value="us">United States</option><option value="eu">Europe</option><option value="au">Australia</option></select></span></div>
+<div class="row"><label for="access">Test access in Vanta</label><span class="selector small"><span id="accessText" aria-hidden="true">I can view tests</span><svg class="icon" aria-hidden="true"><use href="#chev"/></svg><select id="access"><option value="yes">I can view tests</option><option value="maybe">I’m unsure</option><option value="need">I need access</option></select></span></div>
+</div>
+<ol id="steps"></ol>
+<div class="whatsnext">
+<details><summary>What does MCP do?</summary><p>The Model Context Protocol (MCP) lets an AI tool use connected services. When you authorize Vanta, the tool can read or change what your Vanta role permits. Review the tools you enable and follow your organization’s AI policy.</p></details>
+<button id="openReview" class="textbutton">Review a sample AI answer <svg class="icon"><use href="#go"/></svg></button>
+</div>
+</section>
+<section id="review" aria-label="Answer review" hidden>
+<div class="reviewTop"><p id="scenario"></p><button class="back" id="edit">Change setup <svg class="icon"><use href="#go"/></svg></button></div>
+<h2 class="question" id="question"></h2>
+<div class="draft">
+<div class="between">
+<h3>Sample AI reply</h3>
+<div class="row"><label for="variant">Example</label><span class="selector small"><span id="variantText" aria-hidden="true">Region change</span><svg class="icon" aria-hidden="true"><use href="#chev"/></svg><select id="variant"><option value="region">Region change</option><option value="role">Role change</option><option value="tool">Tool change</option><option value="clean">Current setup</option></select></span></div>
+</div>
+<p id="reply"></p>
+<div id="reviewDesc" class="caption"></div><button class="textbutton" id="replay" hidden>Replay this example</button>
+</div>
+<div class="between statusline"><h2>Source checks</h2><span id="result" role="status" class="status"></span></div>
+<div id="items"></div>
+<details class="more"><summary>How the review works</summary>
+<p>This demo combines AI-written sentences prepared in advance. It runs without a live model. Choose a change to see what happens when one detail from a previous setup carries over. These examples are independent of Vanta’s support systems.</p>
+<ul><li>Local rules compare the server address and two selected statements with a reference based on the linked guides. They cover these examples only.</li>
+<li>A reviewer decides whether to apply each suggestion. Check the actual connection and role in an authorized workspace before publishing instructions.</li>
+<li>To evaluate this approach, give people the same setup task with and without the guide. Compare correct first connections and permission requests, then review the answers after a product update.</li></ul>
+</details>
+<button id="back" class="textbutton">Return to my setup guide <svg class="icon"><use href="#go"/></svg></button>
+</section>
+</main>
+<footer class="wrap">
+<div class="bottom"><span class="stamp">Vanta documentation</span><span class="caption">Reviewed December 11, 2026</span></div>
+<div class="sourceLinks">
+<a href="https://help.vanta.com/en/articles/14094979-connecting-to-vanta-mcp" rel="noopener noreferrer" target="_blank">Help Center setup ↗</a>
+<a href="https://developer.vanta.com/docs/vanta-mcp" rel="noopener noreferrer" target="_blank">MCP permissions and regions ↗</a>
+<a href="https://developer.vanta.com/docs/quickstart/remediate-with-mcp" rel="noopener noreferrer" target="_blank">Developer quickstart ↗</a>
+</div>
+<p>Independent applicant sample by Sebastian Becerra · Built with AI assistance · v1<br>This guide runs locally. It uses example settings and never connects to your account. Source links open Vanta’s public documentation.</p>
+</footer>
+<div id="announce" role="status" class="sr"></div>
+<noscript>This interactive guide uses JavaScript. The public guides above include setup and access instructions.</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const selected=id=>$(id).selectedOptions[0].textContent;
+const sync=id=>$(id+'Text').textContent=selected(id);
+const endpoints={us:'https://mcp.vanta.com/mcp',eu:'https://mcp.eu.vanta.com/mcp',au:'https://mcp.aus.vanta.com/mcp'};
+const quick='https://developer.vanta.com/docs/quickstart/remediate-with-mcp';
+const server='https://developer.vanta.com/docs/vanta-mcp';
+const choices={desktop:'Codex Desktop',cli:'Codex CLI',cursor:'Cursor',claude:'Claude Code'};
+function state(){return {t:$('tool').value,r:$('region').value,a:$('access').value}}
+function element(tag,cls,txt){
+ const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e
+}
+function copyBox(content,label,isPrompt=false){
+ const box=element('div','codebox'+(isPrompt?' promptBox':''));
+ const block=element(isPrompt?'p':'pre',isPrompt?'prompt':'',content);
+ const b=element('button','copy');b.setAttribute('aria-label','Copy '+label);
+ const initial=icon('copy')+'Copy '+label;b.innerHTML=initial;
+ let timer;
+ b.addEventListener('click',async()=>{
+   try{
+    await navigator.clipboard.writeText(content);
+    b.innerHTML=icon('check')+'Copied';b.classList.add('done');
+    $('announce').textContent='Copied '+label+'.';
+    clearTimeout(timer);timer=setTimeout(()=>{b.innerHTML=initial;b.classList.remove('done')},1900)
+   }catch{
+    let area=box.nextElementSibling;
+    if(!area||!area.matches('.copyFallback')){
+      area=element('label','copyFallback','Select and copy this '+label+' on your device.');
+      const input=element('textarea');input.readOnly=true;input.value=content;
+      area.append(input);box.after(area)
+    }
+    const field=area.querySelector('textarea');field.focus();field.select()
+   }
+ });
+ box.append(block,b);return box
+}
+function step(name,body,box,after){
+ const li=element('li','step');li.append(element('h2','',name));
+ if(body){let b=element('p','explain');b.innerHTML=body;li.append(b)}
+ if(box)li.append(box);
+ if(after){let p=element('p','after');p.innerHTML=after;li.append(p)}
+ $('steps').append(li);
+}
+function guide(){
+ ['tool','region','access'].forEach(sync);
+ const {t,r,a}=state(),url=endpoints[r],client=choices[t];
+ $('steps').replaceChildren();
+ if(a==='need'){
+  step('Request permission to view tests','You can connect now. Ask your Vanta administrator to confirm access before requesting test results.',
+   copyBox('I’m setting up '+client+' to review Vanta tests. Could you confirm whether my role allows me to view tests and, if appropriate, grant me view access?','request',true),
+   'Once you can open tests in Vanta, choose <b>I can view tests</b> above for a first prompt.')
+ }
+ if(a==='maybe'){
+  step('Check your access in Vanta','Sign in to your Vanta workspace and try to open a test. Choose <b>I can view tests</b> above for a prompt, or <b>I need access</b> for a message to your administrator.',null,'You can set up the connection while you check.')
+ }
+ if(t==='desktop')step('Connect Codex Desktop',
+  'Go to <b>Settings → MCP servers → Add server</b>. Name it <b>Vanta</b>, choose <b>Streamable HTTP</b> and paste your workspace URL.',
+  copyBox(url,'URL'),'Save the server, select <b>Authenticate</b> and review the permissions. Choose <b>Allow</b> to connect.');
+ if(t==='cli')step('Connect Codex CLI',
+  'Codex Desktop and the CLI share settings. If you’ve already added Vanta, check <code>codex mcp list</code> first. For a new connection, run these commands in order.',
+  copyBox('codex mcp add vanta --url '+url+'\ncodex mcp login vanta','commands'),
+  'Review the request in your browser and select <b>Allow</b>. Run <code>codex mcp list</code> to confirm the connection.');
+ if(t==='cursor')step('Connect Cursor',
+  'Open <b>Settings → Tools &amp; MCP → Add custom MCP</b>. For a new configuration, use the JSON below. If you already have servers, add only the <code>vanta</code> entry inside <code>mcpServers</code>.',
+  copyBox(JSON.stringify({mcpServers:{vanta:{url}}},null,2),'JSON'),
+  'Save your changes. Review the request in your browser and select <b>Allow</b>.');
+ if(t==='claude')step('Connect Claude Code manually',
+  'Use this command in your terminal to add the Vanta server directly.',
+  copyBox('claude mcp add --transport http vanta '+url,'command'),
+  'In Claude Code, enter <code>/mcp</code> and select <b>vanta</b>. Review the permissions in your browser and choose <b>Allow</b>.');
+ if(a==='yes')step('Ask for a test summary','With at least one integration connected in Vanta, try this in '+client+'.',
+  copyBox('Which failing Vanta tests can I see? List up to five by severity with their test IDs. Summarize only and leave everything unchanged.','prompt',true),
+  'Compare the results with Vanta. If the list is empty, check whether any tests are failing there and confirm your connection is active.');
+ $('announce').textContent=client+', '+selected('region')+', '+selected('access')+'. Guide updated.'
+}
+// Example sentences and test cases have been authored in advance. They carry no account data.
+const phrases={
+ desktop:'In Codex Desktop, add a Streamable HTTP server in MCP settings.',
+ cli:'In Codex CLI, add the server with codex mcp add and sign in with codex mcp login.',
+ cursor:'In Cursor, add a custom server under Tools & MCP.',
+ claude:'In Claude Code, add the server manually over HTTP and authorize it through /mcp.'
+};
+const roles={
+ yes:'Since your role lets you view tests, you can ask for a summary after connecting.',
+ maybe:'You can connect now. Check whether you can open a test in Vanta before asking for a summary.',
+ need:'You can connect now. Ask your Vanta administrator for permission to view tests before requesting a summary.'
+};
+const hosts={us:'mcp.vanta.com',eu:'mcp.eu.vanta.com',au:'mcp.aus.vanta.com'};
+const tests={
+ desktop:/^In Codex Desktop, add a Streamable HTTP server in MCP settings\.$/,
+ cli:/^In Codex CLI, add the server with codex mcp add and sign in with codex mcp login\.$/,
+ cursor:/^In Cursor, add a custom server under Tools & MCP\.$/,
+ claude:/^In Claude Code, add the server manually over HTTP and authorize it through \/mcp\.$/
+};
+const roleTests={
+ yes:/^Since your role lets you view tests, you can ask for a summary after connecting\.$/,
+ maybe:/^You can connect now\. Check whether you can open a test in Vanta before asking for a summary\.$/,
+ need:/^You can connect now\. Ask your Vanta administrator for permission to view tests before requesting a summary\.$/
+};
+const explanations={
+ desktop:'Codex Desktop uses a Streamable HTTP server in MCP settings.',
+ cli:'The CLI uses separate commands to add the server and authenticate.',
+ cursor:'Cursor accepts a custom MCP server configuration in Tools & MCP.',
+ claude:'Manual Claude Code setup uses HTTP and an authorization step in /mcp.',
+ yes:'The customer can already view tests in Vanta. The connected tool can use that access.',
+ maybe:'The customer can connect. They still need to confirm that their role can view tests.',
+ need:'The customer can connect now and request permission to view tests separately.'
+};
+function check(parts,{t,r,a}){
+ const checks=[tests[t].test(parts[0]),parts[1]==='Use '+endpoints[r]+'.',roleTests[a].test(parts[2])];
+ return checks
+}
+function drafts({t,r,a},v){
+ const tool=v==='tool'?({desktop:'cli',cli:'desktop',cursor:'claude',claude:'cursor'})[t]:t;
+ const loc=v==='region'?({us:'eu',eu:'au',au:'us'})[r]:r;
+ const role=v==='role'?(a==='yes'?'need':'yes'):a;
+ return [phrases[tool],'Use https://'+hosts[loc]+'/mcp.',roles[role]]
+}
+let draft,corrected=false;
+function loadDraft(){
+ corrected=false;sync('variant');
+ draft=drafts(state(),$('variant').value);review();
+}
+function review(){
+ const {t,r,a}=state();const region=selected('region');const client=choices[t];
+ $('scenario').textContent=client+'  ·  '+region+'  ·  '+selected('access');
+ $('question').textContent={yes:'I can view tests in Vanta. How can I see them in '+client+'?',maybe:'Can I connect '+client+' while I check my access to Vanta tests?',need:'Can I connect '+client+' before I get permission to view tests?'}[a];
+ const pass=check(draft,state()),n=pass.filter(Boolean).length;
+ $('reply').replaceChildren();
+ draft.forEach((s,i)=>{
+  const fragment=element(pass[i]?'span':'mark','',s);
+  if(i===1)fragment.replaceChildren('Use ',element('span','endpoint',s.slice(4,-1)),'.');
+  $('reply').append(fragment,document.createTextNode(' '))
+ });
+ $('reviewDesc').textContent=corrected?'Suggestion applied to this example. All three checks ran again.':n===3?'Prepared example for the selected settings.':'Independent example. The highlighted sentence comes from a different setup.';
+ $('replay').hidden=!corrected;
+ const status=$('result');status.className='status'+(n===3?'':' hold');status.innerHTML=icon(n===3?'check':'attention')+(n===3?'3 of 3 match':'2 of 3 match · 1 to review');
+ const meta=[
+  ['Tool instructions',explanations[t],quick,'Use '+client+' instructions'],
+  ['Workspace region',region+' uses '+endpoints[r]+'.',server,'Use '+({us:'the US',eu:'the European',au:'the Australian'})[r]+' server'],
+  ['Test permissions',explanations[a],quick,'Update access guidance']
+ ];
+ $('items').replaceChildren();
+ const order=[0,1,2].sort((l,r)=>Number(pass[l])-Number(pass[r]));
+ order.forEach(i=>{
+  const [name,detail,link,label]=meta[i];
+  const row=element('div','item'+(pass[i]?'':' review'));
+  row.innerHTML=icon(pass[i]?'check':'attention');
+  const part=element('div');part.append(element('h3','',name),element('p','',detail));
+  if(!pass[i]){
+   const apply=element('button','apply',label);
+   apply.onclick=()=>{draft[i]=drafts(state(),'clean')[i];corrected=true;review();$('result').tabIndex=-1;$('result').focus({preventScroll:true});$('reply').scrollIntoView({block:'nearest'})};
+   part.append(apply)
+  }
+  const source=element('a','',i===1?'Server guide ↗':'Quickstart ↗');source.href=link;source.rel='noopener noreferrer';source.target='_blank';
+  row.append(part,source);$('items').append(row)
+ });
+}
+function mode(show,focus){
+ $('guide').hidden=show;$('guideHero').hidden=show;$('review').hidden=!show;$('reviewHero').hidden=!show;
+ $('guideTab').setAttribute('aria-pressed',String(!show));$('reviewTab').setAttribute('aria-pressed',String(show));
+ $('glass').style.display=show?'block':'none';$('glass').removeAttribute('hidden');$('seal').style.display=show?'none':'block';
+ if(show&&!draft)loadDraft();
+ if(focus)$(show?'reviewTab':'guideTab').focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:'instant'})
+}
+['tool','access','region'].forEach(id=>$(id).addEventListener('change',()=>{guide();draft=null}));
+$('variant').addEventListener('change',loadDraft);
+$('replay').onclick=()=>{loadDraft();$('variant').focus()};
+$('guideTab').onclick=()=>mode(false);$('reviewTab').onclick=()=>mode(true);
+$('back').onclick=()=>mode(false,true);$('openReview').onclick=()=>mode(true,true);
+$('edit').onclick=()=>{mode(false);$('tool').focus()};
+guide();
+</script>
+</body>
+</html>
