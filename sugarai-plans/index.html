@@ -51,11 +51,11 @@ details{color:var(--ink)}summary{cursor:pointer;width:fit-content;min-height:36p
 .method h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}.method p{color:var(--leaf)}
 .credits{font-size:13px;line-height:1.5;max-width:66ch;color:var(--leaf)}.links{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0 8px}
 @media(max-width:880px){
- body{font-size:16px}main,.wrap{width:92%}.intro>svg{width:29%}.intro p{max-width:44ch}.choices label{font-size:15px;padding:12px}.choices{grid-template-columns:auto 1fr 1fr}
+ body{font-size:16px}main,.wrap{width:92%}.intro>svg{width:29%}.intro p{max-width:44ch}.choices label{font-size:15px;padding:12px;text-wrap:balance}.choices{grid-template-columns:auto 1fr 1fr}
  .plan h2{font-size:27px}.money{font-size:15px}.plan,.aside{padding:20px}.wrap,nav{gap:16px}.signature{max-width:22ch}
 }
 @media(max-width:690px){
- main,.wrap{width:90%}.wrap{padding:12px 0;gap:12px;font-size:13px}.signature{max-width:19ch}.signature b{display:block}
+ main,.wrap{width:90%}.wrap{padding:12px 0;gap:12px;font-size:13px}.signature{max-width:23ch}.signature b{display:block}
  nav{gap:13px}nav .cta{font-size:14px;padding:9px 12px}nav a{gap:5px}
  .intro{padding:27px 0 18px}.intro h1{font-size:clamp(34px,8.8vw,46px);max-width:71%;letter-spacing:-.052em;text-wrap:balance;margin:10px 0 14px}
  .intro>svg{width:32%;position:absolute;right:-1%;top:53px}.intro p{font-size:15px;max-width:none}
@@ -69,10 +69,16 @@ details{color:var(--ink)}summary{cursor:pointer;width:fit-content;min-height:36p
  .wrap{align-items:center;gap:8px;flex-wrap:wrap}.signature{max-width:21ch}.wrap nav{gap:10px;flex-wrap:wrap}.wrap nav .cta{padding:9px 10px}.intro>svg{width:33%;top:56px}
  .choices label{font-size:14px}.after a{display:inline-flex;align-items:center;min-height:44px}.after{gap:0;margin:10px 0 15px}
 }
+@media(min-width:356px) and (max-width:405px){
+ .wrap{padding:9px 0;gap:4px}.signature{max-width:none}.signature b{display:inline}
+ .wrap nav{width:100%;justify-content:space-between}.intro{padding-top:19px}.intro>svg{top:44px}
+ .choices label{padding-inline:6px;text-wrap:balance}
+}
 @media(max-width:355px){
  .intro h1{font-size:32px;max-width:100%;padding-right:0}.intro>svg{display:none}.wrap{flex-wrap:wrap;gap:5px}.signature{max-width:none}.signature b{display:inline}.wrap nav{width:100%;justify-content:space-between}.choices label{font-size:14px}.plan,.aside{padding:17px}.choices{grid-template-columns:1fr}.eyebrow{font-size:11px}
 }
 @supports not selector(:has(*)){.choices{display:none}.intro p{display:none}}
+.choices input:focus-visible+label{outline-offset:2px}
 @media(forced-colors:active){.choices input:checked+label{border:3px solid Highlight;text-decoration:underline}.choices input:focus-visible+label{outline:3px solid Highlight}}
 @media print{
  @page{size:letter;margin:16mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:11pt}nav,.choices,.more,.before,details,.after a{display:none!important}
