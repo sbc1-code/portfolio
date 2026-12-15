@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;form-action 'none';base-uri 'none'">
+<title>Where’s my referral? | Sebastian Becerra</title>
+<style>
+:root{--ink:#192e35;--bg:#f9f9f6;--sand:#edeae3;--dim:#4b5d61;--gray:#526267;--line:#cdd5d2;--a:#00685d;--a2:#d7efe6;--warm:#913e16;--mint:#c9f7d5;--on:#fcfffe;--paper:#fff;--mono:ui-monospace,Menlo,Consolas,monospace;--body:Archivo,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);margin:0;-webkit-font-smoothing:antialiased}
+main,header,footer{max-width:1208px;margin:auto;width:92%}button,a,summary{touch-action:manipulation;cursor:pointer}button{font:inherit;color:var(--ink);background:transparent;border:0;padding:0}button:disabled{cursor:default;opacity:.47}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8351bd;outline-offset:4px}a{color:var(--a);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.11;letter-spacing:-.034em}h1{font-size:clamp(34px,4.1vw,55px);font-weight:560;letter-spacing:-.049em}h2{font-size:25px;font-weight:560}h3{font-size:19px}
+p{max-width:74ch}button,a{font-weight:550}header,footer,.row,.links,.brand,.bt,.lab{display:flex;align-items:center;gap:14px}header,footer,.row{justify-content:space-between}header{border-bottom:1px solid var(--line);height:62px}footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim);padding:18px 0 40px;flex-wrap:wrap;margin-top:24px}
+.brand{letter-spacing:-.03em;font-size:18px;font-weight:650;gap:10px}.brand span{font-size:14px;letter-spacing:0;font-weight:450;color:var(--dim);padding-left:14px;border-left:1px solid #abbab8}
+.ico{width:18px;height:18px;flex-shrink:0;vertical-align:-3px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.links button,.txt{font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:36px}.links{gap:22px}.txt:hover,.links button:hover:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+.head{padding:24px 0 21px}.head p{max-width:none;color:var(--dim);margin:12px 0 0;font-size:17px}.lab,.micro{font:600 11px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--a)}.lab{margin:0 0 11px;gap:10px}.lab:before{content:"";width:8px;height:8px;background:var(--a);border-radius:50%}
+#map{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.maphead{padding:12px 21px 9px}.maphead h2{font-size:17px;letter-spacing:-.015em;font-weight:600}
+#diagram{display:block;width:100%;height:auto}
+.legend{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--dim)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:100%;background:var(--a)}.legend .now{background:#f1ad68;border:2px solid #8c4610}.legend .future{border:1.6px solid #758985;background:#fff}
+.work{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(24px,4vw,60px);padding-top:18px;align-items:start}
+#entry h2{margin:3px 0 7px}#entry p,.desc{color:var(--dim);font-size:15px}.act{margin-top:15px;display:grid;gap:8px}
+.bt{justify-content:space-between;text-align:left;background:white;border:1px solid #91a8a3;padding:12px 16px;border-radius:9px;font-weight:550;font-size:15px;min-height:47px;line-height:1.28}
+.bt:hover{background:#edf6f2}.bt.main{background:var(--ink);border-color:var(--ink);color:white}.bt.main:hover{background:var(--a)}.bt:active{transform:translateY(1px)}.mini{font-size:14px;padding:9px 13px;min-height:38px;gap:9px;justify-content:center}
+#handoff{background:#e1f1eb;padding:20px 24px 19px;border-radius:13px}
+#handoff .micro{margin-bottom:7px}#handoff h2{font-size:22px}#handoff p{margin:6px 0 13px;font-size:15px}.say{border-top:1px solid #aac9bd;padding-top:13px;margin-top:12px}#handoff blockquote{margin:0 0 15px;font-size:17px;line-height:1.38;letter-spacing:-.014em}#handoff .txt{color:#035b51}
+#trail{margin:2px 0 14px;font-size:14px}summary{font-weight:600;font-size:14px;padding:8px 0;max-width:max-content}
+ol{padding-left:22px;margin:6px 0 10px}li{margin:7px 0;padding-left:4px}li::marker{color:var(--a)}
+#lower{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:20px 0 0;border-top:1px solid var(--line)}#lower p{font-size:15px;color:var(--dim);margin:9px 0}#lower .txt{color:var(--a)}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#mobilemap{display:none}
+dialog{border:0;padding:0;color:var(--ink);background:white;border-radius:16px;width:min(620px,94vw);max-height:86dvh}dialog::backdrop{background:rgba(17,38,45,.49)}.cap{background:#fff;position:sticky;top:0;padding:18px 24px;border-bottom:1px solid var(--line)}.cap button{width:36px;height:36px;padding:6px}#inside{padding:21px 24px 27px;font-size:15px}#inside h3{font-size:18px;margin:23px 0 6px}#inside p{margin:6px 0 10px}#inside .bt{margin:20px 0 6px}#inside .callout{background:var(--sand);padding:14px 18px;border-radius:8px;margin-bottom:16px}#inside a{display:inline-block;margin:4px 12px 3px 0}.flag{color:var(--warm)}.small{font-size:13px;color:var(--gray)}.line{border-bottom:1px solid var(--line);margin:16px 0}#status{font-size:13px;margin-top:9px}
+@media(max-width:980px){main,header,footer{width:94%}.work{gap:22px}.head{padding:23px 0 20px}.brand span{display:none}}
+@media(max-width:780px){main,header,footer{width:calc(100% - 32px)}.work,#lower{grid-template-columns:1fr;gap:15px}.brand{font-size:16px;gap:5px}.brand>svg{width:24px}.links{gap:13px}.links button{font-size:13px}.links button span{display:none}header{height:55px}.lab,.micro{font-size:10px}.head{padding:23px 0 18px}.head p{font-size:15px;margin-top:8px}h1{font-size:clamp(30px,7.6vw,39px)}h2{font-size:23px}#diagram,.legend{display:none}#mobilemap{display:block;padding:0 15px 12px}.maphead{padding:9px 15px 4px}.maphead h2{font-size:15px}.miniline{display:flex;gap:4px;margin-top:6px;margin-bottom:11px}.miniline span{display:block;flex:1;background:#dfe7e3;height:5px;border-radius:4px}.miniline .past{background:var(--a)}.miniline .cur{background:#aa4c0a}.mtext{font-size:14px;color:var(--dim)}.mtext b{color:var(--ink)}.work{padding-top:17px}#handoff{padding:18px}.act{margin-top:12px}#trail{margin:9px 0 0}#lower{margin-top:15px}.cap,#inside{padding:16px}.head .lab{gap:7px}.head .lab:before{display:none}.bt{font-size:14px}.links .ico{height:20px;width:20px}.maphead .txt{font-size:13px}footer{font-size:12px;gap:6px}.maphead>.row{gap:6px}#handoff blockquote{font-size:16px}}
+@media print{body{background:white!important}dialog[open]{position:static;width:auto;max-height:none;height:auto;overflow:visible;border:none;display:block}.cap{position:static}button,.links,.act,.bt,.txt,#status{display:none!important}#inside{font-size:11pt}#inside h3{break-after:avoid}}
+#printout{display:none}
+#entry .pick{color:var(--dim);letter-spacing:.1em;font-size:10.7px}
+#entry .act{margin-top:13px;gap:7px}.bt{padding-top:10px;padding-bottom:10px}
+.openline{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff2dd;color:#693907;padding:9px 20px;border-top:1px solid #e0cab1;font-size:14px}
+.openline.done{background:#e1f1eb;color:#064d3e;border-color:#c4ddd4}
+#more>.txt{color:var(--a);font-size:14px;text-align:left}#more .small{display:block;margin-top:10px}
+#point:focus{outline:0}.lab{margin-bottom:8px}.head p{margin-top:8px}
+#entry .row button:disabled{opacity:1;color:#637473}
+#handoff>.row{flex-wrap:wrap;gap:10px}#handoff .bt{font-size:14px}
+#trail[open] li{padding:0 0 6px}
+#trail[open]{margin-bottom:12px}
+#entry p{line-height:1.4}
+.maphead{padding-bottom:5px}
+#graph{overflow:hidden}
+@media(max-width:780px){.openline{align-items:flex-start;flex-direction:column;padding:14px}.openline button{width:100%}.act{gap:9px}#entry h2{font-size:22px}.brand{font-size:15px}.head .lab{font-size:9.8px;letter-spacing:.025em}.head p{font-size:14px}.head{padding:18px 0 15px}#entry .bt{min-height:43px}#more>.txt{font-size:13px}#handoff .bt{padding-left:12px;padding-right:12px}.cap h2{font-size:22px}.maphead h2{font-size:15px}#handoff{padding:17px}#trail summary{font-size:13px}}
+@media(max-width:365px){.links{gap:9px}.brand{font-size:14px}.maphead{gap:5px}.maphead h2{font-size:13px}.maphead .txt{font-size:12px}.head .lab{font-size:9px}.bt{font-size:13.5px}.bt.main{padding-left:12px}.head h1{font-size:28px}#handoff .txt{font-size:13px}.brand>svg{width:20px}}
+@page{size:letter;margin:.48in}
+@media print{
+ html,body{color:#152d34!important;background:white!important;margin:0!important;padding:0!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;overflow:visible!important}
+ body>header,body>footer,body>main,body>dialog,body>dialog[open],dialog[open]::backdrop{display:none!important}
+ #printout{display:block!important;width:100%;font-size:10pt;line-height:1.32}
+ #printout h1{font-size:24pt;letter-spacing:-.035em;margin:8pt 0 5pt}
+ #printout p{max-width:none;margin:3pt 0}
+ #printout .sub{border-bottom:1px solid var(--line);padding-bottom:6pt;margin-bottom:7pt}
+ #printout .cols{display:grid;grid-template-columns:1fr 1fr;gap:19pt}
+ #printout h3{font-size:12pt;margin:10pt 0 4pt;color:var(--a)}
+ #printout .route svg{width:100%;display:block;height:auto}
+ #printout .route{padding:0;border-bottom:1px solid var(--line)}
+ #printout .label{font:600 8pt var(--mono);letter-spacing:.06em;color:var(--a)}
+ #printout .quote{font-size:11.3pt;padding:10pt;background:#e1f1eb;margin:8pt 0}
+ #printout li{font-size:9.2pt;line-height:1.23;margin:3.6pt 0}
+ #printout ol{padding-left:15pt}#printout a{font-size:9pt}
+ #printout .base{margin-top:11pt;padding-top:7pt;border-top:1px solid var(--line);font-size:8.5pt;color:var(--dim)}
+}
+.vertical{list-style:none;margin:15px 0 10px;padding:0}.vertical li{position:relative;display:grid;gap:4px;grid-template-columns:1fr 1.3fr .8fr;align-items:center;font-size:14px;margin:0;padding:9px 0 9px 23px}.vertical li:before{content:"";position:absolute;left:0;top:calc(50% - 5px);width:10px;height:10px;border:1px solid #68827b;border-radius:50%;background:#fff;z-index:1}.vertical li:not(:last-child):after{content:"";position:absolute;top:50%;height:100%;left:5px;border-left:2px solid #c6d3d0}.vertical .t1:before{background:var(--a);border-color:var(--a)}.vertical .t2:before{background:#f1ad68;border-color:#8c4610}.vertical small{text-align:right;color:var(--dim)}.vertical span{color:var(--dim)}.vertical .t2 b,.vertical .t2 small{color:var(--warm)}@media(max-width:470px){.vertical li{font-size:13px;grid-template-columns:1.1fr 1.25fr .65fr}.vertical small{font-size:11px}.openline .bt{min-height:42px}.openline.done{line-height:1.3}.maphead{padding-top:4px}.head{padding-top:16px}.mtext{font-size:13.5px}.bt{font-weight:570}}
+@media print{#printout .base a{margin-right:4pt}#printout .cols{line-height:1.32}#printout .quote{font-size:10.9pt}#printout .base{font-size:8.5pt}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1zM12 6v14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+</defs></svg>
+<header><div class="brand"><svg width="30" height="31" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="#00685d" stroke-width="3" d="M4 8h9a5 5 0 0 1 5 5v6a5 5 0 0 0 5 5h5M4 24h6q3 0 5-3l6-10q2-3 6-3"/><g fill="#192e35"><circle r="3.6" cx="4" cy="8"/><circle r="3.6" cx="28" cy="24"/></g></svg>Member Services<span>Independent study</span></div>
+<nav class="links"><button data-x="sources" aria-label="Sources and method"><svg class="ico"><use href="#book"/></svg>Sources</button><button aria-label="Reset case" data-x="reset"><svg class="ico"><use href="#reset"/></svg><span>Reset</span></button></nav></header>
+<main><section class="head"><div class="lab">OneImaging &nbsp;/&nbsp; Member journey &nbsp;·&nbsp; Fictional case</div><h1>“My doctor sent it. Where’s my referral?”</h1><p>Choose what happens next. The map, member reply and handoff update together.</p></section>
+<section id="map" aria-label="Member journey"><div class="row maphead"><h2>Referral to confirmation</h2><div class="row"><div class="legend"><span><i></i>Recorded</span><span><i class="now"></i>Now</span><span><i class="future"></i>Ahead</span></div><button class="txt" data-x="full">Full map <svg class="ico"><use href="#arrow"/></svg></button></div></div>
+<div id="graph"></div><div id="follow"></div></section>
+<div class="work"><div><section id="entry"></section><div id="more"></div><details id="trail"><summary id="count"></summary><ol id="log"></ol></details></div><section id="handoff"></section></div>
+<section id="lower"><div><h3>What should Product investigate?</h3><p id="signal"></p><button class="txt" data-x="product">View Product brief <svg class="ico"><use href="#arrow"/></svg></button></div><div><h3>What keeps the answer accurate?</h3><p>Check the source, the next owner and what a person or an AI assistant can safely say at this step.</p><button class="txt" data-x="knowledge">Review the guidance <svg class="ico"><use href="#arrow"/></svg></button></div></section>
+<div id="live" role="status" class="sr"></div></main>
+<footer><span>Independent work sample by <b>Sebastian Becerra</b> · AI-assisted</span><span>Fictional events only. No account access or real bookings.</span></footer>
+<dialog id="modal" aria-labelledby="title"><div class="row cap"><h2 id="title"></h2><button data-x="close" aria-label="Close dialog"><svg class="ico"><use href="#close"/></svg></button></div><div id="inside"></div></dialog>
+<section id="printout"></section><script>
+'use strict';
+const $=id=>document.getElementById(id),icon=k=>'<svg aria-hidden="true" class="ico"><use href="#'+k+'"/></svg>',bt=(k,s,main=false,ic='arrow')=>'<button class="bt '+(main?'main':'')+'" data-x="'+k+'">'+s+icon(ic)+'</button>';
+const cases={
+missing:['Referral missing','The member calls after checking the Referrals tab. The office reports sending the order, but the member can’t see it.','Member Services','Verify receipt or help coordinate a resend. The empty tab alone cannot tell us whether the order arrived.','I can help check with your doctor’s office. You can also ask them to resend the referral.','Confirm whether the order arrived.',1,1],
+checking:['Receipt unverified','Member Services could not verify receipt. The destination still needs checking.','Member Services','Coordinate with the referring office. Verify where it was sent before asking for a new copy.','I can help your doctor’s office check where the order went. We can also ask for another copy if needed.','Verify receipt or ask the office to confirm the destination.',1,2],
+resend:['Resend requested','The member asked the referring office for another copy.','Referring office','Confirm the destination and transmission. Member Services remains available to help.','Your office has been asked to resend the referral. We still need to check whether it arrives.','Get a transmission update or ask Member Services to verify receipt.',1,0],
+resent:['Resent by office','The office reports a second transmission. Receipt is still unknown.','Member Services','Check for receipt before requesting another copy.','Your office says it resent the referral. I’ll check whether it reached us.','Confirm receipt or coordinate with the referring office.',1,0],
+received:['Received, still hidden','In this example, Member Services verified receipt. The referral still doesn’t appear in the account.','Member Services','Investigate account visibility and ask whether assisted scheduling is possible. Avoid a duplicate resend.','We received your referral. I’ll check why you can’t see it and whether we can help you book by phone.','Verify online access or confirm that a navigator can proceed.',2,2],
+ready:['Ready to request','The member can now see the referral and request an appointment.','Member','Choose a center and share availability, or ask a care navigator for help.','Your referral is available. You can request a time online or call for scheduling help.','Record an online or assisted scheduling request.',3,1],
+assisted:['Assisted booking available','A navigator has confirmed they can help with the request while the account issue stays open.','Care navigator','Collect availability. Keep the account issue with Member Services.','A navigator can help request a time while we follow up on your account.','Record the assisted request and keep the visibility issue open.',3,2],
+requested:['Time requested','The member selected a center and submitted availability. No time has been confirmed.','Member Services','Check the scheduling response. Preserve the phone route if the member needs help sooner.','We have your request. We’ll send the appointment details by text and email once a time is set.','Wait for a confirmed time and a notice to the member.',4,3],
+byphone:['Time requested by phone','A care navigator submitted the member’s availability. No time has been confirmed.','Member Services','Follow up with scheduling and confirm the details with the member.','Your navigator has submitted your request. We’ll send the details once a time is set.','Verify the scheduled time and notice to the member.',4,3],
+scheduled:['Time confirmed','Scheduling set a time and sent the appointment details. Payment is still unverified.','Member','Review the appointment details and follow the payment instructions to secure the appointment.','Your time is confirmed. Please check your appointment details and complete the required payment to secure it.','Verify that the appointment is secured before closing the booking task.',5,3],
+secured:['Booking secured','The member received confirmation and the required payment is recorded in this example.','Member Services','Close the booking task. Review any outstanding access issue separately.','Your appointment is secured. You can review the details in your confirmation message.','Confirm that no linked issue was lost at handoff.',6,1]
+};
+const moves={
+missing:[['received','Team verifies receipt, still hidden online'],['checking','Team cannot verify receipt'],['resend','Member asks the office to resend'],['ready','Referral appears, ready to book']],
+checking:[['resend','Member asks the office to resend'],['received','Receipt verified, still hidden online'],['ready','Referral appears, ready to book']],
+resend:[['resent','Office confirms it resent the order'],['received','Receipt verified, still hidden online'],['ready','Referral appears and booking is available']],
+resent:[['received','Receipt verified, still missing online'],['ready','Referral appears and booking is available']],
+received:[['ready','Member can now request online'],['assisted','Navigator confirms they can proceed']],
+ready:[['requested','Member submits a request online'],['byphone','Navigator submits a request by phone']],
+assisted:[['byphone','Navigator submits the request']],
+requested:[['scheduled','Time set and confirmation sent']],byphone:[['scheduled','Time set and confirmation sent']],
+scheduled:[['secured','Required payment confirmed']],secured:[]};
+let log=['missing'],last;
+const side=x=>x==='repeat'||x==='fixed'||x==='waiting';
+const labels=['Sent','Missing','Received','Ready','Requested','Time set','Secured'],lanes=['Doctor’s office','Member','Member Services','Scheduling'];
+function state(){
+ let s=log.filter(x=>!side(x)).at(-1),a=cases[s].slice(),fixed=log.includes('fixed'),open=log.includes('assisted')&&!fixed,repeat=log.includes('repeat');
+ if(a[6]===4&&log.includes('waiting')){
+ a[0]='Still waiting for a time';a[1]='The member called back. The request is open and there’s no confirmed time yet.';a[2]='Member Services';a[3]='Check the existing request with scheduling. Agree on the next update with the member before ending the call.';a[4]='I’ll check your existing request with scheduling. Let’s agree on how you’d like to receive the next update.';a[5]='Confirm a time and verify the member was notified.'
+ }
+ if(s==='secured'){
+  if(open){a[3]='The booking is secured. Keep the access issue assigned until the member can see the referral.';a[4]='Your appointment is secured. We still need to follow up on why your referral isn’t showing.';a[5]='Verify that the member can see the referral before closing the access issue.'}
+  else {a[3]='The booking is secured. There are no outstanding issues in this example.';a[5]='Close the case and retain the outcome for review.'}
+ }
+ if(fixed&&s==='assisted'){a[3]='Collect availability. The member can now see the referral.';a[4]='Your referral is now visible. A navigator can still help you request a time.'}
+ if(s==='resent'&&log.includes('checking'))a[3]='Check receipt with the referring office before requesting anything else.';
+ 
+ return {s,a,open,repeat,fixed,hidden:log.includes('received'),stage:a[6],extra:open&&s!=='secured'&&s!=='assisted'?' Member Services still owns the access issue.':fixed&&s!=='assisted'?' Account access has been restored.':''}
+}
+
+function pathData(){
+ let {a,stage,open}=state(),nodes=[{x:180,y:26,l:'Sent¹',r:0,done:1}];
+ const names={missing:'Missing',checking:'Unverified',resend:'Resend',resent:'Resent¹',received:'Received',ready:'Ready',assisted:'Call route',requested:'Requested',byphone:'Requested',scheduled:'Time set',secured:'Secured'};
+ let actual=log.filter(x=>!side(x)),all=[...actual];
+ for(let i=stage+1;i<=6;i++)all.push(['','', 'received','ready',log.includes('assisted')?'byphone':'requested','scheduled','secured'][i]);
+ const city=all.map((v,i)=>{let r=cases[v][7];return {x:180+(i+1)*874/all.length,y:26+49*r,l:names[v],r,done:i<actual.length-1?1:i===actual.length-1?2:0}});
+ return nodes.concat(city)
+}
+function map(){
+ const points=pathData();let svg='<svg id="diagram" role="img" aria-label="Illustrative journey. The current stage is '+state().a[0]+'. Select Full map for a text alternative." viewBox="0 0 1140 208">';
+ lanes.forEach((s,i)=>{let y=26+49*i;svg+='<path d="M20 '+(y-23)+'H1120" stroke="#e2e7e4"/><text x="20" y="'+(y+5)+'" fill="#465c61" font-size="13">'+s+'</text>'});
+ points.forEach(({x,y,done},i)=>{if(!i)return;let u=points[i-1],v=(u.x+x)/2;svg+='<path d="M'+u.x+' '+u.y+' C'+v+' '+u.y+' '+v+' '+y+' '+x+' '+y+'" stroke="'+(done?'#007567':'#91a7a1')+'" stroke-width="'+(done?3.5:2)+'" fill="none" '+(done?'':'stroke-dasharray="5 5"')+'/>'});
+ points.forEach(({x,y,done,l},i)=>{let w=l.length*6.9+18;svg+='<g transform="translate('+x+','+y+')"><rect rx="13" x="'+(-w/2)+'" y="-13" width="'+w+'" height="26" fill="'+(done===1?'#00685d':done===2?'#ffe1bd':'#fff')+'" stroke="'+(done===1?'#00685d':done===2?'#ac5b19':'#a8bab5')+'"/><text y="4.5" text-anchor="middle" font-size="12.8" font-weight="'+(done?'600':'450')+'" fill="'+(done===1?'white':done===2?'#713511':'#475955')+'">'+l+'</text></g>'});
+ svg+='<text x="20" y="201" fill="#526267" font-size="11.7">¹ Reported by the office. Future steps show one possible route.</text></svg>';
+ let {a,open,fixed}=state();$('graph').innerHTML=svg+'<div id="mobilemap"><div class="miniline">'+points.map(n=>'<span class="'+(n.done===1?'past':n.done===2?'cur':'')+'"></span>').join('')+'</div><div class="mtext">'+points.filter(x=>x.done===1).map(n=>n.l.replace('¹','')).join(' → ')+' → <b>'+a[0]+'</b></div></div>';
+ $('follow').innerHTML=open?'<div class="openline"><span><b>Still open</b> &nbsp; The member can’t see the referral.</span>'+(state().s!=='secured'?'<button class="bt mini" data-x="fixed">Log restored access '+icon('arrow')+'</button>':'<span>Member Services owns follow-up.</span>')+'</div>':fixed?'<div class="openline done">Online access restored. Booking tracked separately.</div>':''
+}
+function activity(){
+ return ['The doctor’s office reports sending an order.'].concat(log.map(x=>x==='repeat'?'The member follows up about the missing referral.':x==='waiting'?'The member follows up about the pending appointment. No time is confirmed.':x==='fixed'?'The member confirms the referral is visible again.':cases[x][1]))
+}
+function product(){
+ let {hidden,repeat,open,fixed}=state();
+ if(log.includes('waiting'))return ['Scheduling follow-up','The member called back about the appointment after submitting a request.'+(repeat?' An earlier contact concerned the referral. Count those reasons separately.':'')+(hidden?' There was also a visibility issue at intake.':''),'Would a request update reduce calls about unconfirmed times?','Check whether scheduling can distinguish an active request from a booked time. If so, test a message showing the next update and an assisted route.','If the data is stale, keep a direct path to a navigator and avoid predicting a time.'];
+ if(hidden)return ['Receipt and visibility','Receipt was verified while the order was missing online.'+(log.includes('resent')?' The office also reported a resend. The source of the received copy is unknown.':log.includes('resend')?' A resend was requested but no second transmission was reported.':'')+(open?' A navigator could proceed while the online issue remained open.':fixed?' The member later regained access.':'')+(repeat?' A follow-up concerned the missing referral.':''),'Can Member Services distinguish receipt from readiness to book?','If receipt is verifiable, test an update such as “We have your referral. We’re checking whether you can book online.” Keep phone help available.','If receipt cannot be verified, keep the existing support and resend paths.'];
+ if(log.includes('resend'))return ['Resend requests',log.includes('resent')?'The office reported a second transmission. Its timing alone cannot establish what caused the delay.':'A resend was requested. A second transmission is unverified.','How often does an original turn up after a resend request?','Review a sample of repeat submissions with Member Services. If they are avoidable, test a receipt check before asking for another copy.','Preserve a way to resend when the original cannot be located.'];
+ return ['Missing from view','A member reported an absent order. The reason is unknown.','Which missing-order contacts involve receipt, visibility or difficulty finding the right tab?','Tag a small reviewed set of contacts by the first verified cause. Start with the largest avoidable source of repeat work.','Keep direct support available. An empty account view does not prove a lost order.']
+}
+function draw(focus=false){
+ let {s,a,open,repeat,stage,extra,fixed}=state();map();
+ let choices=moves[s].slice();
+ if(s==='assisted'&&fixed)choices.push(['requested','Member switches to an online request']);
+ let next=choices.map(([k,label],i)=>bt(k,label,i===0)).join('');
+ $('more').innerHTML=(stage<4&&!repeat?'<button data-x="repeat" class="txt">+ Member follows up about the referral</button>':'')+(stage===4&&!log.includes('waiting')?'<button class="txt" data-x="waiting">+ Still waiting, member calls back</button>':'');
+ if(stage===4&&log.includes('waiting'))$('more').innerHTML='<span class="small">Scheduling follow-up recorded</span>';
+ if(open&&s==='secured')next=bt('fixed','Member confirms access is restored',true);
+ $('entry').innerHTML='<div class="row"><div class="micro">Case update &nbsp; / &nbsp; '+activity().length+'</div><button class="txt" data-x="undo" '+(log.length===1?'disabled':'')+'>'+icon('undo')+'Undo</button></div><h2 tabindex="-1" id="point">'+a[0]+'</h2><p>'+a[1]+(repeat&&log.at(-1)==='repeat'?' A repeat contact has been logged.':'')+'</p><div class="act"><span class="micro pick">'+(s==='secured'&&!open?'Case complete':'Log the next event')+'</span>'+(next||bt('product','Review the case with Product',true))+'</div>';
+ $('count').textContent='Case history ('+activity().length+')';$('log').innerHTML=activity().map(x=>'<li>'+x+'</li>').join('');
+ $('handoff').innerHTML='<div class="micro">Proposed handoff</div><h2>'+a[2]+'</h2><p>'+a[3]+extra+'</p><div class="micro say">Suggested member update</div><blockquote>“'+a[4]+'”</blockquote><div class="row">'+bt('brief','Open handoff',true)+'<button class="txt" data-x="save">'+icon('download')+'Save note</button></div>';
+ $('signal').textContent=product()[2];$('live').textContent=a[0]+'. Next owner: '+a[2]+'. '+a[5];
+ if(focus){$('point').focus({preventScroll:true});let r=$('entry').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-2){let region=$('map').getBoundingClientRect();if(r.bottom-region.top<innerHeight-12)$('map').scrollIntoView({block:'start'});else $('entry').scrollIntoView({block:'nearest'})}}
+}
+function pop(title,html){
+ if(!$('modal').open){last=document.activeElement;$('modal').showModal()}
+ $('title').textContent=title;$('inside').innerHTML=html;$('modal').scrollTop=0;$('modal').querySelector('[data-x=close]').focus({preventScroll:true})
+}
+function closeBox(){if($('modal').open){$('modal').close();if(last&&last.isConnected)last.focus({preventScroll:true})}}
+const evidence='<a href="https://www.oneimaging.com/faq" target="_blank" rel="noopener">OneImaging FAQ ↗</a> &nbsp; <a href="https://www.oneimaging.com/members" target="_blank" rel="noopener">Member guide ↗</a>';
+const method='Independent study by Sebastian Becerra with AI assistance for research, design, code and testing. All events and replies are fictional. No live health data, account access or messages. The map and owner assignments are proposals for review.';
+function brief(){
+ const {a,extra,open}=state();
+ pop('Handoff note','<div class="callout"><div class="micro">Fictional case · '+a[0]+'</div><h3 style="margin-top:6px">'+a[2]+'</h3><p>'+a[5]+(state().fixed?' Online access has been restored.':'')+'</p></div><h3>Case history</h3><ol>'+activity().map(x=>'<li>'+x+'</li>').join('')+'</ol><h3>Suggested reply</h3><p>“'+a[4]+'”</p><h3>What to verify</h3><p>'+a[3]+'</p>'+(open?'<p><b>Separate follow-up</b> · Member Services still needs to resolve account visibility.</p>':'')+bt('print','Print or save a PDF',true,'download')+bt('save','Save text file',false,'download')+'<div role="status" id="status"></div>'+bt('product','Product brief'))
+}
+function guidance(){
+ if(state().open&&state().stage===6)return ['Imaging Orders · Access after assisted booking','A member can contact Member Services about a missing referral. Public guidance does not describe internal access resolution.','Who verifies restored access with the member and closes the separate issue?','Member Services and Product','Do not close an access issue just because the appointment is secured.'];
+ 
+ let {s,stage,hidden}=state(),i=stage<2?0:stage<4?1:stage===4?2:3;
+ let rows=[
+ ['Imaging Orders · Missing referral','Members can check Referrals, ask their doctor to resend or contact Member Services for help.','Do we have proof that the order reached the correct account?','Member Services lead','Do not infer nonreceipt from an empty screen.'],
+ ['Bookings · Ready to request','Online requests follow receipt. A care navigator can also help by phone.','What evidence allows each route to start? Verify the source and owner of that status.','Member Services and Product','Do not promise that receipt enables instant online booking.'],
+ ['Bookings · Pending request','The member shares availability. Member Services coordinates scheduling and sends confirmation.','Which event establishes a confirmed time, and how do we know the member was notified?','Scheduling lead','Do not treat a requested time as a confirmed appointment.'],
+ ['Bookings · Securing a time','The FAQ separates the appointment notice from the payment needed to secure it.','What confirms payment and who follows up if that status is unavailable?','Member Services and billing','Confirm the payment state separately. Do not assume it from scheduling.']
+ ][i];
+ return rows
+}
+function km(){let rows=guidance();
+ pop('Guidance review','<div class="callout"><div class="micro">'+rows[0]+'</div><p>'+rows[1]+'</p>'+evidence+'</div><h3>Rule for people and AI</h3><p>'+rows[4]+'</p><h3>Confirm with '+rows[3]+'</h3><p>'+rows[2]+'</p><h3>Proposed review cycle</h3><p>Verify the source with the process owner at each change and every quarter. Check the member FAQ, agent reference and suggested replies together. Archive the old answer only after the replacement is linked and tested.</p><p class="small">Public guidance reviewed December 14, 2026. Owner assignments are illustrative. No live AI system.</p>'+bt('sources','Sources and limits'))
+}
+function measure(){
+ return log.includes('waiting')?'Compare the share of appointment requests with a repeat scheduling contact within 48 hours. Track median time from request to confirmation and the share secured within 14 days. These are proposed measures, not deadlines.':'Among distinct missing-referral cases, compare the share with a repeat referral contact within 48 hours. Track median time to request and the share secured within 14 days. These are proposed measures, not deadlines.'
+}
+function prod(){
+ let q=product();
+ pop('Product brief','<div class="callout"><div class="micro">Signal from one fictional case</div><h3 style="margin-top:6px">'+q[0]+'</h3><p>'+q[1]+'</p></div><h3>'+q[2]+'</h3><p>'+q[3]+'</p><h3>How would we test it?</h3><p>First, ask Operations to check contact reasons against actual order events. If the pattern is common, compare the proposed change with current support for similar cases. Keep both phone and online help available.</p><p>'+measure()+'</p><p>Keep a change only if repeat contacts decline without slower booking or fewer secured appointments. '+q[4]+'</p>'+bt('print','Print case and brief',true,'download')+bt('save','Save text file',false,'download')+'<div id="status" role="status"></div>')
+}
+function full(){
+ let {a}=state();
+ const track=pathData().map(n=>'<li class="t'+n.done+'"><b>'+n.l.replace('¹','')+'</b><span>'+lanes[n.r]+'</span><small>'+['Possible','Recorded','Now'][n.done]+'</small></li>').join('');
+ pop('Member journey','<div class="micro">Current · '+a[0]+'</div><ul class="vertical">'+track+'</ul><p class="small">A send or resend is reported by the office. Steps marked possible illustrate one route.</p><h3>Alternative routes and checks</h3><ol>'+[
+ '<b>Member</b> · An office reports sending an order. The member checks Referrals. The entry is missing.',
+ '<b>Two recovery paths</b> · Member Services can coordinate with the office. The member can also ask for another copy. A reported resend still needs verification.',
+ '<b>Receipt check</b> · If receipt is confirmed and the account is still blank, investigate access. If the referral is ready, proceed to a request.',
+ '<b>Member or navigator</b> · Request online, or confirm that a navigator can help by phone. Keep the access issue open if needed.',
+ '<b>Member Services</b> · Coordinate a time. Confirm the details with the member by text and email.',
+ '<b>Member</b> · Complete the required payment. Verify the reservation before closing the booking task.'
+ ].map(v=>'<li>'+v+'</li>').join('')+'</ol><p class="small">Suggested operating map. The public FAQ does not expose internal systems, routing or service levels.</p>'+bt('knowledge','Guidance for the current step'))
+}
+function sources(){
+ pop('Sources and limits','<p>'+method+'</p><h3>Public information</h3>'+evidence+'<p>See Imaging Orders for recovery options and Bookings for scheduling, confirmation and payment. Reviewed December 14, 2026.</p><h3>What needs validation</h3><p>Confirm who can verify receipt, what makes the referral actionable and how a staff member follows an account issue through resolution. A review of public material cannot establish the answers.</p><h3>Use</h3><p>Choose an event to add it to this fictional history. Undo changes one event at a time. Reset or refresh to start over. The handoff export includes the case history, a proposed owner and a Product brief. No clinical advice or actual service action.</p>'+bt('full','Review all paths'))
+}
+function prepare(){
+ const {a,extra,open,fixed,stage}=state(),q=product(),g=guidance(),stamp='ONEIMAGING  /  MEMBER SERVICES                                     FICTIONAL CASE';
+ let diagram=$('diagram').cloneNode(true);diagram.removeAttribute('id');
+ let items=['Office reports sending the order.','Member cannot see it in Referrals.'];
+ let snips={checking:'Member Services cannot verify receipt.',resend:'Member asks for a resend.',resent:'Office reports a second transmission.',received:'Receipt verified. Still missing online.',ready:'Member can request a time online.',assisted:'Navigator can proceed by phone.',requested:'Member submits availability online.',byphone:'Navigator submits availability.',scheduled:'Time set and notice sent.',secured:'Payment verified. Booking secured.',repeat:'Member asks about the referral again.',waiting:'Member calls again about a pending time.',fixed:'Member confirms access restored.'};
+ items.push(...log.slice(1).map(k=>snips[k]));
+ let h=(t,v)=>'<h3>'+t+'</h3><p>'+v+'</p>';
+ $('printout').innerHTML='<div class="row sub"><div class="label">ONEIMAGING   /   MEMBER SERVICES</div><div class="label">FICTIONAL CASE   ·   DEC 14, 2026</div></div><h1>Where’s my referral?</h1><p><b>'+a[0]+'</b> &nbsp; / &nbsp; '+(open?'Member Services retains an open access issue.':fixed?'Access restored.':stage===6?'Booking complete.':'The booking is still open.')+'</p><div class="route">'+diagram.outerHTML+'</div><div class="cols"><div><h3>Recorded events</h3><ol>'+items.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+h('Next owner · '+a[2],a[5])+'<div class="quote"><div class="label">SUGGESTED MEMBER UPDATE</div><p>“'+a[4]+'”</p></div>'+h('Knowledge review',g[4]+' Review with '+g[3]+'. '+g[2])+'</div><div>'+h('What to investigate',q[1])+'<p><b>'+q[2]+'</b></p>'+h('Proposed test',q[3])+'<p>First verify the pattern in actual contacts with Operations. Compare with the current process.</p>'+h('How to decide',measure())+'<p>Keep a change only if repeat contacts fall without slower progress or fewer secured appointments. '+q[4]+'</p></div></div><div class="base"><b>Sources</b> &nbsp; '+evidence+' &nbsp; <span>Imaging Orders and Bookings · December 14, 2026</span><p>'+method+'</p></div>'
+}
+window.addEventListener('beforeprint',prepare);
+function save(){
+ let {a,s,extra}=state(),q=product(),g=guidance();
+ let v=['ONEIMAGING  /  INDEPENDENT CASE STUDY','Fictional case   |   '+a[0],'','Proposed owner: '+a[2],a[3]+extra,'Next check: '+a[5],'','CASE HISTORY',...activity().map((x,i)=>(i+1)+'. '+x),'','SUGGESTED MEMBER UPDATE',a[4],'','KNOWLEDGE REVIEW',g[0],g[1],g[4],'Check with '+g[3]+'. '+g[2],'','PRODUCT REVIEW',...q,measure(),'Keep a change only if repeat contacts decline without slower booking or fewer secured appointments.','','Reference: https://www.oneimaging.com/faq (Imaging Orders and Bookings, reviewed Dec 14, 2026).',method].join('\n');
+ let a1=document.createElement('a'),url=URL.createObjectURL(new Blob([v],{type:'text/plain;charset=utf-8'}));a1.href=url;a1.download='Referral-'+s+'.txt';document.body.append(a1);a1.click();a1.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);if($('status'))$('status').textContent='Download requested.';if(!$('modal').open){const b=$('handoff').querySelector('[data-x=save]');b.textContent='Requested';setTimeout(()=>{if(b.isConnected)b.innerHTML=icon('download')+'Save note'},1800)}$('live').textContent='Download requested.'
+}
+document.addEventListener('click',e=>{
+ let target=e.target.closest('[data-x]');if(!target||target.disabled)return;let k=target.dataset.x;
+ if(k==='close')return closeBox();if(k==='print'){prepare();window.print();return}if(k==='reset'){log=['missing'];$('trail').open=false;draw();window.scrollTo({top:0});return}
+ if(k==='undo'){if(log.length>1)log.pop();draw(true);return}
+ let views={brief,product:prod,sources,full,knowledge:km,save};if(views[k])return views[k]();
+ let {s,repeat,stage,open,fixed}=state();if(moves[s].some(m=>m[0]===k)||k==='requested'&&s==='assisted'&&fixed||k==='repeat'&&!repeat&&stage<4||k==='waiting'&&stage===4&&!log.includes('waiting')||k==='fixed'&&open){log.push(k);draw(true)}
+});
+$('modal').addEventListener('cancel',e=>{e.preventDefault();closeBox()});draw()
+</script></body></html>
