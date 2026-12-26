@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>Catalog handoff | Sebastian Becerra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182f4f;background:#f1f5f9;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:light}header{background:#20385c;color:white;border-bottom:4px solid #c39428}
+main,header>div,footer{width:min(1080px,93%);margin:auto}header>div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header>div{padding:14px 0;font-size:14px}header strong,.cap{letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:750}.cap{color:#46627d}header strong{display:flex;align-items:center;gap:12px}
+h1,h2,h3{font-family:Montserrat,"Segoe UI",Arial,sans-serif;line-height:1.17;margin:0;letter-spacing:-.02em}h1{font-size:clamp(28px,4vw,41px);margin:30px 0 12px;letter-spacing:-.038em}h2{font-size:22px}h3{font-size:17px}p{margin:7px 0 12px}.intro{max-width:820px;color:#35506d;font-size:17px}a{color:#174e86;text-underline-offset:3px}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer;font-size:14px;font-weight:650;min-height:42px;background:white;border-radius:7px;border:1px solid #9aaec3;padding:9px 14px}button:hover,select:hover{background:#edf4fb}.primary{color:white;background:#244771;border-color:#244771}.primary:hover{background:#123455}:focus-visible{outline:3px solid #976307;outline-offset:3px}summary{font-weight:650;color:#204e79;cursor:pointer;min-height:36px;padding-top:5px;overflow-wrap:anywhere}.tabs{display:flex;gap:5px;border-bottom:1px solid #c4d0df;margin:18px 0}.tabs button{border:0;background:none;color:#415a77;border-radius:0;border-bottom:3px solid transparent}.tabs [aria-pressed=true]{color:#142a4b;border-color:#244771}.tabs button:hover{background:#e3ecf6}
+section,.panel{background:white;border:1px solid #d1dbe7;border-radius:13px;padding:22px;margin:17px 0}section{box-shadow:0 3px 11px #18376107}label{font-size:14px;font-weight:bold}select{max-width:100%}.tools{justify-content:flex-start}.tools #reset{margin-left:auto}.decision{display:flex;align-items:center;gap:18px;padding:17px 0}.decision p{max-width:840px;font-size:15px;margin:4px 0 0;color:#374d65}.score{font-size:22px;font-weight:700;color:#84420b;background:#fff3dc;min-width:88px;text-align:center;padding:12px;border-radius:8px;white-space:nowrap}.clear .score{background:#e5f5ee;color:#146052}
+.grid,.steps,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile{background:#f4f8fc;padding:15px;border:1px solid #d2dfea;border-radius:9px;overflow-wrap:anywhere}.tile.bad{background:#fff7e9;border-color:#dab579}.flag{color:#166551;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}.bad .flag,#error{color:#883c08}.tile h3{margin-bottom:12px}.hint,.tile summary{font-size:13px;color:#435b73}.tile b,.tile a{font-size:15px;display:block;margin:1px 0 7px}.tile button{width:100%;color:#fff;background:#284167;border:0}.tile button:hover{background:#142d52}.tile details{margin-top:10px;border-top:1px solid #1c3e5e2b}.tile summary{color:#174e86}code,pre,textarea{font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{background:#e7eef6;padding:2px 3px}pre{margin:13px 0 0;background:#f3f6fa;border-radius:6px;padding:16px;max-height:310px;overflow:auto}#summary{scroll-margin-top:12px}.steps{font-size:14px;margin:16px 0 4px}.steps div{border-left:3px solid #c39428;padding-left:12px}.steps b{display:block;margin-bottom:4px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}textarea{display:block;width:100%;border:1px solid #aabbcc;border-radius:5px;padding:10px;margin:6px 0;background:#fff;min-height:135px;resize:vertical}.pair input{display:block;font-size:13px;font-weight:400;max-width:100%;margin:6px 0 12px}.pair label{display:block}.reviewlist{display:grid;gap:10px}.reviewlist .tile{padding:12px}.reviewlist h3{font-size:16px}.reviewlist .tile summary{font-size:14px}.reviewlist .bad{border-left:4px solid #b07119}#filter{min-height:42px;display:flex;gap:9px;align-items:center}#filter[hidden],*[hidden]{display:none!important}.facts{margin:13px 0 0;font-size:14px}footer{font-size:13px;padding:6px 0 30px;color:#445975}footer a{font-weight:600}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.fields div{min-width:0}.fields code{display:block}.fields .hint{display:block;margin-top:6px}.rule{margin:15px 0;font-size:14px}#error{font-weight:bold}#state{max-width:660px}#result[hidden]+section{display:none}
+@media(max-width:750px){.grid,.steps,.pair,.fields{grid-template-columns:1fr}section,.panel{padding:15px}header>div{gap:4px}h1{margin-top:20px}.tabs button{padding:9px;font-size:13px}.decision{display:block}.score{font-size:14px;width:max-content;padding:5px 10px;margin-bottom:9px}.tools{gap:8px}.tools #reset{margin-left:0}select{width:100%}.grid .tile.bad{order:-1}.tile h3{margin-bottom:7px}.tile{padding:13px}.intro{font-size:15px}.fields{gap:4px}button{min-height:44px}h2{font-size:19px}}
+@media print{button,.tabs,select,.tools,header,#inputs,#filter,details{display:none!important}section{break-inside:avoid;padding:7px}body{font-size:12px;background:white}pre{max-height:none}main{width:100%}.tile{break-inside:avoid}}
+</style></head>
+<body>
+<header><div><strong><svg aria-hidden="true" width="32" height="28" viewBox="0 0 32 28" fill="none" stroke-width="2.4"><path stroke="white" d="M1 5h15l8 9h7M1 23h15l8-9"/><path stroke="#edc46c" d="M1 14h14"/></svg>Web operations &nbsp; / &nbsp; Catalog handoff</strong><span>Independent work sample by Sebastian Becerra</span></div></header>
+<main>
+<h1>Will the customer reach the right team?</h1>
+<p class="intro">I followed three lighting links on the <a href="https://www.astronics.com/contact" target="_blank" rel="noopener noreferrer">Astronics contact page</a>. All use <code>/contact</code>, but each opens a different page. Try a simulated handoff or compare two public link lists from your own catalog.</p>
+<div class="tabs" role="group" aria-label="Choose your data"><button id="sample" aria-pressed="true">Lighting example</button><button id="own" aria-pressed="false">Compare two lists</button></div>
+<div id="inputs" hidden class="panel">
+<h2>Compare current and proposed links</h2>
+<p>Paste two columns from a spreadsheet or choose two CSV or TSV files. Match rows by a stable ID. The first row must be <code>id,url</code>. Include full public HTTP or HTTPS addresses. A blank proposed URL counts as missing.</p>
+<p class="rule"><b>Public or fictional examples only.</b> Leave out customer, restricted, internal and export-controlled information. This comparison runs in your browser. Nothing is uploaded, saved by the tool or fetched from the supplied addresses. Limit 500 rows and 512 KB per list.</p>
+<div class="pair"><div><label for="base">1. Current list</label><textarea id="base" spellcheck="false" placeholder="id,url&#10;seat,https://example.org/contact?team=seat" autocomplete="off"></textarea><input type="file" id="basefile" aria-label="Choose current list" accept=".csv,.tsv,.txt"></div>
+<div><label for="next">2. Proposed list</label><textarea id="next" spellcheck="false" placeholder="id,url&#10;seat,https://example.org/contact" autocomplete="off"></textarea><input type="file" id="nextfile" aria-label="Choose proposed list" accept=".csv,.tsv,.txt"></div></div>
+<div class="flex tools"><button class="primary" id="compare">Compare lists</button><button id="example">Load lighting example</button><button id="clear">Clear lists</button></div>
+<p role="alert" id="error"></p>
+<details><summary>How the comparison works</summary><p>IDs are case-sensitive. Duplicate, missing and new IDs need review. Exact URL matches are the only automatic matches. Query reordering, changed values, fragments and unfamiliar destinations are listed for review. An intentional change needs owner sign-off. Fields may be quoted using standard double quotes. Only web links without credentials are accepted.</p></details></div>
+<section id="result" aria-label="Review results">
+<div class="flex tools" id="tools"><label for="scenario">Simulated change</label><select id="scenario"><option value="swap">Exterior reuses the cockpit link</option><option value="strip">All links lose their parameters</option><option value="keep">All destinations preserved</option><option value="missing">Seat lighting has no destination</option></select><button id="reset">Reset example</button></div>
+<div class="decision" id="summary" tabindex="-1" role="status" aria-live="polite" aria-atomic="true"><div class="score" id="score"></div><div id="state"><h2 id="verdict"></h2><p id="reason"></p></div></div>
+<label id="filter" hidden><input type="checkbox" id="only"> Show only items needing review</label>
+<div id="cards" class="grid"></div>
+<p id="facts" class="facts"></p>
+</section>
+<section id="handoff"><div class="flex"><h2>What I’d send to the team</h2><button id="export" class="primary">Download review note (.txt)</button></div>
+<pre id="ticket" tabindex="0" aria-label="Review note"></pre>
+<div class="steps"><div><b>Marketing &amp; business unit</b>Confirm who should receive the inquiry. Record any approved change to the current route.</div><div><b>Agency &amp; web IT</b>Test each full destination and page heading on staging, including keyboard, mobile and bookmarked visits.</div><div><b>Release owner</b>Retest after publishing. Restore the prior link for any failed route and reopen its ticket.</div></div>
+</section>
+</main>
+<footer>Public observations from December 25, 2026. All proposed changes are simulated. No live pages are tested and no forms are submitted. Independent sample for Astronics. I used ChatGPT to help research, build and test it.</footer>
+<script>
+'use strict';
+const routes=[["Seat lighting", "Ambient, Seat, & Stowage", "Astronics PGA", "https://www.astronics.com/contact?bg=Astronics+PGA&name=Astronics+Pga&type=Subsidiary"], ["Cockpit lighting", "Cockpit", "Astronics LSI - Main Office", "https://www.astronics.com/contact?bg=Astronics+LSI+-+Main+Office&name=Astronics+Luminescent+Systems+Inc&type=Subsidiary"], ["Exterior lighting", "Exterior", "Astronics LSI - New York", "https://www.astronics.com/contact?bg=Astronics+LSI+-+New+York&name=Astronics+Luminescent+Systems+Inc&type=Subsidiary"]], ids=['seat','cockpit','exterior'], get=id=>document.getElementById(id);
+const directory='https://www.astronics.com/contact', names=new Map(routes.map(r=>[r[3],r[2]]));
+names.set(directory,'General contact directory');
+const node=(tag,txt,cls='')=>{const el=document.createElement(tag);el.textContent=txt;el.className=cls;return el};
+const baseline=routes.map((r,i)=>[ids[i],r[3]]);
+let proposed=[], report='', personal=false, sourceMode='';
+function loadExample(mode){
+ sourceMode=mode;proposed=baseline.map(([id,url],i)=>[id,mode==='strip'?directory:mode==='swap'&&i===2?routes[1][3]:mode==='missing'&&i===0?'':url]);render(baseline,proposed);
+}
+const fail=message=>{throw Error(message)};
+function parse(text,side){
+ if(new Blob([text]).size>524288)fail(side+' exceeds 512 KB.');
+ const str=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ const sep=str.split('\n')[0].includes('\t')?'\t':',';
+ let row=[],field='',quoted=false,closed=false,rows=[];
+ for(let i=0;i<=str.length;i++){
+  let ch=i===str.length?'\n':str[i];
+  if(quoted){
+   if(ch==='"'){if(str[i+1]==='"'){field+='"';i++}else{quoted=false;closed=true}}
+   else if(ch==='\n')fail(side+': check quotes or remove line breaks inside fields.');else field+=ch;
+  }else if(ch===sep||ch==='\n'){
+   row.push(field.trim());field='';closed=false;
+   if(row.length>2)fail(side+': expected two columns on row '+(rows.length+1)+'. Quote URLs containing commas.');
+   if(ch==='\n'){if(row.length>1||row[0])rows.push(row);row=[]}
+  }else if(ch==='"'&&!field&&!closed)quoted=true;
+  else if(closed||ch==='"')fail(side+': malformed quote on row '+(rows.length+1)+'.');
+  else field+=ch;
+ }
+ if(!rows.length||rows[0].map(v=>v.toLowerCase()).join('|')!=='id|url')fail(side+': start with the two column headings id,url.');
+ if(rows.length>501)fail(side+': use 500 rows or fewer.');
+ if(side==='Current'&&rows.length===1)fail('Add at least one current route.');
+ rows.shift();
+ rows.forEach(([id,url],i)=>{
+  const at=side+' row '+(i+2)+': ';
+  if(!id||id.length>100||/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(id))fail(at+'use a readable ID of 1 to 100 characters.');
+  if(url===undefined||(!url&&side==='Current'))fail(at+'provide both columns and a URL for each current route.');
+  if(!url)return;
+  let u;try{u=new URL(url)}catch{fail(at+'use a complete web address.')}
+  if(!/^https?:\/\//i.test(url)||u.username||u.password||/[\s\\<>\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(url)||url.length>2048)fail(at+'use a public HTTP or HTTPS link without credentials or spaces, up to 2,048 characters.');
+ });
+ return rows;
+}
+function reason(a,b){
+ if(!b)return 'Missing URL';
+ if(a===b)return 'Match';
+ const x=new URL(a),y=new URL(b);
+ if(x.origin!==y.origin)return 'Site changed';
+ if(x.pathname!==y.pathname)return 'Path changed';
+ const diff=[...new Set([...x.searchParams.keys(),...y.searchParams.keys()])].filter(k=>JSON.stringify(x.searchParams.getAll(k))!==JSON.stringify(y.searchParams.getAll(k)));
+ if(diff.length)return 'Check parameters: '+diff.join(', ');
+ if(x.hash!==y.hash)return 'Fragment changed';
+ return 'Formatting or parameter order changed';
+}
+function group(rs){
+ const m=new Map();for(const [k,u] of rs){if(!m.has(k))m.set(k,[]);m.get(k).push(u)}return m;
+}
+function compare(a,b){
+ const x=group(a),y=group(b);
+ return [...new Set([...x.keys(),...y.keys()])].map(id=>{
+  const left=x.get(id)||[],right=y.get(id)||[];
+  const label=left.length>1||right.length>1?'Duplicate ID':!left.length?'New ID':!right.length?'Missing ID':reason(left[0],right[0]);
+  return {id,left,right,label,pass:label==='Match'};
+ });
+}
+function render(a,b){
+ const all=compare(a,b), bad=all.filter(r=>!r.pass),n=bad.length;
+ const pending=all.length-n;
+ get('result').hidden=get('handoff').hidden=false;get('filter').hidden=!personal||!n;get('only').checked=false;
+ get('summary').className='decision'+(n?'':' clear');
+ get('score').textContent=pending+' / '+all.length;
+ const verdict=n?'Review '+n+' '+(n===1?'destination':'destinations'):'All links match. Verify on staging.';
+ get('verdict').textContent=verdict;
+ const rationale=personal?'Matched by ID using the two lists. Review any differences with the business owner before replacing a current link.':!n?'All three saved links match. Confirm the page headings and business owners before release.':sourceMode==='swap'?'The exterior card opens the cockpit destination. Both pages list the same sales email. A mailbox check alone would miss the difference.':sourceMode==='missing'?'The seat lighting card has no destination. Keep the current PGA link available.':'Without the original parameters, a customer would need to choose a category again.';
+ get('reason').textContent=rationale;
+ const cards=get('cards');cards.replaceChildren();cards.className=personal?'reviewlist':'grid';
+ for(const r of all){
+  const i=ids.indexOf(r.id),card=node('article','','tile'+(r.pass?'':' bad'));
+  const details=node('details',''), content=node('div','','fields');
+  if(personal){const heading=node('summary',r.id+' • '+r.label);details.append(heading)}
+  else{
+   card.append(node('div',r.pass?'✓ Matches source':'Review required','flag'),node('h3',routes[i][0]),node('div','Current destination','hint'));
+   const link=node('a',names.get(r.left[0]));link.href=r.left[0];link.target='_blank';link.rel='noreferrer noopener';
+   card.append(link,node('div','Simulated destination','hint'),node('b',r.right[0]?names.get(r.right[0])||'New destination':'No link assigned'));
+   if(!r.pass){
+    const button=node('button','Restore in example');
+    button.setAttribute('aria-label','Restore '+routes[i][0].toLowerCase()+' in example');
+    button.onclick=()=>{proposed[i][1]=baseline[i][1];if(proposed.every((r,j)=>r[1]===baseline[j][1])){get('scenario').value='keep';sourceMode='keep'}render(baseline,proposed);get('summary').focus()};
+    card.append(button)
+   }
+   details.append(node('summary','Compare exact links'));content.style.display='block';
+  }
+  for(const [title,values] of [['Current',r.left],['Proposed',r.right]]){
+   let cell=node('div','');cell.append(node('span',title,'hint'));
+   for(const v of values.length?values:[''])cell.append(node('code',v||'Missing'));content.append(cell);
+  }
+  details.append(content);card.append(details);cards.append(card)
+ }
+ get('facts').textContent=personal?'No imported link has been opened. The note covers all exceptions, even when rows are collapsed.':'The example changes only this preview. The public links above open the current source pages.';
+ const changes=bad.map(r=>[r.id+' | '+r.label,'Expected: '+(r.left.join(' | ')||'No baseline entry'),'Proposed: '+(r.right.join(' | ')||'Missing'),...(!personal?['Expected heading: '+names.get(r.left[0])]:[])].join('\n'));
+ const action=n?'Keep affected routes unchanged. Marketing confirms intent. Web IT and the agency correct the proposed mapping or document approval.':'Check each page heading and intended team on staging. Record the reviewer and date before release.';
+ const title=(personal?'Catalog comparison':'Lighting example (simulated)')+' | '+pending+' of '+all.length+' matched';
+ const body=[title,action,...changes,'Retest: open a saved link and use the catalog on mobile and keyboard. Check the heading and recipient with the owner. Restore the prior link if it fails after release.'];
+ if(!personal)body.push('Public source: '+directory+' | 2026-12-25');
+ report=body.join('\n\n');
+ get('ticket').textContent=report;
+}
+function hideResult(){get('result').hidden=get('handoff').hidden=true;get('cards').replaceChildren();get('ticket').textContent='';report='';get('error').textContent=''}
+function toggle(flag){
+ personal=flag;get('sample').setAttribute('aria-pressed',!flag);get('own').setAttribute('aria-pressed',flag);get('inputs').hidden=!flag;get('tools').hidden=flag;
+ if(flag)hideResult();else{get('scenario').value='swap';loadExample('swap')}
+}
+get('own').onclick=()=>toggle(true);get('sample').onclick=()=>toggle(false);
+get('compare').onclick=()=>{hideResult();try{render(parse(get('base').value,'Current'),parse(get('next').value,'Proposed'));get('summary').focus()}catch(e){get('error').textContent=e.message}};
+get('scenario').onchange=e=>loadExample(e.target.value);get('reset').onclick=()=>{toggle(false);get('scenario').focus()};
+get('only').onchange=e=>{for(const a of get('cards').children)a.hidden=e.target.checked&&!a.classList.contains('bad')};
+const version={base:0,next:0};
+for(const id of ['base','next']){
+ const input=get(id),f=get(id+'file');
+ input.oninput=()=>{version[id]++;f.value='';hideResult()};
+ f.onchange=async()=>{const file=f.files[0];if(!file)return;hideResult();const v=++version[id];input.value='';try{if(file.size>524288)fail('File exceeds 512 KB.');const text=await file.text();if(version[id]===v)input.value=text}catch{get('error').textContent='Choose a readable CSV or TSV file under 512 KB.'}};
+}
+get('clear').onclick=()=>{for(const id of ['base','next']){version[id]++;get(id).value=get(id+'file').value=''}hideResult();get('base').focus()};
+get('example').onclick=()=>{get('clear').click();const asText=list=>'id,url\n'+list.map(r=>r.join(',')).join('\n');get('base').value=asText(baseline);get('next').value=asText([baseline[1],baseline[0],['exterior',baseline[1][1]]]);get('compare').click()};
+get('export').onclick=()=>{if(!report)return;const a=node('a','');a.href=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));a.download='Catalog-handoff.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+toggle(false);
+</script></body></html>
