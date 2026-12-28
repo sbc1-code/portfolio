@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to keep uploads when you republish a Replit app | The stamp test</title>
+<meta name="description" content="Try a postcard stamp in two storage locations. Learn why a filename can outlive an upload, where to save the file and how to check the key and viewer access.">
+<meta name="author" content="Sebastian Becerra"><link rel="canonical" href="https://sbc1-code.github.io/portfolio/work/postage/"><link rel="icon" href="data:,">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How do I keep uploads when I republish a Replit app?","description":"A fictional postcard app illustrates the difference between a stored file, its database reference and permission to read it.","author":{"@type":"Person","name":"Sebastian Becerra"},"datePublished":"2026-12-28","inLanguage":"en","mainEntityOfPage":"https://sbc1-code.github.io/portfolio/work/postage/"}</script>
+<style>
+:root{--blue:#0c367a;--red:#b6321d;--paper:#fffdf6;--type:#122550;--sky:#cfebfa;--gray:#415675;--rule:#93a4bb}
+*{box-sizing:border-box}body{margin:0;font:17px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--type);background:#f4f5f1}
+main,header,footer{width:min(1152px,92%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:21px 0 14px;gap:14px;border-bottom:1px solid var(--blue);flex-wrap:wrap}a{color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:650}a:hover{text-decoration-style:double}header a{font-size:14px}header span{margin-right:10px;color:var(--red)}.meta,small,.kicker,.alert{font:700 13px/1.3 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em}
+h1,h2,h3,p,figure{margin:0}#stampIt{display:none}h1{text-wrap:balance;font:700 clamp(39px,4.9vw,63px)/1.03 Georgia,serif;letter-spacing:-.048em}h1 i{color:var(--blue)}h2{font:700 28px/1.16 Georgia,serif;letter-spacing:-.026em}h3{font-size:19px;line-height:1.25}
+.intro{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:36px;padding:33px 0 31px}.intro p{font-size:18px}.intro a{white-space:nowrap}.lead{color:var(--red)}
+.work{display:grid;grid-template-columns:325px minmax(0,1fr);background:#caddeb;position:relative;border:1px solid #91a9c0}
+.studio{background:var(--blue);color:white;padding:22px;display:flex;flex-direction:column;align-items:center}.studio .kicker{width:100%}.studio p{font-size:14px;margin-top:10px}.board{margin:15px 0;width:min(100%,220px);display:grid;grid-template-columns:repeat(10,1fr);border:3px solid #fff;gap:1px;background:#7791b4;box-shadow:0 4px 0 #071c43}
+button,select{font:inherit;font-size:15px;font-weight:650;color:inherit;cursor:pointer;border:1.5px solid var(--blue);background:var(--paper);padding:10px 14px;min-height:42px}button:hover{background:#cde5ff;color:var(--type)}
+:focus-visible{outline:3px solid #cb2f12;outline-offset:4px}.studio :focus-visible{outline-color:#ffdb61}
+.board button{margin:0;aspect-ratio:1;padding:0;border:0;min-width:0;min-height:0;position:relative;touch-action:manipulation}.board button:hover{box-shadow:inset 0 0 0 2px #141414}.board button:focus-visible{box-shadow:inset 0 0 0 3px #101010;outline:2px solid white;outline-offset:0;z-index:1}.paints{display:flex;gap:8px;align-items:center;justify-content:center;width:100%}.paints button{padding:0;background:var(--paint);width:33px;height:33px;min-height:0;border-radius:50%;border:1px solid white}.paints [aria-pressed=true]{box-shadow:0 0 0 2px var(--blue),0 0 0 4px white}.studio .edits{display:flex;margin-top:15px;gap:8px}.edits button{padding:7px 10px;border:1px solid #abc1e9;background:transparent;color:white;min-height:38px}.edits button:hover{background:#244d90}
+.studio p{width:100%}.stage{min-width:0;padding:26px 30px;display:flex;flex-direction:column;justify-content:center}.postcard{padding:9px;background:repeating-linear-gradient(130deg,var(--blue) 0 15px,var(--paper) 15px 29px,var(--red) 29px 44px,var(--paper) 44px 58px);box-shadow:1px 6px 10px #18356429}.inside{background:var(--paper);padding:17px 22px 22px}.postmark{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;color:var(--gray);gap:8px}
+.postmark b{font:italic 25px Georgia,serif;color:var(--red)}.copies{display:grid;grid-template-columns:1fr 1fr;gap:10px}.copies figure{text-align:center;min-width:0}.copies figure+figure{border-left:1px solid var(--rule)}.tray{display:grid;place-items:center;height:145px;position:relative;margin-bottom:8px}.tray svg{height:143px;width:125px;overflow:visible;filter:drop-shadow(0 2px 2px #092b5945);transform:rotate(-4deg)}#stored svg{transform:rotate(4deg)}
+.tray .gap{display:grid;place-items:center;height:130px;width:113px;border:2px dashed var(--red);font:bold 15px/1.25 'Courier New',monospace;color:var(--red);transform:rotate(-4deg);padding:10px}
+figcaption{font-size:14px}figcaption b{display:block;font-size:16px}figcaption span{display:block;color:var(--gray);overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:20px}.actions button:first-child{background:var(--blue);color:white}.actions button:first-child:hover{background:#16509c}button:disabled{background:#ecece5;color:#4b5363;cursor:default;border-color:#6d8194}.feedback{margin:15px 0 0;font-size:16px}.feedback b{display:block;margin-bottom:2px}.feedback p{max-width:65ch}
+.inspect{margin:17px 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.inspect label{font-weight:650;font-size:15px}.inspect select{padding:7px 20px 7px 8px;color:#14254b;max-width:100%;min-width:0;border-radius:0}.disclaimer{font-size:14px;color:var(--gray);margin:12px 0 23px}.explain{border-top:1px solid var(--blue);padding:25px 0;display:grid;grid-template-columns:4fr 6fr;gap:7%}.explain h2{font-size:34px;max-width:18ch}.explain p{margin:0 0 15px}.explain h3{margin:18px 0 6px}.explain h3:first-child{margin-top:0}details{border-top:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-weight:700;font-size:18px}details p,details ol{max-width:79ch;margin:15px 0 8px}footer{border-top:1px solid;padding:20px 0 30px;font-size:14px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}code{overflow-wrap:anywhere}.back{margin-left:auto}
+@media(max-width:980px){.work{grid-template-columns:262px minmax(0,1fr)}.stage{padding:17px}.intro{grid-template-columns:1fr;gap:17px}.intro p{max-width:76ch}.inside{padding:12px}.studio{padding:15px;justify-content:center}.tray{height:130px}.tray svg{height:126px;width:111px}.postmark b{font-size:21px}}
+@media(max-width:760px){#stampIt{display:block;background:#ffdc68;color:var(--type);grid-column:2;margin-top:6px}#stampIt:disabled{background:#ddd;color:var(--gray)}.work{display:flex;flex-direction:column}.stage{order:-1}.intro{padding:23px 0;gap:15px}.intro p{font-size:16px}.postmark b{font-size:20px}.postmark small{font-size:11px}.studio{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}.studio .kicker{grid-column:1/-1}.board{grid-row:2/5;margin:0}.studio .edits,.studio p{margin:4px 0}.edits,.paints{flex-wrap:wrap;justify-content:flex-start}.explain{display:block}.explain h2{font-size:30px;margin-bottom:16px}.inspect{display:block}.inspect select{display:block;width:100%;margin-top:5px}}
+@media(max-width:530px){.stage{padding:15px 10px}.inside{padding:11px 6px}.postcard{padding:6px}.tray{height:105px}.tray svg{width:88px;height:102px}.tray .gap{width:86px;height:94px;font-size:13px}.copies{gap:0}figcaption b{font-size:14px}figcaption span{font-size:13px}.postmark b{font-size:17px}.postmark small{font-size:10px}.actions{display:grid;grid-template-columns:1fr 1fr;margin-top:15px}.actions button{font-size:14px;padding:8px 3px}.actions button:first-child{grid-column:1/-1}.studio{display:flex;padding:18px}.studio .kicker,.studio p{text-align:center}.edits,.paints{justify-content:center}.board{width:min(100%,265px)}h1{font-size:36px}.intro a{white-space:normal}.postmark{flex-wrap:wrap;justify-content:center}.meta{font-size:12px}}
+@media print{.studio,.actions,.inspect,details,header a,.back{display:none}.work{display:block}.intro{display:block}.intro p{margin:12px 0}.stage,.inside{padding:10px}.explain{display:block;padding:14px 0;break-before:page}.explain h2{margin-bottom:15px}.postcard{box-shadow:none}h1{font-size:35px}}
+</style></head>
+<body><header id="top"><div class="meta"><span>✳</span> Build notes &nbsp; / &nbsp; File uploads</div><a href="#method">How I tested this answer ↓</a></header>
+<main>
+<div class="intro"><h1>How do I keep uploads when I republish a <i>Replit</i> app?</h1>
+<p><strong class="lead">A filename identifies a file. It does not preserve its bytes.</strong> Replit publishes a <a href="https://docs.replit.com/learn/projects-and-artifacts/replit-deployments">snapshot</a>. Do not depend on later writes to a published app’s local filesystem. Keep each stamp in <a href="https://docs.replit.com/learn/projects-and-artifacts/storage-and-databases">App Storage</a> and save its durable object key with the postcard record in the production database.</p></div>
+<noscript><style>.work,#prompt{display:none}</style><p>In the postcard test, a visitor saves a stamp in two places. A fresh deployment clears the example local copy. The stored object still exists, yet it only appears on the card with a matching key and an authorized viewer.</p></noscript><section class="work" aria-label="Postcard storage experiment">
+<div class="studio"><h2 class="kicker">Draw a visitor’s stamp</h2>
+<div id="pixels" class="board" role="group" aria-label="Stamp editor. Move with arrow keys. Paint with Space."></div>
+<div class="paints" id="inks" role="group" aria-label="Ink color"></div>
+<div class="edits"><button id="sun">Sunset</button><button id="bird">Bird</button><button id="blank">Clear</button></div>
+<p>Pick an ink and tap a square. With a keyboard, use the arrows and Space. The first ink erases.</p><button id="stampIt">Put it on the card ↑</button></div>
+<div class="stage" id="stage">
+<div class="postcard"><div class="inside"><div class="postmark"><b>Greetings from the coast</b><small id="edition">Edition 01</small></div>
+<div class="copies"><figure><div id="local" class="tray"></div><figcaption><b>Local upload</b><span id="lLabel"></span></figcaption></figure>
+<figure><div id="stored" class="tray"></div><figcaption><b>App Storage</b><span id="sLabel"></span></figcaption></figure></div>
+</div></div>
+<div class="actions"><button id="publish">Simulate republish →</button><button id="load">Save both copies</button><button id="get">Save stamp SVG ↓</button></div>
+<div class="feedback" role="status"><b id="notice"></b><p id="result"></p></div>
+<div class="inspect"><label for="fault">Change the App Storage example</label><select id="fault"><option value="normal">Correct key and access</option><option value="key">Look up the wrong key</option><option value="read">Viewer lacks access</option></select></div>
+</div></section>
+<p class="disclaimer">This page models a fresh deployment with two in-memory stores. Republish clears only the simulated local copy. Reloading the page resets everything. No upload, tracking or Replit account involved.</p>
+<div class="explain" id="verify"><h2>Is the file missing, or can’t I open it?</h2>
+<div><p>If a stamp vanishes, check separately whether the object exists, the stored key matches and the right viewer can read it. An access failure alone does not prove deletion. Preserve any surviving originals before republishing.</p>
+<h3>Verify the fix on a copy</h3><p>Test with a disposable stamp in an isolated app, republish and reopen it as the intended viewer in a fresh session. A storage change does not restore missing originals.</p>
+<p>Try a second viewer who should have no access, too. Keep access limited during diagnosis. A test that only works after making the stamp public has changed the requirement.</p>
+<h3>Give Agent one concrete request</h3>
+<p id="request">In a test copy of my postcard app, show me where an uploaded stamp is written and where the app looks for it. Propose how to keep the image in App Storage and its object key on the postcard. Preserve the current access rules. Show me a test with two different viewers. Leave existing data and publishing settings untouched.</p>
+<button id="prompt">Download the test request ↓</button></div></div>
+<details id="method"><summary>What did two assistants understand?</summary>
+<p>On December 28, 2026 I tested a fictional missing-stamp question with Claude and Gemini. I asked both to answer without browsing. Both suggested durable storage. Neither first reply called out that an access failure alone doesn’t prove deletion.</p>
+<p>I then gave each assistant a short draft covering the file, the key and the viewer. Both replies kept the distinction between lost access and lost data. That’s why this page lets you change the viewer without moving the stamp. The assistants saw the draft in the same chats and the word limit changed. This was a writing check. It tells us nothing about natural citations or traffic.</p>
+<p>For a discovery experiment, compare similar help topics before and after adding an interactive example. Keep an unchanged set. Run new prompts in fresh sessions, recording useful answers and the exact source URLs separately. Check whether readers complete a first successful test in their app. Track broken uploads and unintended access as safeguards. Exclude staff demos from conversion counts.</p></details>
+<details><summary>Why separate the file and the viewer?</summary>
+<p><a href="https://render.com/docs/disks">Render’s disk guide</a> makes the write location visible. It explains that a mounted disk only preserves changes under its mount path. <a href="https://docs.railway.com/storage-buckets">Railway’s bucket guide</a> separates restricted storage from the way an application serves a file. Those are useful questions for a builder on any platform.</p><p>Replit already explains how to store images and structured records. This is a worked example connecting those two choices to the moment someone republishes. The controls illustrate possible outcomes. They do not reproduce Replit’s interface or establish the cause of an actual missing upload.</p></details>
+</main>
+<footer><span>Independent guide by Sebastian Becerra · Original illustrations and code built with AI assistance</span><a class="back" href="#top">Back to the stamp ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const colors=['#fffdf6','#102f70','#237d9a','#f74c32','#ffd64e','#c3e4ff'],names=['Erase','Indigo','Ocean','Coral','Yellow','Sky'];
+const stamps={sun:['5555555555','5555445555','5554444555','5544334455','5533333355','2222442222','1225555221','2122222212','1211551121','1112112111'],bird:['5555555555','5555555555','5555115555','5111001555','5500013335','5511000555','5111000115','5155111555','5553553555','2222222222'],blank:Array(10).fill('0000000000')};
+let paint=3,art=[],rev=0,edition=1,cursor=0,saved='',activeKey='',local=new Map(),storage=new Map();
+let rects=[],inks=[];
+function swatch(n){paint=n;inks.forEach((e,i)=>e.setAttribute('aria-pressed',String(n===i)))}
+for(let i=0;i<colors.length;i++){
+ const b=document.createElement('button');b.setAttribute('aria-label',names[i]);b.title=names[i];b.style.setProperty('--paint',colors[i]);b.onclick=()=>swatch(i);inks.push(b);$('inks').append(b);
+}
+swatch(paint);
+function focusAt(i,move=true){rects[cursor].tabIndex=-1;cursor=i;rects[i].tabIndex=0;if(move)rects[i].focus()}
+for(let i=0;i<100;i++){
+ const b=document.createElement('button');b.tabIndex=i?-1:0;
+ b.onclick=()=>{focusAt(i,false);art[i]=paint;pixel(i);display()};
+ b.onkeydown=e=>{
+  let j=({ArrowLeft:i%10?i-1:i,ArrowRight:i%10===9?i:i+1,ArrowUp:Math.max(0,i-10),ArrowDown:Math.min(99,i+10),Home:0,End:99})[e.key];
+  if(Number.isInteger(j)){e.preventDefault();focusAt(j)}
+ };
+ rects.push(b);$('pixels').append(b)
+}
+function pixel(i){const b=rects[i];b.style.background=colors[art[i]];b.setAttribute('aria-label','Row '+(Math.floor(i/10)+1)+' column '+(i%10+1)+' · '+(art[i]===0?'Blank':names[art[i]]))}
+function preset(name){art=stamps[name].join('').split('').map(Number);art.forEach((_,i)=>pixel(i));display()}
+function picture(data){
+ let holes='',parts='';
+ for(let i=6;i<120;i+=8)holes+='<circle cx="'+i+'" cy="2" r="2.3"/><circle cx="'+i+'" cy="136" r="2.3"/>';
+ for(let i=8;i<134;i+=8)holes+='<circle cx="2" cy="'+i+'" r="2.3"/><circle cx="118" cy="'+i+'" r="2.3"/>';
+ data.split('').forEach((v,i)=>parts+='<rect x="'+(10+(i%10)*10)+'" y="'+(10+Math.floor(i/10)*10)+'" width="10" height="10" fill="'+colors[+v]+'"/>');
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 138" width="480" height="552" role="img" aria-label="Visitor pixel stamp"><title>Coastal postage · illustrated test stamp</title><rect x="2" y="2" width="116" height="134" fill="#fff"/><g fill="#fffdf6">'+holes+'</g><rect x="7" y="7" width="106" height="124" fill="#102f70"/><g shape-rendering="crispEdges">'+parts+'</g><text font-family="monospace" font-size="10" x="60" y="124" text-anchor="middle" fill="#fff">COAST * 26</text></svg>'
+}
+function show(id,file,label){let tray=$(id);tray.replaceChildren();if(file)tray.innerHTML=picture(file);else{let gap=document.createElement('div');gap.className='gap';gap.textContent=label;tray.append(gap)}}
+function display(){
+ const fault=$('fault').value,ref=fault==='key'?'stamps/unknown.svg':activeKey,a=local.get(activeKey),b=fault==='read'?null:storage.get(ref);
+ const dirty=saved!==art.join(''),blank=!art.some(Boolean);
+ $('edition').textContent='Edition '+String(edition).padStart(2,'0');$('get').disabled=!b||dirty;$('stampIt').disabled=blank;$('publish').disabled=dirty;$('load').disabled=blank;
+ show('local',a,'FILE GONE');show('stored',b,fault==='read'?'NO ACCESS':'KEY MISS');
+ $('lLabel').textContent=a?'File found':'Name only';$('sLabel').textContent=b?'File found':fault==='read'?'Access denied':'Key mismatch';
+ let h,p;
+ if(blank){h='The canvas is empty.';p='Paint at least one square or pick a preset. The postcard still shows the last saved stamp.'}
+ else if(dirty){h='Your drawing has changed.';p='Choose Save both copies to put the drawing on the card. The old copy stays visible until you save.'}
+ else if(fault==='key'){h='The stamp exists. The reference is wrong.';p='The card asked for unknown.svg. The stored file is '+activeKey+'. Repair the saved key, then try again.'}
+ else if(fault==='read'){h='The right key can still lead to a blank image.';p='The viewer lacks permission to read the object. Confirm who should see this postcard before changing access.'}
+ else if(!a){h='Two saved names. One surviving stamp.';p='Both records still point to '+activeKey+'. The fresh app has no local file there. The stored object still opens. Now try a different key or viewer.'}
+ else{h='One visitor upload, saved two ways.';p='The same picture opens in both places. Simulate a fresh deployment to see which copy can still be read.'}
+ $('notice').textContent=h;$('result').textContent=p;
+}
+function writeBoth(){
+ if(!art.some(Boolean))return;rev++;activeKey='stamps/coast-'+rev+'.svg';saved=art.join('');local=new Map([[activeKey,saved]]);storage=new Map([[activeKey,saved]]);$('fault').value='normal';display()
+}
+function download(name,body,mime){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([body],{type:mime}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('get').onclick=()=>{if($('fault').value==='normal'&&storage.has(activeKey))download('coast-'+rev+'.svg',picture(storage.get(activeKey)),'image/svg+xml')};
+$('prompt').onclick=()=>download('postcard-upload-test.txt',$('request').textContent+'\n\nhttps://docs.replit.com/learn/projects-and-artifacts/storage-and-databases\nhttps://docs.replit.com/learn/projects-and-artifacts/replit-deployments\n','text/plain');
+$('publish').onclick=()=>{local.clear();edition++;display()};
+$('stampIt').onclick=()=>{writeBoth();$('stage').scrollIntoView({block:'start'});$('publish').focus({preventScroll:true})};$('load').onclick=writeBoth;$('fault').onchange=display;
+for(let k of Object.keys(stamps))$(k).onclick=()=>preset(k);
+preset('sun');writeBoth();
+
+</script></body></html>
