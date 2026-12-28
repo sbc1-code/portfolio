@@ -46,7 +46,7 @@ aside{padding:24px 0;display:grid;grid-template-columns:.92fr 1.25fr;gap:6%;alig
 <rect x="101" y="71" width="99" height="348" rx="32" fill="#ad9a82"/>
 <rect x="212" y="80" width="222" height="97" rx="11" fill="#262327"/>
 <rect x="222" y="89" width="202" height="78" rx="4" fill="url(#screen)"/>
-<g font-family="Menlo,monospace" fill="#132912" font-weight="700"><text x="235" y="110" font-size="15" id="time">TUE 12:14 PM</text><text x="235" y="136" font-size="19" id="who">LINE 2</text><text x="235" y="155" id="route" font-size="14">MISSED CALL</text></g>
+<g font-family="Menlo,monospace" fill="#132912" font-weight="700"><text x="235" y="110" font-size="15" id="time">TUE 5/4 12:14 PM</text><text x="235" y="136" font-size="19" id="who">LINE 2</text><text x="235" y="155" id="route" font-size="14">MISSED CALL</text></g>
 <g transform="translate(214,191)" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#f9f5ec">
 <rect width="104" height="39" y="3" rx="7" fill="#1b1918"/><rect width="104" height="39" y="0" rx="7" fill="#393535"/><circle id="led1" cx="17" cy="19" r="6" fill="#ff8c64"/><text x="34" y="24">LINE 1</text>
 <rect x="115" width="104" height="39" y="3" rx="7" fill="#1b1918"/><rect x="115" width="104" height="39" rx="7" fill="#393535"/><circle id="led2" cx="132" cy="19" r="6" fill="#c4f979"/><text x="149" y="24">LINE 2</text></g>
@@ -72,7 +72,7 @@ aside{padding:24px 0;display:grid;grid-template-columns:.92fr 1.25fr;gap:6%;alig
 <label><input type="radio" name="mode" value="miss" checked><span>Missed calls</span></label>
 <label><input type="radio" name="mode" value="late"><span>After hours</span></label>
 <label><input type="radio" name="mode" value="all"><span>All day, every day</span></label></div></fieldset>
-<label class="schedule"><input type="checkbox" id="slot">Simulate a connected scheduler confirming Tuesday at 10.</label>
+<label class="schedule"><input type="checkbox" id="slot">Simulate a connected scheduler confirming Tuesday, May 11 at 10 AM.</label>
 </div></div></div>
 <article id="story" aria-live="polite" aria-atomic="true">
 <div><small id="stamp"></small><h2 id="outcome"></h2><p id="detail"></p></div>
@@ -86,7 +86,7 @@ aside{padding:24px 0;display:grid;grid-template-columns:.92fr 1.25fr;gap:6%;alig
 <p>Pick one recent inquiry and follow it to the person who put it on the schedule. Who called back? Was the appointment confirmed? If the current service already closes that loop, keep it. Look for a different gap before adding another voice.</p>
 <p>If a second team covers the same calls, define one owner per window and verify the handoff before a trial. Stop if a caller gets duplicate responses or an appointment the shop cannot honor.</p></details>
 <details><summary>Where this story comes from</summary>
-<p>See the three voice options and supported scheduling in <a href="https://www.scorpion.co/marketing-solutions/convert/">Scorpion’s guide to Convert</a>. This scene isolates voice coverage. The shop is open on Tuesdays and closed on Saturdays. In Missed Call Only mode we assume unanswered calls reach Convert, including on Saturday. Verify routing and scheduler support with the rep. Text follow-up is a separate option.</p>
+<p>See the three voice options and supported scheduling in <a href="https://www.scorpion.co/marketing-solutions/convert/">Scorpion’s guide to Convert</a>. This scene isolates voice coverage. The example is set in May 2027. The shop is open on Tuesdays and closed on Saturdays. In Missed Call Only mode we assume unanswered calls reach Convert, including on Saturday. Verify routing and scheduler support with the rep. Text follow-up is a separate option.</p>
 <p>Jen, the caller, the quote about a second Jen and every line of dialogue are invented. The coverage controls illustrate positioning for a sales conversation. This page cannot make a call, contact anyone or book a visit.</p>
 </details></main>
 <footer><p>Independent product marketing sample for Scorpion by Sebastian Becerra. Created with Codex. This exercise asks for no customer details.</p><p><a href="https://www.scorpion.co/marketing-solutions/convert/">Explore Scorpion Convert ↗</a></p></footer>
@@ -95,9 +95,9 @@ aside{padding:24px 0;display:grid;grid-template-columns:.92fr 1.25fr;gap:6%;alig
 
 const $=s=>document.querySelector(s),val=n=>$('[name='+n+']:checked').value;
 const scenes={
- busy:['TUE 12:14 PM','Jen on line 1','Lunch rush','In the last lunch rush, which calls rang out while someone was already helping a customer?','Pick two busy hours. Have the office lead mark new service inquiries that went unanswered by staff. Compare the same hours on the same weekdays over the prior two weeks.'],
- desk:['TUE 02:10 PM','Jen available','During office hours','Which calls would you always want Jen to answer first, even if an assistant could book them?','Have the office lead compare staffed afternoon shifts with the same shifts over the prior two weeks. Count all eligible new service calls, including the ones Jen picks up.'],
- closed:['SAT 09:40 AM','Office closed','Weekend','When you come in Monday, how many weekend callers have already found another shop?','Have the dispatch lead compare new weekend inquiries with the prior two weekends. Track requests through the next business day and give both groups the same follow-up window.']
+ busy:['TUE 5/4 12:14 PM','Jen on line 1','Lunch rush','In the last lunch rush, which calls rang out while someone was already helping a customer?','Pick two busy hours. Have the office lead mark new service inquiries that went unanswered by staff. Compare the same hours on the same weekdays over the prior two weeks.'],
+ desk:['TUE 5/4 2:10 PM','Jen available','During office hours','Which calls would you always want Jen to answer first, even if an assistant could book them?','Have the office lead compare staffed afternoon shifts with the same shifts over the prior two weeks. Count all eligible new service calls, including the ones Jen picks up.'],
+ closed:['SAT 5/8 9:40 AM','Office closed','Weekend','When you come in Monday, how many weekend callers have already found another shop?','Have the dispatch lead compare new weekend inquiries with the prior two weekends. Track requests through the next business day and give both groups the same follow-up window.']
 };
 function set(id,t){$('#'+id).textContent=t}
 function play(){
@@ -106,14 +106,14 @@ function play(){
  const ai=mode==='all'||(mode==='late'&&shift==='closed')||(mode==='miss'&&shift!=='desk');
  const manual=!ai&&shift==='desk',voicemail=!ai&&!manual,confirmed=$('#slot').checked&&!voicemail;
  const speaker=ai?'Convert':manual?'Jen':'Voicemail',status=confirmed?'Booked':voicemail?'Callback needed':'Requested';
- let reply=confirmed?'“You’re on the schedule for Tuesday at 10. We’ll see you then.”':voicemail?'“Please leave a message for the office.”':'“I’ll ask the office for Tuesday at 10. Please wait for confirmation before you plan around it.”';
+ let reply=confirmed?'“You’re on the schedule for Tuesday, May 11 at 10 AM. We’ll see you then.”':voicemail?'“Please leave a message for the office.”':'“I’ll ask the office for Tuesday, May 11 at 10 AM. Please wait for confirmation before you plan around it.”';
  let next=voicemail?'Jen still needs to return this call. The caller never reached the scheduler, even if it supports direct booking.':confirmed?'Scheduler confirmed. Put this on the route and leave the callback list clear.':'A dispatcher needs to confirm the time. Keep this off the booked list.';
  let reason=mode==='all'?'Convert answers first even when someone at the desk is free.':voicemail?'After-hours coverage leaves this weekday rush to the shop. Try Missed calls to cover this gap.':manual?'The shop picks up during business hours. Jen speaks to the homeowner.':shift==='closed'?'It’s Saturday and the office is closed. The homeowner can still reach the assistant.':'The desk had the first chance to answer. Jen can stay on line one while Convert takes the next call.';
  let pitch=voicemail?'Cover the lunch gap.':mode==='all'?'Decide which calls deserve a person.':shift==='closed'?'Make Monday’s first call count.':manual?'Keep Jen on the first ring.':'Give Jen a second line of help.';
  let follow=voicemail?'A nights-only setup would leave that call waiting. Start with calls the team misses during its shift.':mode==='all'?'If you want all calls answered by the assistant first, test the handoff to a person before moving the main number.':shift==='closed'?'Try a weekend handoff first. Give one dispatcher the Monday list of requests still waiting for confirmation.':manual?'If your customers know Jen, let her pick up first. Use the assistant for the windows the team cannot cover.':'Let the desk take the first ring. Give the calls it misses to Convert and leave each unconfirmed time with one dispatcher.';
  let measure='Match repeat calls to one inquiry. Compare confirmed jobs per eligible inquiry after the same follow-up window. Review callbacks, double replies and cancellations separately.';
  if(mode==='all'&&shift==='busy'){trial='Compare all eligible new inquiries during the lunch window with the same weekdays over the prior two weeks. Have the office lead review every transfer to a person.'}
- let fields={time,who:voicemail?'VOICEMAIL':manual?'JEN PICKS UP':'CONVERT',route:status.toUpperCase(),line1:staff,line2:status,stamp:talk+' / '+status,outcome:voicemail?'Line two still rings out.':confirmed?'Tuesday at 10 is booked.':'Tuesday is a request.',detail:reason,caller:'Caller',ask:'“Could somebody come by Tuesday at ten to look at a kitchen faucet?”',receiver:speaker,say:reply,note:next,pitch,question,respond:follow,trial,measure};
+ let fields={time,who:voicemail?'VOICEMAIL':manual?'JEN PICKS UP':'CONVERT',route:status.toUpperCase(),line1:staff,line2:status,stamp:talk+' / '+status,outcome:voicemail?'Line two still rings out.':confirmed?'Tuesday, May 11 at 10 AM is booked.':'Tuesday is a request.',detail:reason,caller:'Caller',ask:'“Could somebody come by Tuesday, May 11 at 10 AM to look at a kitchen faucet?”',receiver:speaker,say:reply,note:next,pitch,question,respond:follow,trial,measure};
  Object.keys(fields).forEach(id=>set(id,fields[id]));
  $('#led1').setAttribute('fill',shift==='busy'?'#ff915f':shift==='desk'?'#a7f687':'#a69d91');
  $('#led2').setAttribute('fill',voicemail?'#ff9d87':confirmed?'#baf883':'#ffe683');
