@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Two visits, one change of plan · A Grow Therapy release rehearsal</title>
+<style>
+*{box-sizing:border-box}body{background:#faf9f5;color:#202a29;margin:0;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,header,footer{width:min(1080px,91%);margin:auto}header,.row,nav{display:flex;gap:13px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;padding:23px 0;font-size:14px;border-bottom:1px solid #c9d1cb}header b,.tag{font-weight:750;letter-spacing:.065em;text-transform:uppercase;font-size:13px;color:#28524b}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.046em}h1{font-size:clamp(44px,6.25vw,78px);max-width:680px}h2{font-size:clamp(30px,3.7vw,46px);margin:8px 0 15px}h3{font-size:19px;line-height:1.25}p{max-width:67ch}a{color:#24514e;text-underline-offset:4px}.intro{display:grid;grid-template-columns:1.55fr 1fr;gap:6%;align-items:end;padding:37px 0 30px}.intro p{font-size:18px}.muted,footer{font-size:14px;color:#50605e}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #939e9c;border-radius:8px;cursor:pointer;padding:10px 15px}button:hover{box-shadow:inset 0 0 0 1px}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1f5dbd;outline-offset:4px}button[aria-pressed=true]{background:#133f3a;color:#fff;border-color:#133f3a}
+.toggle{padding:5px;border-radius:12px;display:inline-flex;gap:4px;background:#e3e9e3;margin-bottom:24px}.toggle button{background:none;border-color:transparent;font-weight:650}.toggle button[aria-pressed=true]{background:#fff;color:#133f3a;box-shadow:0 1px 5px #3357522b}.toggle button:hover{box-shadow:inset 0 0 0 1px #47645f}
+.paper{padding:clamp(16px,3vw,32px);background:#fff;border:1px solid #d4dad6;border-radius:20px;box-shadow:0 6px 24px #32554f08}.bar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-bottom:13px}.bar b{font-size:18px}.bar button{padding:6px 13px;font-size:14px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.days button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;padding:12px;text-align:left;min-height:100px;border:1px solid #e5e6e0;background:#f5f5f1}.days .after{background:#e4f0e7;border-color:#d9eadf}.days button[aria-pressed=true]{color:white;background:#14483f;border-color:#14483f}.days small{font-size:13px;font-weight:600}.mark{display:inline-block;background:#f1db85;padding:3px 9px;border-radius:14px;color:#3b3522;font-size:14px;font-weight:640}.days strong{font:400 29px/1 Georgia,serif}.days .start{font-size:13px;font-weight:650}.days button:disabled{cursor:default;opacity:1;box-shadow:none}.controls{padding:19px 0 0;justify-content:space-between}.controls label{font-weight:550}.controls select{padding:8px 10px;margin-left:6px}.check{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 35px}.check section{border-radius:17px;background:#f4eada;padding:clamp(18px,2.7vw,30px)}.check section:last-child{background:#e8e5f6}.check section:last-child .tag{color:#473e78}.check p{margin-top:9px}.check h3{margin-top:11px;font-size:23px;letter-spacing:-.025em}.check .muted{padding-top:8px;color:#424b49}.note{border-top:1px solid #cdd6ce;padding:28px 0 0}.people{margin:12px 0 23px}.people h3{font-size:17px;color:#285149}.people section{border-bottom:1px solid #d8dad5;display:grid;grid-template-columns:150px 1fr;gap:10px;padding:17px 0}.people p{max-width:78ch}.dark{background:#173f3a;color:white;border-color:#173f3a}details{max-width:840px;padding:15px 0}summary{cursor:pointer;font-weight:640}details p{margin:12px 0}footer{margin-top:22px;border-top:1px solid #d1d6cf;padding:24px 0}footer a{display:inline-block;margin-right:14px;margin-top:8px}
+@media(max-width:800px){.intro,.check,.people section{grid-template-columns:1fr;gap:12px}.intro{padding:25px 0}.intro p{font-size:17px}.days button{padding:7px;min-height:90px}.days strong{font-size:25px}.days .mark{padding:2px 5px;font-size:12px}.days{gap:4px}.controls{align-items:start;font-size:15px}.toggle{margin-bottom:15px}.toggle button{font-size:15px;padding:10px}.people section{gap:4px}}
+@media(max-width:580px){.paper{padding:12px 8px;margin:0 -1%}.days button{align-items:center;text-align:center;padding:6px 0;min-height:85px;gap:3px}.days small{font-size:11px}.days .start{font-size:11px}.days .mark{font-size:11px;padding:1px 3px}.days strong{font-size:21px}.days{gap:3px}.bar{padding:4px 6px 12px}.bar b{font-size:16px}.controls{padding:14px 6px 5px;gap:8px}.controls label{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}.controls select{margin:0;max-width:64%}header{padding:14px 0;gap:5px}.toggle button{padding:9px 8px;font-size:14px}}
+@media print{.intro{padding:10px 0}h1{font-size:37px}.intro p,body{font-size:14px}.toggle,.bar button,.actions,details{display:none}.paper,.check section{padding:8px}.days button{min-height:58px;padding:5px}.days strong{font-size:18px}.days .mark,.days .start{font-size:12px}.check{margin:12px 0}.check h3{font-size:18px}.note,.people section,footer{padding:6px 0}.people{margin:0}.check p{margin-top:3px}.controls{padding-top:6px}header,footer{margin:8px auto;padding:6px 0}.people section{grid-template-columns:114px 1fr}h2{font-size:26px}.people section,.paper,.check{break-inside:avoid}}
+ .days button{justify-content:flex-start}.days .start:empty{display:none}
+@media print{header,main,footer{width:96%}body,footer,.intro p,.check .muted,.controls,.muted,.bar b{font-size:12px}.days small br{display:none}.days small{font-size:11px}.days button{flex-direction:row;align-items:center;flex-wrap:wrap;min-height:45px;padding:5px 7px}.days strong{font-size:16px}.controls select{padding:2px 5px}.days .start,.days .mark{font-size:11px}.people section,.note,.bar,.intro,header,footer{padding-block:4px}.intro h1{font-size:30px}.check h3{margin-top:4px;font-size:17px}.people h3{font-size:14px}.note h2{font-size:23px;margin:3px 0}.people{margin:4px 0}.days small br{display:block}}
+</style></head><body>
+<header><b>Grow Therapy &nbsp; / &nbsp; Release rehearsal</b><span>Independent concept by Sebastian Becerra</span></header>
+<main>
+<div class="intro"><h1>Two visits.<br>One change of plan.</h1><p>Imagine it’s December 26. A client knows a change is coming and has two visits booked. What should each team see before anyone replaces a plan?</p></div>
+<div class="toggle" role="group" aria-label="Plan scenario"><button id="change" aria-pressed="true">Changing plans</button><button id="stay" aria-pressed="false">Same plan renews</button></div>
+<section class="paper" aria-label="Fictional appointment calendar"><div class="bar"><b id="move">Pick the start of the new plan</b><button id="reset">Reset</button></div>
+<div class="days" id="days" role="group" aria-labelledby="move"></div>
+<div class="row controls"><p class="muted" id="key"></p>
+<label for="visit">Move visit B <select id="visit"><option value="4">Dec 31</option><option value="5">Jan 1</option><option value="8" selected>Jan 4</option><option value="10">Jan 6</option></select></label></div>
+</section>
+<div aria-live="polite" aria-atomic="true" class="check">
+<section><div class="tag">Published guidance</div><h3 id="existing"></h3><p id="current"></p><p class="muted"><a id="policy" href="https://help.growtherapy.com/clients/en/articles/6787246-update-your-insurance-information">Read Grow’s update steps</a></p></section>
+<section><div class="tag">Proposed preview</div><h3 id="suggest"></h3><p id="client"></p><p class="muted" id="unchanged"></p></section>
+</div>
+<section class="note">
+<p class="tag">Before release</p><h2>One date, three teams to prepare.</h2><p class="muted">These are proposed internal checks. The rehearsal never verifies or changes insurance, sessions or charges.</p>
+<div class="people"><section><h3>Provider support</h3><p id="provider"></p></section>
+<section><h3>Billing</h3><p id="billing"></p></section><section><h3>Product &amp; CX</h3><p id="product"></p></section></div>
+<div class="row actions"><button class="dark" id="download">Save this release test</button><span class="muted">Fictional dates and expected behavior only</span></div>
+</section>
+<details><summary>What would ship first?</summary>
+<p>Test a reminder about an upcoming change. Show the review date and which bookings fall on either side. Leave the existing verification and save steps intact. Collect no plan details in this preview. If the date or the visit changes, rebuild the preview and discard the old reminder.</p>
+<p>Review wording and access with Support, Billing, Privacy and the provider team. Test known January delays separately from actual switches. If a request is unclear, route it to Support before someone interprets a status as a coverage decision.</p></details>
+<details><summary>How would we know it helped?</summary><p>Start with fictional records. Ask support staff to show which visit they would discuss and why. Check every boundary, including a visit on the change date. Stop if a reminder updates a payer, changes billing or implies a guaranteed cost.</p>
+<p>In a limited launch, compare repeat contacts per 100 change conversations over seven days. Review missed reminders, unexpected billing reports and any increase in cancellations with the teams that raised them. Keep dates and insurance details out of analytics. Disable reminders independently if needed.</p></details>
+</main><footer>Independent, AI-assisted product operations exercise. These examples illustrate a proposed change. For actual plan questions, use Grow’s official support channels.<br>
+<a href="https://help.growtherapy.com/clients/en/articles/6787246-update-your-insurance-information">Grow update instructions</a><a href="https://help.growtherapy.com/clients/en/articles/18408020-plan-year-reset-faq-what-changes-every-january">Grow renewal FAQ</a><a href="https://help.headway.co/hc/en-us/articles/21767328647828-Navigating-client-benefit-resets-with-Headway">Headway reset timing</a><a href="https://support.helloalma.com/hc/en-us/articles/53274651283611-Update-Your-Insurance-Information-in-the-Alma-Client-Portal">Alma upcoming plans</a></footer>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],date=i=>i<5?'Dec '+(27+i):'Jan '+(i-4);
+const policies=Array.from(document.querySelectorAll('footer a')).map(a=>a.href);
+let start=5,same=false;
+for(let i=0;i<14;i++){
+ const el=document.createElement('button');el.id='d'+i;
+ el.onclick=()=>{start=i;paint()};$('days').append(el);
+}
+function paint(){
+ const b=+$('visit').value,e=same?5:start;
+ $('move').textContent=same?'Renewal example · January 1':'Pick the start of the new plan';
+ $('key').textContent=same?'Dec 2026 / Jan 2027 · Same plan throughout':'Dec 2026 / Jan 2027 · Shaded dates begin with the change';
+ $('stay').setAttribute('aria-pressed',String(same));$('change').setAttribute('aria-pressed',String(!same));
+ for(let i=0;i<14;i++){
+  const el=$('d'+i), visit=i===1?'A':i===b?'B':'', active=e===i;
+  el.className=i>=e?'after':'';el.disabled=same;
+  el.setAttribute('aria-pressed',String(active));
+  el.setAttribute('aria-description',active?(same?'Renewal date':'Change date'):i<e?'Before the date':'After the date');
+  el.innerHTML='<small>'+days[i%7]+'<br>'+date(i).slice(0,3)+'</small> <strong>'+date(i).split(' ')[1]+'</strong> <span class="start">'+(active?(same?'Reset':'Starts'):'')+'</span>'+(visit?' <span class="mark">Visit '+visit+'</span>':'');
+ }
+ $('policy').href=policies[Number(same)];
+ $('policy').textContent=same?'Read Grow’s plan-year guidance':'Read Grow’s update steps';
+ const before=[1,b].filter(x=>x<e),after=[1,b].filter(x=>x>=e),first=after[0],sameDay=after.includes(e),list=arr=>arr.map(x=>date(x)).join(' and ');
+ if(same){
+  $('existing').textContent='A renewal may still be syncing.';
+  $('current').textContent='Grow describes a delay that can temporarily make an unchanged plan look inactive. A new carrier or plan type has separate instructions.';
+  $('suggest').textContent='Keep this out of the switch flow.';
+  $('client').textContent=after.length?'Your plan is renewing. If the status looks wrong for your '+date(first)+' visit, contact Support so they can look into it.':'Both example visits are before January 1. No new plan reminder is needed for them.';
+  $('unchanged').textContent='No new plan entered. No change to either booking.';
+  $('provider').textContent=after.length?'If the '+date(first)+' status appears pending, give Support a way to check it. Avoid treating a temporary status as a cancellation.':'Both visits come before this modeled renewal. Do not flag a booked visit for a January change.';
+  $('billing').textContent='Confirm that no replacement plan record is created. Keep any benefits or cost questions with the team that can verify them.';
+  $('product').textContent='Keep a separate renewal path. A client reporting a pending status should see support guidance without a prompt to replace the same plan.';
+ }else{
+  $('existing').textContent='Saving affects every future visit.';
+  $('current').textContent='Grow’s instructions have clients verify coverage, then save. A change saved on December 26 would apply to both booked visits, on '+list([1,b])+'.';
+  $('suggest').textContent=(after.length===0?'Neither visit falls on or after the change.':after.length===2?'Both visits need a review.':'Only visit B is on or after the change.');
+  $('client').textContent=after.length?'You told us your plan changes on '+date(e)+'. '+(sameDay?'You have a visit that day. Contact Support ahead of it to review timing.':'Plan a coverage check for '+list(after)+' and confirm your provider’s network status before your visit.'):'Your plan changes on '+date(e)+', after both of these visits. A reminder can stay separate from the appointments.';
+  $('unchanged').textContent='This reminder does not update coverage, billing or appointments.';
+  $('provider').textContent=after.length?'Flag '+list(after)+' for a network check under the new plan. '+(sameDay?'Send same-day timing to Support before the appointment.':'Show a review status until the appropriate team confirms.'):'No booked visit needs a new-plan flag. Recalculate if another appointment is added.';
+  $('billing').textContent=(before.length?'Keep '+list(before)+' clear of the proposed reminder’s review list. ':'Both visit dates fall on or after the stated change. ')+'Verify the reminder never writes to a payer or billing record.';
+  $('product').textContent=(sameDay?'Include the start day. Offer support before the visit instead of waiting for a reminder that morning. ':after.length?'Start with a reminder only. Keep the verification and save steps separate. ':'Display no affected bookings. ')+'Recalculate after a reschedule. Retire the old notice before creating a new one.';
+ }
+}
+$('change').onclick=()=>{same=false;paint()};$('stay').onclick=()=>{same=true;paint()};$('visit').onchange=paint;
+$('reset').onclick=()=>{same=false;start=5;$('visit').value='8';paint()};
+$('download').onclick=()=>{
+ let content=['Grow Therapy | Independent product operations exercise','Fictional test on Dec 26, 2026. No real coverage, eligibility or billing actions.','Visit A: Dec 28, 2026','Visit B: '+date(+$('visit').value)+(+$('visit').value<5?', 2026':', 2027'),(same?'Renewal: Jan 1, 2027':'Plan change: '+date(start)+(start<5?', 2026':', 2027')),'','Existing documentation',$('current').textContent,$('policy').href,'','Proposed client preview',$('suggest').textContent,$('client').textContent,$('unchanged').textContent,'',...['provider','billing','product'].map(id=>$(id).previousElementSibling.textContent+'\n'+$(id).textContent+'\n'),'Negative test: move B across the boundary, then switch to renewal. Check that no stale date remains. Require zero writes to appointments, payer records and charges.','Roll back by disabling the reminder only. Review repeat contacts per 100 conversations in seven days, cancellation signals and unexpected billing reports before expanding.'].join('\n');
+ const a=document.createElement('a');a.download='two-visits-'+(same?'renewal':'switch')+'.txt';a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+};
+paint();
+</script></body></html>
