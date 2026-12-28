@@ -29,7 +29,7 @@ button:hover{background:#fff;color:var(--base)}button:focus-visible,a:focus-visi
 #summary{min-height:106px;padding-top:10px}#summary h2{font-size:23px;margin-bottom:7px;color:var(--lime)}#summary p{font-size:16px}
 #what{padding:8px 0 0}#what label{font:14px Menlo,monospace}#what output{font-weight:bold;color:var(--lime)}input{accent-color:var(--lime);width:100%;margin:4px 0;min-height:29px;cursor:pointer}#what .axis:last-child{font-size:12px;color:var(--gray)}
 .ledger{display:flex;gap:10px;margin:21px 0 14px}.ledger button{flex:1;font-size:14px;color:#fff;background:none;border:1px solid #86868e;text-align:left;padding:12px 14px}
-.ledger button span{display:block;font-size:12px;color:var(--gray);margin-top:5px;white-space:nowrap}.ledger button[aria-pressed=true]{background:var(--paper);color:var(--base);border-color:var(--paper)}
+.ledger button span{display:block;font-size:12px;color:var(--gray);margin-top:5px;white-space:normal}.ledger button[aria-pressed=true]{background:var(--paper);color:var(--base);border-color:var(--paper)}
 .ledger button[aria-pressed=true] span{color:var(--base)}.ledger button:hover{border-color:var(--lime)}
 #detail{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;padding:23px;background:#29292e}
 #detail .micro{margin-bottom:9px;color:var(--lime)}#detail p{font-size:16px}#detail h3{margin:2px 0 8px}
@@ -43,6 +43,7 @@ pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;fon
 @media(max-width:375px){.bill{font-size:13px}.total,.total strong{font-size:14px}#trace{font-size:12px}}
 @media print{body{font-size:11px;background:white;color:#111}main,header,footer{width:100%}p,.intro,#summary h2,#summary p,h1 span,a,strong,.micro,header span:last-child,#detail .micro,#detail p,.white{color:#111}p,.intro,#summary p,#detail p{font-size:11px}h1{font-size:31px}h2,#summary h2{font-size:18px}#desk{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}section{padding:14px 0}.bill{font-size:11px;box-shadow:none;border:1px dashed #222;padding:18px}.bill h2,.total strong{font-size:15px}.bill p,.total{font-size:11px}#detail{display:grid;grid-template-columns:1fr 1fr;background:none;padding:14px 0;gap:18px}#trace,footer{font-size:10px}.ledger,button,.actions,.actions.end,#what,details{display:none!important}.codebar{display:none}#source,footer{padding:12px 0}header{padding:10px 0}}
 
+@media(forced-colors:active){input:checked+span,button[aria-pressed="true"],[role="button"][aria-pressed="true"]{text-decoration-line:underline!important;text-decoration-style:double!important;text-underline-offset:.14em!important}button:focus-visible,input:focus-visible+span{outline:3px solid Highlight!important;outline-offset:3px}.copy button.done::before{content:"✓ ";font-weight:700}}
 </style></head><body>
 
 <header><span>ClickHouse &nbsp;/&nbsp; AI Operations</span><span>Experiment 06 &nbsp; · &nbsp; Synthetic data</span></header>
@@ -56,7 +57,7 @@ pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;fon
 <div role="status" id="summary"><h2 id="call"></h2><p id="why"></p></div></div>
 <div class="bill">
 <h2>PILOT &nbsp; / &nbsp; LITE</h2>
-<p>17 records · 1 training row removed<br>1 identical replay removed · 15 pilot turns</p><div class="ruler"></div>
+<p>17 records · 1 training row removed<br>1 identical replay removed · 15 pilot turns across both routes</p><div class="ruler"></div>
 <div class="pair"><span>6 first turns</span><strong>48¢</strong></div>
 <div class="pair"><span>2 priced retries</span><strong>16¢</strong></div>
 <div class="pair stamp" id="line"><span>L6.2 &nbsp; Last retry</span><strong id="charge"></strong></div>
@@ -72,7 +73,7 @@ pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;fon
 <section aria-label="Task explorer">
 <h2>Follow a task through its retries</h2>
 <p class="sub">Each task has a fixed answer key. Only the final answer counts toward acceptance. Every turn counts toward spend.</p>
-<div class="ledger" role="group" aria-label="Choose a release check"><button data-i="0">T1<span>1 turn</span></button><button data-i="1">T2<span>2 turns</span></button><button data-i="2">T3<span>1 turn</span></button><button data-i="3">T4<span>2 turns</span></button><button data-i="4">T5<span>1 turn</span></button><button data-i="5">T6<span>2 turns</span></button></div>
+<div class="ledger" role="group" aria-label="Choose a release check"><button data-i="0">T1<span>1 Lite turn</span></button><button data-i="1">T2<span>2 Lite turns</span></button><button data-i="2">T3<span>1 Lite turn</span></button><button data-i="3">T4<span>2 Lite turns</span></button><button data-i="4">T5<span>1 Lite turn</span></button><button data-i="5">T6<span>2 Lite turns</span></button></div>
 <div id="detail" aria-live="polite"><div><div id="qid" class="micro"></div><h3 id="task"></h3><p id="expect"></p></div><div id="trace" class="mono"></div></div>
 <p class="sub">Slowest total model time including retries &nbsp; · &nbsp; Base 4.35 s &nbsp; / &nbsp; Lite 5.79 s. Staff review time is outside these figures.</p></section>
 <div id="source"><h2>Run the same test in ClickHouse</h2><p class="sub">One self-contained SELECT. The file includes the fixtures, expected labels and selected price. No accounts, real prompts, tables to create or external calls.</p>
