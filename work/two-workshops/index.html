@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two workshops, one guest · Notion marketing systems study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffcf6;color:#28252d;font:17px/1.46 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1090px;width:90%;margin:auto}header,footer,.flex,.receipt,.rail{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin:26px 0 38px;border-bottom:1px solid #d9d4c9;padding-bottom:16px;font-size:14px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.046em}h1{font-size:clamp(38px,5.5vw,67px);margin-bottom:12px}h2{font-size:32px;letter-spacing:-.03em}header b:before{content:"✳";font-size:23px;vertical-align:middle;color:#7d39bf;margin-right:8px}.lead{max-width:760px;font-size:18px;color:#4b4650}h3,legend,.mini,small{font-size:14px;font-weight:650}.layout{display:grid;grid-template-columns:41% 1fr;align-items:start;gap:40px;margin-top:34px}fieldset{padding:0;margin:0;border:none;min-width:0}legend{margin-bottom:12px;padding:0}label{position:relative;padding:15px 15px 15px 45px;border:1px solid #d3cec6;border-radius:10px;margin-bottom:10px;background:white;display:block;cursor:pointer}label.selected{background:#f4ecff;border:1.5px solid #753ab0;padding:14.5px 14.5px 14.5px 44.5px}input{position:absolute;left:11px;top:14px;accent-color:#7430aa;width:18px;height:18px}label b{display:block;font-size:16px}label span,small{display:block;color:#574f5f;font-size:14px;line-height:1.45;font-weight:400;margin-top:3px}button{font:600 15px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;border-radius:7px;min-height:44px;background:#2e2337;color:white;padding:12px 16px;cursor:pointer;border:1px solid #2e2337}button:hover{background:#694285;color:white}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #14745d;outline-offset:4px}.ghost{background:transparent;color:#382741}.rail{margin:9px 0 5px;justify-content:flex-start}.sheet{border:1px solid #cfc7b5;padding:24px 26px;background:white;border-radius:3px;box-shadow:4px 5px 0 #eae4d7;min-width:0}.mini{color:#6f368e;font-size:12px;letter-spacing:.09em}#tally{padding:6px 11px;background:#e1f3d1;border-radius:4px;font-size:14px;font-weight:600}.receipt{justify-content:flex-start;flex-wrap:nowrap;gap:12px;border-bottom:1px dashed #d3cec6;padding:14px 0}.receipt>span{background:#eee2fc;display:grid;place-items:center;font-size:18px;font-weight:750;width:38px;height:43px;border-radius:5px;flex-shrink:0}.receipt:nth-child(4)>span{background:#ffddbc}.receipt b{font-size:16px}.receipt small{font-size:13px}.stamp{margin-left:auto;font:600 12px/1.25 ui-monospace,monospace;text-transform:uppercase;padding:5px 7px;border:1px solid;border-radius:4px;color:#713c16;white-space:nowrap}.ok{color:#10654b}.call{font-size:16px;margin:17px 0 8px;min-height:66px}.call b{display:block;margin-bottom:4px}.hint{font-size:13px;color:#5d5365}.hint strong{color:#49276e}details{padding:16px 0;border-top:1px solid #d9d4c9}details p{margin:12px 0;max-width:810px;font-size:16px}summary{font-weight:600;cursor:pointer}code,pre{background:#f3efe9;padding:1px 4px;border-radius:3px;font-size:14px;overflow-wrap:anywhere}pre{padding:15px;white-space:pre-wrap}a{color:#68328f;text-underline-offset:3px}footer{border-top:1px solid #d9d4c9;padding:18px 0 30px;font-size:13px;color:#504955}footer a{margin-left:10px}.after{margin-top:28px}
+@media(max-width:770px){.layout{grid-template-columns:100%;gap:24px;margin-top:23px}header{margin:16px 0 26px;gap:5px;font-size:13px}.lead{font-size:16px}label{padding:10px 11px 10px 39px}label.selected{padding:9.5px 10.5px 9.5px 38.5px}input{top:9px;left:7px}.sheet{padding:19px 14px}.receipt{gap:9px}.receipt>span{width:25px;height:36px;font-size:16px}.stamp{padding:4px;font-size:11px}.receipt b{font-size:15px}.receipt small{font-size:12px}.rail{gap:5px}button{padding:11px 12px;font-size:14px}footer a{margin:0 9px 0 0}h2{font-size:29px}.call{min-height:0}.flex{gap:9px}.layout>div{min-width:0}}
+</style>
+<main><header><b>Notion Forms &nbsp; / &nbsp; Workshop operations</b><span>Independent experiment by Sebastian Becerra</span></header>
+<h1>Two workshops, one guest.</h1><p class="lead">Mira signs up for Forms twice and Automations once. Can you keep all three responses, offer her two seats and avoid a duplicate confirmation?</p>
+<div class="layout"><div>
+<fieldset><legend>Try a registration workflow</legend>
+<label><input name="path" type="radio" value="chain" checked><b>Chain two automations</b><span>The first creates a page. The second waits for that new page to send a request.</span></label>
+<label><input name="path" type="radio" value="person"><b>Process each guest once</b><span>Use one direct action and remember each guest across the whole series.</span></label>
+<label><input name="path" type="radio" value="seat"><b>Process each guest per workshop</b><span>Use one direct action and remember the guest and workshop together.</span></label>
+</fieldset>
+<div class="rail"><button id="retry">Replay first delivery</button><button class="ghost" id="reset">Reset</button></div><small id="retries" role="status">Replaying a delivery adds no new form response.</small></div>
+<div class="sheet" aria-live="polite"><div class="flex"><span class="mini">MIRA / GUEST 07</span><span id="tally">0 of 2 seats</span></div><h2 style="margin-top:14px">Attendance book</h2>
+<div id="book"><div class="receipt"><span>F</span><div><b>Forms</b><small>First request</small></div><div class="stamp">Stopped</div></div></div>
+<div class="call" id="out"><b>The second automation never starts.</b>A page created by another database automation does not start a new one.</div>
+<p class="hint"><strong>Local simulation.</strong> The seat register and confirmation queue are proposed integration logic. No email or Notion account is connected.</p>
+</div></div>
+<noscript>Enable JavaScript to try all three workflows. A direct action with a guest and workshop key would create two seats.</noscript>
+<div class="after"><details><summary>See the data contract and download the current run</summary>
+<p>Store each response in the form database. In a workspace with webhook actions, use the original registration trigger to send the relevant fields to a receiver. Verify the real payload and access in a test workspace before connecting any sender. Never depend on an automated page creation to trigger another database automation.</p>
+<p>In the receiver, resolve the guest against an existing verified identity. Quarantine ambiguous matches. Keep the raw response ID for audit and store a unique seat key for each guest and workshop occurrence. Reserve the seat and enqueue one confirmation in the same transaction. Retries must reuse the message key. No marketing consent is inferred.</p>
+<pre id="contract"></pre><div class="rail"><button id="save">Save run as JSON ↓</button><button id="sql" class="ghost">Get SQLite example ↓</button></div><p>Try the receiver in a fresh scratch database. Run the SQL twice. You should still have three responses and two queued confirmations. The sample does not send messages.</p></details>
+<details><summary>How to check the result before rollout</summary><p>Replay a copy of a registration, register for a second session, then reconcile the form database against distinct eligible guest and workshop pairs. Check missing seats as well as duplicate messages. Compare the time staff spend correcting the list. Keep reschedules, cancellations and unverified identities in review until each has its own tested policy.</p></details></div>
+<footer><span>Fictional records · December 2026 · Built with AI assistance</span><span><a href="https://www.notion.com/help/forms">Notion Forms</a><a href="https://www.notion.com/help/database-automations">Automation rules</a></span></footer></main>
+<script>
+const el=id=>document.getElementById(id),radios=[...document.querySelectorAll('input')];let retries=0,data;
+function simulate(mode,replays){
+ const records=[['R1','F','Forms','First request'],['R2','F','Forms','Second request'],['R3','A','Automations','Different workshop']];
+ const queue=new Set(),trace=[];
+ for(let [r,w,title,what] of records.concat(Array.from({length:replays},()=>records[0]))){
+  let key=mode==='chain'?null:mode==='person'?'07':'07/'+w;
+  let action=!key?'Stopped':queue.has(key)?'Skipped':'Queued';
+  if(key)queue.add(key);
+  trace.push({r,w,title,what,key,action})
+ }
+ return {mode,responseCount:records.length,deliveryReplays:replays,proposedQueue:[...queue],trace}
+}
+function draw(){
+ const m=radios.find(r=>r.checked).value;
+ radios.forEach(r=>r.parentElement.classList.toggle('selected',r.checked));
+ data=simulate(m,retries);el('book').replaceChildren();
+ let count=data.proposedQueue.length;
+ el('tally').textContent=count+' of 2 seats';el('tally').style.background=count===2?'#e1f3d1':'#fbe9d3';
+ data.trace.slice(0,3).forEach(({r,w,title,what,action})=>{
+  let row=document.createElement('div');row.className='receipt';row.innerHTML='<span>'+w+'</span><div><b>'+title+'</b><small>'+r+' · '+what+'</small></div><div class="stamp '+(action==='Queued'?'ok':'')+'">'+action+'</div>';el('book').append(row)
+ });
+ let msg={chain:['Both seats are missing.','Notion database automations cannot trigger one another. Use a direct action on the original submission.'],person:['A valid request got dropped.','The guest key already exists when Mira signs up for Automations. That second workshop needs a separate seat.'],seat:['Three responses. Two seats.','Both Forms requests map to 07/F. Automations gets 07/A. Each workshop has one confirmation queued.']}[m];
+ el('out').innerHTML='<b>'+msg[0]+'</b>'+msg[1];
+ let extra=retries?'R1 delivery replays · '+retries+'. '+(m==='chain'?'No action reached the receiver.':'No extra confirmation queued.'):'Replaying a delivery adds no new form response.';
+ el('retries').textContent=extra;el('retries').setAttribute('role','status');el('retry').disabled=retries>=25;
+ el('contract').textContent='Response   Seat key    Action\n'+data.trace.map(x=>x.r.padEnd(11)+(x.key||'—').padEnd(12)+x.action).join('\n');
+}
+el('retry').onclick=()=>{retries++;draw()};el('reset').onclick=()=>{radios[0].checked=true;retries=0;draw()};radios.forEach(r=>r.onchange=draw);
+el('sql').onclick=()=>{let sql=`-- Reference receiver, SQLite 3.42+. Replay this file twice against the same scratch database.
+-- Verified guest ID and specific occurrence ID are resolved before this transaction.
+-- The receipt is the trace. One outbox item represents one seat awaiting confirmation.
+BEGIN IMMEDIATE;
+CREATE TABLE IF NOT EXISTS response (
+  id TEXT PRIMARY KEY NOT NULL, guest TEXT NOT NULL, occurrence TEXT NOT NULL,
+  CHECK (length(trim(id)) > 0 AND length(trim(guest)) > 0 AND length(trim(occurrence)) > 0)
+);
+CREATE TABLE IF NOT EXISTS outbox (
+  guest TEXT NOT NULL, occurrence TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'pending',
+  PRIMARY KEY (guest, occurrence)
+);
+-- Three genuine responses plus a retry of the first delivery.
+INSERT INTO response (id, guest, occurrence) VALUES
+  ('R1','07','F'), ('R2','07','F'), ('R3','07','A'), ('R1','07','F')
+  ON CONFLICT(id) DO NOTHING;
+INSERT INTO outbox (guest, occurrence)
+  SELECT guest, occurrence FROM response WHERE id IN ('R1','R2','R3')
+  ON CONFLICT(guest, occurrence) DO NOTHING;
+COMMIT;
+SELECT guest, occurrence, state FROM outbox ORDER BY guest, occurrence;
+-- Production needs payload validation, collision review, consent checks, a retry-safe sender
+-- and a policy for cancellations and rebooking. This example queues work and sends nothing.
+`;let x=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));let b=document.createElement('a');b.href=x;b.download='workshop.sql';b.click();setTimeout(()=>URL.revokeObjectURL(x),2000)};el('save').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='registration-test.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};draw()
+</script></html>
