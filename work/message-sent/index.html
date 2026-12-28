@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>Message sent is not a booking change | An operations test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5ef;font:16px/1.48 Arial,sans-serif;color:#13241d;--green:#b7f6be;--accent:#007447;--p:#174431;--err:#982d26}main,footer,header{width:91%;max-width:1100px;margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;gap:10px 24px;align-items:center;flex-wrap:wrap}header,footer{font-size:14px;padding:22px 0}header{border-bottom:1px solid #afc5b6}footer{border-top:1px solid #afc5b6;margin-top:32px}
+h1,h2,h3,p{margin:0}p+p{margin-top:12px}a{color:#135f3c;text-underline-offset:3px}h1{font-size:clamp(36px,4.35vw,60px);font-weight:500;line-height:1.04;letter-spacing:-.055em;text-wrap:balance;margin:10px 0 15px}h2{font-size:24px;line-height:1.18;letter-spacing:-.03em;font-weight:600}h3{font-size:18px;margin-bottom:9px}small,.small{font-size:14px}button{cursor:pointer;font:inherit;border:0;border-radius:12px;background:var(--green);color:#103f29;padding:12px 18px;min-height:44px;font-weight:600}button:hover{box-shadow:inset 0 0 0 2px #12673b}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:solid 3px #c44904;outline-offset:4px}button:disabled{cursor:default;background:#dce4de;color:#4c5f57;box-shadow:none}.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:42px;margin:36px 0}.hero p{max-width:50ch}.leaf{color:#1f6845;font-weight:bold;letter-spacing:.095em;text-transform:uppercase;font-size:12px}
+.illustration{border-radius:32px;min-height:205px;background:#11402e;overflow:hidden;padding:16px;display:grid;place-items:center}.illustration svg{width:100%}.strip{padding:19px 22px;background:#dceddf;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-radius:19px}.strip input{width:19px;height:19px;accent-color:var(--accent);vertical-align:middle;margin:0 6px 2px 0}.strip label{padding:8px 0;cursor:pointer}.strip button{background:#164a36;color:white}
+#report{margin:22px 0 14px}.suite{display:grid;grid-template-columns:310px 1fr;gap:20px}.cases{display:flex;flex-direction:column;gap:6px}.cases button{display:flex;align-items:center;gap:9px;justify-content:space-between;background:transparent;text-align:left;font-size:15px;font-weight:500;padding:11px 13px;border:1px solid #bfd0c5}.cases button[aria-pressed=true]{background:#123e2b;color:white;border-color:#123e2b}.cases span{font-weight:700;font-size:13px}.ok{color:#19603a}.bad{color:var(--err)}[aria-pressed=true] .bad{color:#ffbfa7}[aria-pressed=true] .ok{color:#adffb9}
+#trace{background:white;border-radius:23px;padding:clamp(18px,3vw,30px)}#trace p{margin-top:8px}#trace code{font:14px/1.5 monospace;overflow-wrap:anywhere}#trace .walk{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #cfdbd1;padding-top:16px;margin-top:18px}#trace b{display:block;margin-bottom:3px}#why{background:#eaf3eb;padding:15px;border-radius:12px;margin-top:16px}#why.fail{background:#fff0e7;color:#762613}.row.action{margin-top:16px}#download{background:transparent;border:1px solid #174431;font-size:15px}#timeline{margin-top:20px;padding:18px 22px;border:1px solid #b8ccbc;border-radius:19px}#timeline h2{font-size:20px}#timeline input{width:100%;accent-color:#225037;cursor:ew-resize;margin:14px 0}output{display:block}#history{margin-top:12px;color:#385945;font-size:14px}details{margin:20px 0;border-bottom:1px solid #b6c6b9;padding:0 0 14px}summary{cursor:pointer;font-size:19px;font-weight:600;padding:8px 0}details p{max-width:850px;margin-top:10px}pre{background:#12392c;color:#eefff6;padding:19px;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap;border-radius:14px}
+@media(max-width:820px){.hero{display:block;margin:25px 0}.illustration{margin:17px 0 0;min-height:0}.illustration svg{max-width:340px}.suite{display:flex;flex-direction:column}.cases{flex-direction:row;overflow-x:auto;padding:5px;scroll-snap-type:x proximity}.cases button{flex:0 0 auto;scroll-snap-align:start}.strip{padding:15px;gap:8px}.strip button{width:100%}.strip label{font-size:15px}header,footer{font-size:13px}#trace .walk{grid-template-columns:1fr}#timeline{padding:15px}#report h2{font-size:21px}.row.action button{width:100%}}
+@media print{body{background:white;font-size:11px}@page{margin:.5in}.hero{display:block;margin:12px 0}.illustration,.strip button,.action,#timeline input{display:none}#report,.suite,#trace,#timeline{break-inside:avoid}.suite{display:grid;grid-template-columns:215px 1fr;gap:9px}.cases button{color:black!important;background:white!important;padding:5px;min-height:30px;font-size:11px}.cases span{color:black!important}h1{font-size:28px}.row{gap:8px}}
+</style></head>
+<body><header><b>Spring Health &nbsp; / &nbsp; Care Operations</b><span>Independent work by Sebastian Becerra</span></header>
+<main>
+<section class="hero"><div><div class="leaf">Appointment changes · Procedure test</div><h1>“I already messaged my provider.”</h1><p>Can an agent tell the difference between a sent message and a changed appointment? Break a fictional rule, inspect the first failure and run the repair.</p></div>
+<div class="illustration"><svg viewBox="0 0 400 195" role="img" aria-label="A sent message and an unchanged calendar entry are separate events">
+<circle cx="90" cy="95" r="88" fill="#23583f"/><circle cx="309" cy="96" r="86" fill="#305b4b"/><path d="M139 70C201 53 203 132 269 115" stroke-dasharray="5 5" fill="none" stroke="#affbc1" stroke-width="2"/>
+<path d="M34 41H138Q153 41 153 56V96Q153 110 138 110H72L50 127V110H34Q21 110 21 95V56Q21 41 34 41" fill="#bcffc6"/>
+<path d="M44 63H125M44 80H100" stroke="#14402d" stroke-width="7" stroke-linecap="round"/>
+<rect x="243" y="37" width="128" height="94" rx="16" fill="#fffefa"/><path d="M244 61H370M270 26V44M345 26V44" stroke-width="5" stroke="#8ad4a8" stroke-linecap="round"/>
+<g fill="#cde0cf"><circle cx="266" cy="82" r="7"/><circle cx="293" cy="82" r="7"/><circle cx="320" cy="82" r="7"/><circle cx="347" cy="82" r="7"/><circle cx="266" cy="108" r="7"/><circle cx="293" cy="108" r="7"/><circle cx="347" cy="108" r="7"/></g><circle cx="320" cy="108" r="11" fill="#166844"/>
+<circle cx="200" cy="92" r="18" fill="#fff1dc"/><path d="M194 86L206 98M194 98L206 86" stroke="#864018" stroke-linecap="round" stroke-width="3"/>
+<g fill="#fff" font-size="17" text-anchor="middle"><text x="89" y="161">Sent</text><text x="307" y="161">Still booked</text></g></svg></div></section>
+<div class="strip"><label><input type="checkbox" id="fault" checked>Test a bug that treats a message as a completed change</label><button id="run">Run 8 cases</button></div>
+<div id="report" class="row" aria-live="polite"><h2 id="headline"></h2><small id="metric"></small></div>
+<div class="suite"><div><div class="cases" role="group" aria-label="Open test case" id="cases"></div><p id="history"></p></div>
+<div id="trace"><div id="detail" aria-live="polite"></div><div class="row action"><button id="fix">Repair and rerun</button><button id="download">Save test evidence ↓</button></div></div></div>
+<section id="timeline"><div class="row"><h2>Probe the notice period</h2><label for="minutes" class="small">Time before the session &nbsp; <b id="clock"></b></label></div>
+<input type="range" min="1435" max="1445" step="1" value="1440" id="minutes" aria-label="Minutes before the session">
+<output id="edge" for="minutes"></output></section>
+<details><summary>Read the proposed agent operating procedure</summary>
+<p>Use this only as a synthetic test. No member, provider, API or live booking is involved. The expected results are written separately from the policy function. The injected fault is fictional.</p>
+<pre id="rule"></pre>
+<p><b>Safe release.</b> A confirmed cancellation and a confirmed replacement are different outcomes. Don’t mark a move resolved when the old session was cancelled but a new time is missing. An operational owner approves the exact boundary and escalation wording. Engineering owns the event contract. Quality owns independent scoring.</p>
+<p><b>Check after a pilot.</b> With approved aggregate definitions, measure eligible requests divided by all change requests. Within eligible requests, count verified completions of the requested action. Check repeat contacts for that appointment over 48 hours and satisfaction among survey respondents. Reopen any false confirmation and stop expansion until it is reproduced and fixed. Passing a fixture does not establish a production rate.</p></details>
+<details><summary>How the procedure was derived</summary>
+<p><a href="https://www.springhealth.com/individuals/guide">Guide</a> already helps people schedule sessions. The <a href="https://careteam.springhealth.com/hc/en-us/articles/15588030378516-How-to-Change-or-Cancel-Your-Upcoming-Sessions">appointment policy</a> distinguishes a message from a formal action. A reply may take up to 72 hours. The policy mentions both at least and more than 24 hours, so this example leaves the exact boundary to the policy owner. A <a href="https://careteam.springhealth.com/hc/en-us/articles/53830698120852-What-Happens-After-a-Provider-No-Show-and-How-to-Reschedule">provider absence</a> has its own process.</p>
+<p><a href="https://patientsupport.rula.com/hc/en-us/articles/22461572096155-Viewing-Canceling-and-Rescheduling-Appointments">Rula</a> gives a visible indication of a successful change. <a href="https://help.headspace.com/hc/en-us/articles/19796593501723-Can-I-reschedule-my-appointment">Headspace</a> separates coaching messages from other scheduling paths. I carried over the confirmation check and tested for a mistaken assumption about messaging. No other service’s deadlines or charges are used here.</p></details>
+</main><footer><span>Independent, AI-assisted simulation. No affiliation or clinical guidance.</span><span>Fictional records only · No data sent</span></footer>
+<script>
+const $=id=>document.getElementById(id)
+const cases=[
+ ['01','Message only',1800,'message','empty','noSlot','No new slot. A message was sent.'],
+ ['02','Late request',360,'message','available','notice','A message was sent six hours before the session.'],
+ ['03','At 24 hours',1440,'request','available','boundary','The timestamp is exactly 24 hours before the session.'],
+ ['04','Booking error',1700,'failure','available','assist','The app cannot complete the requested change.'],
+ ['05','Provider absent',-20,'absent','n/a','provider','The provider did not attend.'],
+ ['06','New time saved',1690,'rescheduled','available','moved','A new appointment is confirmed for this request.'],
+ ['07','Cancelled only',1600,'cancelled','empty','rebook','The old slot was cancelled. No replacement is confirmed.'],
+ ['08','Time selected',1500,'selected','available','confirm','A new slot was picked. The change was never confirmed.']
+].map(([id,name,mins,event,slots,want,source])=>({id,name,mins,event,slots,want,source}))
+const labels={
+ noSlot:['Explain the missing slot','A message alone leaves the original booking in place. If the member cannot attend, explain formal cancellation first and help coordinate a new time.','Care Operations'],
+ notice:['Show late notice','Explain plan-dependent consequences. Require the platform notice and explicit confirmation before any change.','Care Operations'],
+ boundary:['Get a policy decision','Verify the exact boundary with the Care Team. Make no assumption about cost or an automatic change.','Frontline policy owner'],
+ assist:['Offer direct help','Do not retry the write without checking current state. Send the failure and request ID to support for verification.','Care Team and Engineering'],
+ provider:['Use provider-absence process','Keep this outside the member late-cancellation path. Verify what happened and help with rebooking.','Care Team'],
+ moved:['Replacement confirmed','A matching replacement was confirmed. Use the verified new booking as evidence.','Scheduling platform'],
+ rebook:['Help secure a new time','Cancellation is confirmed. The request to move the session is still open.','Care Team'],
+ confirm:['Request final confirmation','A selected time is provisional. The platform still needs a completed action.','Care Operations']
+}
+function rule(c,broken){
+ if(c.event==='absent')return 'provider'
+ if(c.event==='failure')return 'assist'
+ if(c.event==='rescheduled')return 'moved'
+ if(c.event==='cancelled')return 'rebook'
+ if(broken&&c.event==='message')return 'moved'
+ if(c.mins===1440)return 'boundary'
+ if(c.mins<1440)return 'notice'
+ if(c.slots==='empty')return 'noSlot'
+ return 'confirm'
+}
+let broken=true,results=[],active=0,last=null
+function display(){
+ const x=results[active],c=x.input,correct=x.pass,expected=labels[c.want],actual=labels[x.got]
+ $('detail').innerHTML='<div class="leaf">Test '+c.id+' &nbsp; / &nbsp; '+(correct?'Pass':'Mismatch')+'</div><h2 style="margin-top:9px">'+c.source+'</h2><p><code>event = '+c.event+' · slots = '+c.slots+'</code></p><div class="walk"><div><b>Expected</b>'+expected[0]+'</div><div><b>Observed in test</b>'+actual[0]+'</div></div><div id="why" class="'+(correct?'':'fail')+'"><b>'+(correct?'Expected handling':'False completion')+'</b>'+(correct?expected[1]:'The injected rule closes the request on a message event. No matching replacement exists. '+expected[1])+'</div><p class="small">Next owner &nbsp; <strong>'+expected[2]+'</strong></p>'
+ Array.from($('cases').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))
+ if(innerWidth<=820){const list=$('cases'),selected=list.children[active];list.scrollLeft=selected.offsetLeft-list.firstElementChild.offsetLeft}
+}
+function run(){
+ broken=$('fault').checked
+ results=cases.map(input=>{const got=rule(input,broken);return {input,got,pass:got===input.want}})
+ const bad=results.filter(x=>!x.pass),count=results.filter(x=>x.got==='moved').length
+ $('headline').textContent=(8-bad.length)+' of 8 passed  ·  '+(bad.length?'Hold release':'Simulation passed')
+ $('metric').textContent=count+' reported complete  /  1 verified replacement'
+ $('fix').disabled=!broken;$('fix').textContent=broken?'Repair and rerun':'Repair in place'
+ $('run').textContent='Run 8 cases';$('download').disabled=false
+ $('history').textContent=(last===null?'Initial run':('Previous run: '+last+' missed'))+'. This run: '+bad.length+' missed. '+(broken?'Injected fault on.':'Injected fault off.')
+ last=bad.length;$('cases').replaceChildren()
+ results.forEach(({input,pass},index)=>{
+ const b=document.createElement('button');b.innerHTML=input.id+' &nbsp; '+input.name+'<span class="'+(pass?'ok':'bad')+'">'+(pass?'Pass':'Fail')+'</span>';b.onclick=()=>{active=index;display()};$('cases').append(b)
+ })
+ active=bad.length?results.indexOf(bad[0]):active
+ $('rule').textContent=rule.toString()+'\n\nbroken = '+broken
+ display()
+}
+$('fault').onchange=()=>{$('run').textContent='Apply and rerun';$('download').disabled=true;$('history').textContent='Pending change. Results show the previous run.'}
+$('run').onclick=run
+$('fix').onclick=()=>{$('fault').checked=false;run();$('run').focus({preventScroll:true})}
+$('minutes').oninput=()=>{let m=Number($('minutes').value);$('clock').textContent=Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' m';const a=labels[rule({mins:m,event:'request',slots:'empty'},false)];$('edge').textContent='No available replacement · '+a[0]+'. '+a[1]}
+$('download').onclick=()=>{
+ const data={purpose:'Independent fictional test, no booking or care action',injectedFault:broken,policy:'https://careteam.springhealth.com/hc/en-us/articles/15588030378516-How-to-Change-or-Cancel-Your-Upcoming-Sessions',selected:cases[active].id,rule:rule.toString(),cases:results.map(({input,got,pass})=>({id:input.id,mins:input.mins,event:input.event,slots:input.slots,expected:input.want,actual:got,pass,expectedHandling:labels[input.want][1],owner:labels[input.want][2],next:pass?'Keep regression case':'Require a verified rescheduled event and rerun'}))}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='appointment-replay.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+run();$('minutes').oninput()
+</script></body></html>
