@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Is a faster handoff a better one? · A BlinkRx tabletop pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202627;background:#f6f6f4;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main,header,footer{width:min(1110px,92%);margin:auto}button{font:inherit;font-weight:620;padding:12px 18px;cursor:pointer;background:#fff;color:#252728;border:1px solid #aaaeb0;border-radius:8px}button:hover{box-shadow:inset 0 0 0 1px}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #145c89;outline-offset:4px}.red{background:#b81e3a;color:white;border-color:#b81e3a}.red:hover{background:#961830}button:disabled{opacity:.6;cursor:auto}
+a{color:#99223b;text-underline-offset:4px}header,.between,.strip,.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}header,.between{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid #c3c6c5}.label,.tag{font-size:13px;text-transform:uppercase;letter-spacing:.085em;color:#a41c35;font-weight:750}.by,small,.hint{font-size:14px;color:#525a5d}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:650;letter-spacing:-.045em;line-height:1.05}h1{font-size:clamp(41px,5.6vw,76px);max-width:740px}h2{font-size:clamp(29px,3.3vw,43px);margin:12px 0}h3{font-size:21px;margin-bottom:4px;line-height:1.2}p{max-width:68ch}
+#start{display:grid;grid-template-columns:2fr 1fr;gap:5%;padding:50px 0 32px;align-items:center}.hero p{font-size:20px;max-width:50ch;margin:22px 0}.watch{display:block;width:min(100%,300px);margin:auto}
+.board{background:white;padding:clamp(17px,2.8vw,33px);border-top:5px solid #b81e3a;box-shadow:0 5px 24px #31464f0c;border-radius:3px 3px 14px 14px}.rule{padding-bottom:18px;border-bottom:1px solid #ddd}.rule strong{color:#a41c35}.strip{gap:20px;margin-top:20px}.strip label{display:flex;align-items:center;gap:8px}input{accent-color:#b81e3a;width:20px;height:20px}
+.demo{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}.demo b{display:block;font-size:18px;line-height:1.25;margin-bottom:6px}.demo p{color:#475355}
+#active,#results{padding:32px 0 18px}.clock{font-size:34px;font-weight:650;font-variant-numeric:tabular-nums}.run{display:grid;grid-template-columns:1.7fr 1fr;gap:24px;align-items:start;margin:20px 0}.side{background:#fff3e5;border:1px solid #ecdcc5;padding:21px;position:sticky;top:10px;min-width:0}
+.line{width:100%;display:grid;grid-template-columns:64px 54px 1fr 28px;gap:10px;text-align:left;align-items:center;border:0;border-bottom:1px solid #d6dcdd;border-radius:0;padding:13px 8px;font-weight:480;color:#202627;background:#fff}.line:hover{background:#f7f5f2}.line[aria-pressed=true]{background:#e4f3eb}.line time,.line strong{font-variant-numeric:tabular-nums;font-weight:650}.plus{font-size:21px;font-weight:700;line-height:1.2;text-align:center;color:#9c1a36}.line[aria-pressed=true] .plus{color:#14583a}.line small{display:block;font-size:13px}.side h3{margin-top:8px}.side ol{padding-left:22px}.side li{padding:8px 0}.side button{width:100%;margin-top:9px}.side .remove{width:auto;display:block;color:#8b1932;background:none;border:0;border-radius:0;text-decoration:underline;font-size:14px;margin:2px 0;padding:4px 0}.side .hint{margin:10px 0}.safe{color:#175c44}.errors{color:#922039}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0}.pair .board{border-color:#353e40}.pair h3{font-size:25px}.pair ul{padding-left:20px;margin-bottom:0}.pair li{margin:5px 0}.result{padding:18px 0}.result p{margin:10px 0}.summary{font-size:25px;font-weight:640;line-height:1.25}
+details{border-top:1px solid #c3c6c5;padding:16px 0}summary{font-weight:660;cursor:pointer}details p{margin:12px 0}.guide{margin:32px 0}footer{font-size:14px;color:#4d5657;padding:16px 0 32px}footer a{display:inline-block;margin-right:14px;padding-top:12px}#nextBlock{padding:48px 0;max-width:720px}#nextBlock p{margin:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){#start,.demo,.run,.pair{grid-template-columns:1fr;gap:16px}#start{padding:28px 0 14px}.watch{display:none}.hero p{font-size:18px;margin:18px 0}.line{grid-template-columns:54px 45px 1fr 22px;gap:6px;font-size:14px;padding:11px 4px}.strip{gap:14px}.side{position:static}.clock{font-size:22px}header{padding:14px 0;gap:6px}.board{padding:15px}.run{margin-top:12px}.run .board{padding:11px}.line small{font-size:12px}.demo{margin-top:18px}.guide{margin-top:24px}.actions{gap:9px}.actions button{padding:11px 12px}}
+@media print{button,.strip,details,.watch{display:none}.board{box-shadow:none}.guide{margin:0}#start{display:block;padding:14px 0}#start h1{font-size:39px}#results{padding-top:12px}.hero p{font-size:16px}.pair,.run{gap:12px}.side,.board{padding:12px}body{font-size:14px}.side{position:static}header,main,footer{width:97%}.result{padding:8px 0}}
+</style></head><body>
+<header><div class="label">BlinkRx &nbsp; / &nbsp; Partner tooling pilot</div><span class="by">Independent exercise by Sebastian Becerra</span></header>
+<main>
+<section id="intro">
+<div id="start">
+<div class="hero">
+<h1>Is a faster handoff a better one?</h1>
+<p>Build the provider desk’s 10 a.m. follow-up list twice. Work from a raw feed in one round and check a proposed list in the other. Then compare time and mistakes.</p>
+<div class="actions"><button class="red" id="begin">Start round one</button><button id="inspect">See a worked example</button></div>
+<div class="strip"><label><input type="checkbox" id="reverse">Try the draft first</label><label><input type="checkbox" id="untimed">Skip timing</label><label><input type="checkbox" id="swap">Swap the two feeds</label></div>
+</div>
+<svg class="watch" viewBox="0 0 310 328" aria-hidden="true">
+<rect x="131" y="6" width="48" height="21" rx="5" fill="#333a40"/><path d="M155 20v30M244 74l17-20" stroke="#333a40" stroke-width="12"/><path d="M253 46l17 15" stroke="#b81e3a" stroke-width="14"/>
+<circle cx="155" cy="178" r="141" fill="#fff" stroke="#d7d6d5" stroke-width="7"/>
+<g fill="none" stroke="#464d52" stroke-width="10"><circle cx="155" cy="178" r="117" stroke-dasharray="1.8 10.45"/></g>
+<path d="M155 178V72A106 106 0 0 1 239 243Z" fill="#ffdde0"/>
+<circle cx="155" cy="178" r="94" stroke="#a2a7a8" stroke-width="1.5" fill="none"/>
+<path d="M128 157l112 86" stroke="#bc1735" stroke-linecap="round" stroke-width="7"/><circle cx="155" cy="178" r="11" fill="#343d41"/>
+<path d="M99 220l15 15 29-33" fill="none" stroke="#17745c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+<div class="board"><p class="rule"><strong>Fictional desk rule.</strong> Keep one line per open office request. Use the latest requested channel by event time, even if the feed is out of order. A withdrawal removes the request. An identical repeat adds nothing.</p>
+<div class="demo"><div><b>Two comparable shifts</b><p>Each has four request IDs and eight messages. Choose the exact lines the desk should follow up on.</p></div>
+<div><b>Check the draft</b><p>The proposed rule picks the last line to arrive. A delayed update can leave a stale channel on the list.</p></div>
+<div><b>Quality comes first</b><p>Lock each list when ready. There’s no countdown. No calls or messages will be sent.</p></div></div>
+</div>
+</section>
+<section hidden id="active" aria-labelledby="roundName">
+<div class="between"><div><div class="label" id="stage"></div><h2 id="roundName" tabindex="-1"></h2></div><div id="clock" class="clock" aria-live="off"></div></div>
+<p id="instruction"></p>
+<div class="run">
+<div class="board"><h3>Messages in arrival order</h3><p class="hint">Times show when the office made the request. Select a line to add or remove it.</p><div id="feed"></div></div>
+<div class="side"><div class="label">10 a.m. · Provider desk</div><h3>Follow-up slip</h3><div id="slip" aria-live="polite"></div>
+<p class="hint">One line per open ID. Latest event time wins. Drop withdrawals and ignore repeated copies.</p><button id="lock" class="red">Lock this list</button></div>
+</div><button id="abandon">Discard both rounds</button></section>
+<section id="nextBlock" hidden><div class="label">First list saved in this tab</div><h2 id="switchTitle" tabindex="-1">Now swap methods.</h2><p id="switchNote"></p><button id="resume" class="red">Start round two</button></section>
+<section id="results" hidden><div class="label" id="mode"></div><h2 id="verdict" tabindex="-1"></h2><p id="readout"></p><div class="pair" id="outcomes"></div>
+<div class="board"><h3>What I’d change before another pilot</h3><p id="fix"></p><p class="hint">This check runs locally against predefined answers. It does not edit the lists you submitted.</p></div>
+<div class="result"><p>Save the evidence for a partner review or swap which method you try first. Repeat attempts have a practice effect.</p><div class="actions"><button class="red" id="save">Save pilot notes</button><button id="again">Start over</button></div></div></section>
+<section class="guide" aria-label="Pilot plan">
+<details><summary>Where the idea comes from</summary><p>BlinkRx offers provider reminders and updates based on preferences. AssistRx describes specific pharmacy status messages. Phil shows partners where work is slowing down. A useful pilot should test what staff actually pass on, including whether the preferred channel survives a delay.</p><p>This exercise invents a small office request log and a flawed draft rule. It makes no claim about any of these services’ internal tools.</p></details>
+<details><summary>What needs to be true before live use?</summary><p><b>Partner lead.</b> Confirm channel rules, a trusted time source and a fallback owner. Have staff rotate both order and fixture assignments across a larger set. Count missed requests, wrong channels, extra contacts, time including corrections and repeat use over two weeks.</p>
+<p><b>Engineering.</b> Deduplicate on event ID and sort by event time. Hold conflicting updates with identical timestamps for a person. If the feed is delayed or unavailable, return to the approved manual list and alert the service owner.</p>
+<p><b>Privacy and operations.</b> Get access scope, audit records, retention and the incident path reviewed with Security, Privacy and Compliance before real data enters a pilot. Keep decisions about who gets contacted out of generated text.</p>
+<p><b>Rollout decision.</b> One wrong destination, missed request or duplicate means stop and correct the rule. Only expand after independent review on new examples and a credible reduction in handling time. If a simple rule works, keep it. Consider AI later for phrasing a reviewed note.</p></details>
+</section></main>
+<footer>Independent, AI-assisted work sample for Blink Health. Synthetic administrative events only. No patient information, live AI or connected systems.<br>
+<a href="https://www.blinkrx.com/providers">BlinkRx for Providers</a><a href="https://www.blinkrx.com/life-sciences">Program rules</a><a href="https://www.assistrx.com/how-iassist-improves-prescription-journey-visibility/">AssistRx</a><a href="https://phil.us/revolutionizing-patient-access-introducing-the-philrx-platform/">Phil</a></footer>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const sets=[
+ [['21','02','Fax'],['34','24','Portal'],['67','08','Fax'],['21','32','Phone'],['51','45','Portal'],['21','11','Portal'],['67','08','Fax'],['34','28','Withdrawn']],
+ [['82','11','Phone'],['65','15','Portal'],['18','06','Fax'],['65','39','Fax'],['82','42','Withdrawn'],['99','32','Portal'],['65','28','Phone'],['99','32','Portal']]
+];
+const keys=[[3,4,2],[2,3,5]], channels=['Manual','Draft'];
+let selected=new Set(),k=0,n=0,method=0,started=0,clock=null,obs=[],edits=0,text='',demo=false;
+const code=r=>r.join('|');
+const label=r=>'R'+r[0]+' · 09:'+r[1]+' · '+r[2];
+const removeWithdrawals=rs=>rs.filter(r=>r[2]!=='Withdrawn');
+const last=rows=>removeWithdrawals([...new Map(rows.map(r=>[r[0],r])).values()]);
+function correct(rows){
+ const uniq=[...new Map(rows.map(r=>[code(r),r])).values()];
+ const results=[];
+ for(const id of new Set(uniq.map(r=>r[0]))){
+  const group=uniq.filter(r=>r[0]===id).sort((a,b)=>Number(b[1])-Number(a[1]));
+  if(group.length>1&&group[0][1]===group[1][1])return null;
+  results.push(group[0]);
+ }
+ return removeWithdrawals(results);
+}
+const truth=i=>keys[i].map(x=>sets[i][x]);
+function score(i,rows){
+ const baseline=truth(i),matches=rows.filter(r=>baseline.some(z=>code(z)===code(r))).length;
+ let missed=0,extra=0,wrong=0,notes=[];
+ for(const t of baseline){
+  const active=rows.filter(x=>x[0]===t[0]);
+  if(active.length===0){missed++;notes.push('Missing '+label(t)+'.');continue}
+  if(!active.some(x=>code(x)===code(t))){wrong++;notes.push('Replace '+label(active[0])+' with '+label(t)+'.')}
+  if(active.length>1){extra+=active.length-1;notes.push('Keep only '+label(t)+'.')}
+ }
+ for(const r of rows)if(!baseline.some(x=>x[0]===r[0])){extra++;notes.push('Remove R'+r[0]+'. The office withdrew its request.')}
+ return {matches,missed,wrong,extra,notes,pass:!(missed+wrong+extra)};
+}
+function screen(section,focus){
+ ['intro','active','nextBlock','results'].forEach(s=>$(s).hidden=s!==section);
+ $(focus).focus({preventScroll:true});window.scrollTo(0,0);
+}
+function toggle(r){
+ const id=code(r);
+ if(selected.has(id))selected.delete(id);else selected.add(id);
+ edits++;slip();
+}
+function slip(){
+ const rows=[...selected].map(id=>id.split('|'));
+ $('slip').replaceChildren();
+ const num=document.createElement('p');num.className='hint';num.textContent=rows.length+' selected · '+edits+' changes';$('slip').append(num);
+ const list=document.createElement('ol');
+ rows.forEach(r=>{
+  const li=document.createElement('li');li.textContent=label(r)+' ';
+  const b=document.createElement('button');b.textContent='Remove';b.className='remove';b.setAttribute('aria-label','Remove '+label(r));
+  b.onclick=()=>{toggle(r);const target=sets[k].findIndex(v=>code(v)===code(r));$('feed').children[target].focus()};li.append(b);list.append(li);
+ });
+ $('slip').append(list);
+ [...$('feed').children].forEach((e,i)=>{
+  const active=selected.has(code(sets[k][i]));
+  e.setAttribute('aria-pressed',String(active));e.querySelector('.plus').textContent=active?'✓':'+';
+ });
+}
+function seconds(){return Math.round((performance.now()-started)/100)/10}
+function run(){
+ n=obs.length;
+ method=Number($('reverse').checked)!==n?1:0;k=Number($('swap').checked)!==n?1:0;edits=0;
+ $('stage').textContent='Round '+(n+1)+' of 2 · Feed '+(k?'B':'A');
+ $('roundName').textContent=method?'Check the proposed slip.':'Build the slip yourself.';
+ $('instruction').textContent=method?'The draft picked the final arrival for each ID. Remove any stale lines and add the correct ones.':'Start with an empty list. Choose the latest active line for each ID. Repeated copies move together.';
+ selected=new Set(method?last(sets[k]).map(code):[]);
+ $('feed').replaceChildren();
+ sets[k].forEach((r,i)=>{
+  const b=document.createElement('button');b.className='line';
+  b.innerHTML='<time>09:'+r[1]+'</time><strong>R'+r[0]+'</strong><span>'+r[2]+'<small>Event '+(1+k)+'·'+String(sets[k].findIndex(v=>code(v)===code(r))+1).padStart(2,'0')+'</small></span><span aria-hidden="true" class="plus"></span>';
+  b.onclick=()=>toggle(r);$('feed').append(b);
+ });
+ slip();screen('active','roundName');
+ started=performance.now();$('clock').textContent=$('untimed').checked?'Untimed':'0.0 s';
+ if(!$('untimed').checked)clock=setInterval(()=>{$('clock').textContent=seconds().toFixed(1)+' s'},200);
+}
+function saveRound(){
+ clearInterval(clock);
+ if($('active').hidden)return;
+ const time=$('untimed').checked?null:seconds(),rows=[...selected].map(x=>x.split('|'));
+ obs.push({i:k,method,rows,time,edits,...score(k,rows)});
+ if(obs.length===1){
+  $('switchNote').textContent='The next feed uses different IDs. '+(method?'Build the new list from scratch.':'Check the proposed list before locking it.')+' Both scores appear together at the end.';
+  screen('nextBlock','switchTitle');
+ }else results();
+}
+function results(){
+ const clean=obs.every(r=>r.pass);
+ $('mode').textContent=demo?'Worked example · No measured timing':'Your local run · Two observations';
+ $('verdict').textContent=clean?'Both lists match. Test another shift.':'Fix the handoff before expanding.';
+ $('readout').textContent=clean?'Both lists used the correct event times and channels. One pair of tasks cannot establish a time saving. Test more people with the order reversed.':'At least one slip needs correction. Check the source times below before drawing a conclusion about speed.';
+ $('outcomes').replaceChildren();
+ text='BlinkRx | Independent administrative pilot\n'+$('mode').textContent+'\n'+$('verdict').textContent+'\n'+$('readout').textContent+'\n';
+ obs.forEach((r,i)=>{
+  const name=channels[r.method]+' · '+(r.i?'B':'A'),time=r.time==null?'Untimed':r.time.toFixed(1)+' s';
+  const a=document.createElement('section');a.className='board';
+  a.innerHTML='<p class="label">Round '+(i+1)+' · '+name+'</p><h3>'+time+' · '+r.matches+'/3 matched</h3><p class="'+(r.pass?'safe':'errors')+'">'+r.missed+' missed · '+r.wrong+' wrong '+(r.wrong===1?'line':'lines')+' · '+r.extra+' extra</p>';
+  const list=document.createElement('ul');
+  (r.pass?['All three open requests have the current channel.']:r.notes).forEach(v=>{let li=document.createElement('li');li.textContent=v;list.append(li)});a.append(list);
+  const det=document.createElement('details');det.style.marginTop='16px';
+  det.innerHTML='<summary>Compare to the answer key</summary><p><b>On this slip</b><br>'+(r.rows.map(label).join('<br>')||'Empty')+'</p><p><b>Expected</b><br>'+truth(r.i).map(label).join('<br>')+'</p><p>'+r.edits+' line changes during review.</p>';
+  a.append(det);$('outcomes').append(a);
+  text+=['','Round '+(i+1)+' | '+name,time+' | '+r.edits+' changes | '+r.matches+'/3 matched',r.missed+' missed | '+r.wrong+' incorrect | '+r.extra+' extra',...r.notes,'On this slip',...(r.rows.length?r.rows.map(label):['Empty']),'Expected',...truth(r.i).map(label),'Source events in arrival order',...sets[r.i].map(label),''].join('\n');
+ });
+ const passes=sets.filter((rows,i)=>score(i,correct(rows)).pass).length;
+ const fails=sets.filter((rows,i)=>!score(i,last(rows)).pass).length;
+ $('fix').textContent='The last-arrival rule gets '+fails+' of 2 feeds wrong. It would route R21 to the portal and R65 to the phone. Use event time after removing identical copies. That correction matches '+passes+' of 2 answer keys. Ask a person to resolve a time tie with different channels.';
+ text+='\n'+$('fix').textContent+'\nReview access with Privacy and Security. Return to the approved manual process if the source is late. Stop on any missed, duplicate or misdirected contact. Test correct completion time in a larger counterbalanced pilot before rollout.\nNo outbound changes. Fictional fixtures only.';
+ screen('results','verdict');
+}
+function reset(){clearInterval(clock);demo=false;obs=[];text='';$('outcomes').replaceChildren();$('slip').replaceChildren();selected.clear();screen('intro','begin')}
+$('begin').onclick=()=>{demo=false;obs=[];run()};$('resume').onclick=run;$('lock').onclick=saveRound;
+$('inspect').onclick=()=>{demo=true;obs=sets.map((s,i)=>{let rows=i?last(s):truth(0);return {i,method:i,rows,edits:i?0:3,time:null,...score(i,rows)}});results()};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.download=demo?'example-shift.txt':'my-shift.txt';
+ a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+};
+$('abandon').onclick=reset;$('again').onclick=reset;
+</script></body></html>
