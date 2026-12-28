@@ -29,7 +29,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}th{bord
 <p id="change"></p></div></article>
 <section aria-label="Test results"><div id="status" role="status"><b id="count"></b><div><h2 id="decision"></h2><p id="why"></p></div></div>
 <table aria-label="Executable acceptance cases"><thead><tr><th>Test</th><th>Request for R17</th><th>Expected</th><th>Returned</th><th>Result</th></tr></thead><tbody></tbody></table>
-<div class="bottom"><button id="file">↓ &nbsp; Download test workbook (.xlsx)</button><span>Three editable sheets include the scope, this run and open actions. The client owns acceptance. No approval is recorded here.</span></div></section>
+<div class="bottom"><button id="file">↓ &nbsp; Download test workbook (.xlsx)</button><span>Enter exact outputs in column F of Test run to recalculate the checks. Handover preserves the actions at export. Update those with the client after a rerun.</span></div></section>
 <details><summary>Read the two fictional bulletins and the rules</summary>
 <p><b>E-12 · Revision 2</b> &nbsp; East desk, effective April 1 through June 30, inclusive. The R17 return window is 30 days.</p>
 <p><b>W-09 · Revision 1</b> &nbsp; West desk, effective May 1 through June 30, inclusive. The R17 return window is 14 days. Dates in this exercise are in 2026.</p>
@@ -128,7 +128,7 @@ $('#file').onclick=()=>{
  let book=workbook([
  {title:'Scope',widths:[16,23,52,54,26],height:68,rows:[['Reference','Owner','Rule or scope','Evidence to request','Client status'],...req],select:x=>x===4},
  {title:'Test run',widths:[12,15,26,27,23,23,16,25],height:46,rows:[['Case','Rule',scope,'Request · 2026','Expected','Actual · '+version[0],'Result','Reviewer note'],...items.map((r,i)=>[r.id,r.rule,r.changed?'Changes with West':'Unchanged',r.request,r.expected,r.actual,{formula:'IF(F'+(i+2)+'="","Pending",IF(EXACT(E'+(i+2)+',F'+(i+2)+'),"Pass","Fail"))',result:r.pass?'Pass':'Fail'},''])],select:x=>x===5||x===7},
- {title:'Handover',widths:[24,72,16,24,28],height:62,rows:[['Owner','Action','Reference','Status','Evidence or decision'],...owners.map(row=>[...row,'']),['Analyst','Fictional acceptance exercise. Replace highlighted values on a copy to record a rerun. Do not treat test results as sign-off.','CR-07','Example only','']],select:x=>x>=3}
+ {title:'Handover',widths:[24,72,16,26,30],height:70,rows:[['Owner','Action at export','Reference','Status at export','Evidence or decision'],...owners.map(row=>[...row,'']),['Analyst','On a copy, enter exact output in Test run F. Case and spacing matter. Update action IDs and status by hand after rerun.','CR-07','Example only',''],['Current result','Recalculates when results change. Client acceptance requires separate evidence.','T01 to T09',{formula:`IF(COUNTIF('Test run'!G2:G10,"Pass")=9,"Review only","Hold")`,result:items.every(x=>x.pass)?'Review only':'Hold'},'']],select:(x,y)=>y<6&&x>=3}
  ]);take(book,'CR07-'+(scope==='East only'?'pilot':'both')+'-'+version[0]+'.xlsx');
 }
 
