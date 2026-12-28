@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>The second branch · Acceptance workshop for Coretek</title>
+<style>
+
+:root{--ink:#0a2d4c;--blue:#004892;--rule:#becfda;--cold:#e6f3fc;--hot:#ffdea2;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#e5ebef;color:var(--ink);font:16px/1.46 'Helvetica Neue',Arial,sans-serif}
+header,main,footer{max-width:1100px;margin:auto}header{padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}header b{font-size:17px}header span,.eyebrow,th,small,legend{font:700 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase}header b:before{content:"";display:inline-block;vertical-align:middle;border:3px solid var(--blue);width:14px;height:14px;margin:-4px 12px 0 2px;box-shadow:4px 4px #94c3f1}
+main{background:white;box-shadow:0 4px 24px #13446d0d,0 5px white,0 6px #bac9d3,0 10px white;border-top:5px solid var(--blue)}
+article{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;padding:32px 38px 22px}p{margin:0 0 12px}h1{font-size:clamp(34px,4vw,48px);line-height:1.04;letter-spacing:-.04em;margin:.22em 0 .34em}h2{font-size:23px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+.eyebrow,small,a,legend{color:var(--blue)}fieldset{border:none;padding:0;margin:0 0 15px;min-width:0}legend{padding:0 0 6px}
+fieldset div{display:flex;gap:1px;background:var(--rule);padding:1px}label{cursor:pointer;display:flex;align-items:center;gap:6px;background:white;flex:1;font-weight:650;font-size:15px;line-height:1.2;padding:12px 9px;min-height:48px}label:has(:checked){background:var(--ink);color:white}input{height:18px;width:18px;margin:0;flex-shrink:0;accent-color:#0258a8}label:has(:checked) input{accent-color:#ffde6b}label:has(:focus-visible),:is(a,button,summary):focus-visible{outline:3px solid #b43900;outline-offset:3px;z-index:1}
+section{padding:0 38px 28px}#status{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:22px;padding:18px 22px;background:var(--cold);border-left:5px solid var(--blue);margin-bottom:14px}#status.issue{background:#fff0cd;border-color:#8b320d}#count{display:block;font:700 30px/1.2 ui-monospace,Menlo,monospace;white-space:nowrap;letter-spacing:-.06em}.issue #count,.issue h2{color:#832500}#status p{margin:0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}th{border-bottom:2px solid var(--ink);padding:9px 10px}td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}td:first-child{font:600 13px/1.5 ui-monospace,monospace;white-space:nowrap}tr.miss{background:#fff6e0}tr.miss td:last-child{color:#832500}td:last-child{font-weight:bold;color:#125540}.bottom{margin-top:16px;display:flex;gap:24px;align-items:center;justify-content:space-between;font-size:14px}button{color:white;background:var(--blue);font:700 15px/1.3 Arial,sans-serif;cursor:pointer;min-height:48px;padding:13px 20px;flex:none;border:0}button:hover{background:#0d3056}details{margin:0 38px;border-top:1px solid var(--rule)}summary{padding:18px 0;font-weight:700;color:var(--blue);cursor:pointer}details p{max-width:800px;font-size:15px}details:last-child{padding-bottom:8px}footer{display:flex;justify-content:space-between;gap:26px;padding:30px 0 45px;font-size:14px}footer p{max-width:640px}a{font-weight:bold;text-underline-offset:3px}
+@media(max-width:1150px){body{padding:0 20px}}@media(max-width:840px){article{grid-template-columns:1fr;gap:14px;padding:24px 24px 4px}section{padding:0 24px 24px}details{margin:0 24px}footer{display:block}td,th{padding:8px 5px}.bottom{gap:18px}#status{padding:14px;gap:14px}}
+@media(max-width:650px){body{padding:0 10px}header{display:block;padding:14px 6px 12px}header span{display:block;margin:4px 0 0 34px;font-size:11px}header b{font-size:15px}article{padding:20px 14px 2px;gap:6px}label{font-size:14px;padding:10px 6px}section{padding:0 14px 21px}details{margin:0 14px}.bottom{flex-direction:column;align-items:stretch;gap:12px}#status{display:block}#count{font-size:22px;margin-bottom:6px}h2{font-size:20px}table,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}tr{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 6px;border-bottom:1px solid var(--rule)}td{border:none;padding:0}td:nth-child(3),td:nth-child(4){grid-column:1/-1;display:flex;gap:8px;justify-content:space-between;text-align:right}td:nth-child(3):before{content:"Expected";font-weight:400}td:nth-child(4):before{content:"Returned";font-weight:400}td:nth-child(2){font-weight:bold}td:last-child{grid-column:1/-1;font-size:13px}footer{padding:27px 6px}}
+@media print{body{padding:0;background:white;font-size:11px}main{box-shadow:none}header,footer{padding:9px}article{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0}h1{font-size:25px}h2{font-size:18px}section{padding:3px}button,details,.bottom{display:none}label:not(:has(:checked)){display:none}label:has(:checked){color:black;background:white;padding:3px;min-height:auto}input{display:none}th,td{padding:5px;font-size:11px}footer{font-size:10px}#status p{font-size:12px}}
+
+</style></head><body>
+
+<header><b>Coretek &nbsp; / &nbsp; AI Business Analyst</b><span>Client workshop &nbsp; 04 · Distributor service</span></header>
+<main><article>
+<div><span class="eyebrow">Change request &nbsp; CR-07</span>
+<h1>Add the West branch?</h1>
+<p>“Can our West service desk use the bulletin assistant too?” The East pilot answers a question about the return window for part R17. West has a shorter window that starts a month later.</p>
+<p><strong>Try the proposed scope.</strong> Compare both builds, then give the client the test file before the release meeting.</p></div>
+<div><fieldset><legend>1 &nbsp; Scope requested by Operations</legend><div><label><input type="radio" name="scope" value="pilot">East only</label><label><input type="radio" name="scope" value="both" checked>East + West</label></div></fieldset>
+<fieldset><legend>2 &nbsp; Build under test</legend><div><label><input type="radio" name="build" value="a" checked>A · Reuse East</label><label><input type="radio" name="build" value="b">B · Match branch</label></div></fieldset>
+<p id="change"></p></div></article>
+<section aria-label="Test results"><div id="status" role="status"><b id="count"></b><div><h2 id="decision"></h2><p id="why"></p></div></div>
+<table aria-label="Executable acceptance cases"><thead><tr><th>Test</th><th>Request for R17</th><th>Expected</th><th>Returned</th><th>Result</th></tr></thead><tbody></tbody></table>
+<div class="bottom"><button id="file">↓ &nbsp; Download test workbook (.xlsx)</button><span>Three editable sheets include the scope, this run and open actions. The client owns acceptance. No approval is recorded here.</span></div></section>
+<details><summary>Read the two fictional bulletins and the rules</summary>
+<p><b>E-12 · Revision 2</b> &nbsp; East desk, effective April 1 through June 30, inclusive. The R17 return window is 30 days.</p>
+<p><b>W-09 · Revision 1</b> &nbsp; West desk, effective May 1 through June 30, inclusive. The R17 return window is 14 days. Dates in this exercise are in 2026.</p>
+<p>Use the desk’s local service date. The requested branch must match the user’s assigned desk before searching. An excluded desk follows the existing manual process. No usable bulletin means review by the service lead. Return a source only when one applies. No automated approval of returns.</p>
+</details>
+<details><summary>Run a client pilot with the pod</summary>
+<p>Enterprise IQ’s role context and document preview give reviewers a way to check where an answer came from. For this fictional engagement, I’d first watch a desk lead find the bulletin manually. Which date matters? Who owns a revision when two circulars overlap? Keep ambiguous examples with that lead.</p>
+<p>Have the engineer enforce access before retrieval. Test both permitted users and denied users with the security lead in a sandbox. Then have each desk compare manual work with reviewed drafts on the same question types. Measure time to a verified answer and the share needing follow-up. Stop on any out-of-scope source or mistaken window. Keep manual lookup available.</p>
+<p>The examples here use fixed local logic. Both builds and their results are illustrative. They do not describe a Coretek implementation, test model accuracy or verify identity controls.</p></details></main>
+<footer><p>Independent work by Sebastian Becerra for Coretek Services. Built with Codex. All branch names, bulletins and tests are fictional.</p><p><a href="https://coretek.com/enterprise-iq">Enterprise IQ document preview</a><br><a href="https://www.presidio.com/learn-from-us/case-studies/southwest-airlines-pilots-association-contract-ai/">Presidio case</a> &nbsp; · &nbsp; <a href="https://www.slalom.com/us/en/customer-stories/united-nations">Slalom case</a></p></footer>
+<script>
+"use strict";
+function archive(files,type){
+ const parts=[],dir=[],enc=new TextEncoder(),h=(...n)=>n.flatMap(v=>[v&255,(v>>>8)&255]),d=n=>h(n,n>>>16),num=a=>new Uint8Array(a);let at=0;
+ for(const [name,body] of Object.entries(files)){
+  const bytes=typeof body==='string'?enc.encode(body):body,path=enc.encode(name);let crc=-1;
+  for(const x of bytes){crc^=x;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+  let base=[...h(20,2048,0,0,0x5d9c),...d(~crc),...d(bytes.length),...d(bytes.length),...h(path.length,0)];
+  let local=num([...d(0x04034b50),...base,...path]),index=num([...d(0x02014b50),...h(20),...base,...h(0,0,0),...d(0),...d(at),...path]);
+  parts.push(local,bytes);dir.push(index);at+=local.length+bytes.length;
+ }
+ const ending=num([...d(0x06054b50),...h(0,0,dir.length,dir.length),...d(dir.reduce((a,x)=>a+x.length,0)),...d(at),...h(0)]);
+ return new Blob([...parts,...dir,ending],{type:type||'application/zip'});
+}
+function take(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+
+function workbook(sheets){
+ let ns='http://schemas.openxmlformats.org/',office=ns+'officeDocument/2006/relationships',ss=ns+'spreadsheetml/2006/main',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.',files={};
+ function xml(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+ function rels(paths){return '<Relationships xmlns="'+ns+'package/2006/relationships">'+paths.map(([t,p],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+office+'/'+t+'" Target="'+p+'"/>').join('')+'</Relationships>'}
+ let list=sheets.map((s,i)=>'worksheets/sheet'+(i+1)+'.xml');
+ files['[Content_Types].xml']='<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+[['workbook.xml','sheet.main'],['styles.xml','styles'],...list.map(path=>[path,'worksheet'])].map(([file,t])=>'<Override PartName="/xl/'+file+'" ContentType="'+mime+t+'+xml"/>').join('')+'</Types>';
+ files['_rels/.rels']=rels([['officeDocument','xl/workbook.xml']]);
+ files['xl/workbook.xml']='<workbook xmlns="'+ss+'" xmlns:r="'+office+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.title)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr fullCalcOnLoad="1"/></workbook>';
+ files['xl/_rels/workbook.xml.rels']=rels([...list.map(p=>['worksheet',p]),['styles','styles.xml']]);
+ files['xl/styles.xml']='<styleSheet xmlns="'+ss+'"><fonts count="2"><font><sz val="11"/><color rgb="FF172F49"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+['FF102F50','FFECF6FF','FFFFEDBE'].map(c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>').join('')+'</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4">'+[0,2,3,4].map((f,i)=>'<xf numFmtId="0" fontId="'+(i===1?1:0)+'" fillId="'+f+'" borderId="0" xfId="0" applyAlignment="1" applyFill="1" applyFont="1"><alignment wrapText="1" vertical="center" indent="1" horizontal="left"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ sheets.forEach(({rows,widths,select,height},i)=>{
+  let ref='A1:'+String.fromCharCode(64+widths.length)+rows.length;
+  let body=rows.map((row,y)=>'<row r="'+(y+1)+'" ht="'+(y?height||52:32)+'" customHeight="1">'+row.map((cell,x)=>{
+   let label=String.fromCharCode(65+x)+(y+1),style=!y?1:select&&select(x,y)?3:y%2?2:0;
+   let c='<c r="'+label+'" s="'+style+'" ';
+   return typeof cell==='object'?c+'t="str"><f>'+xml(cell.formula)+'</f><v>'+xml(cell.result)+'</v></c>':c+'t="inlineStr"><is><t xml:space="preserve">'+xml(cell)+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  files['xl/'+list[i]]='<worksheet xmlns="'+ss+'"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="'+ref+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,x)=>'<col min="'+(x+1)+'" max="'+(x+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+body+'</sheetData><autoFilter ref="'+ref+'"/><pageMargins left="0.35" right="0.35" top="0.45" bottom="0.45" header="0.2" footer="0.2"/><pageSetup orientation="landscape" paperSize="1" fitToWidth="1" fitToHeight="1"/></worksheet>';
+ });return archive(files,mime+'sheet');
+}
+
+const $=s=>document.querySelector(s);
+const data=[
+ ['T01','East','East',401,'E-12 · 30 days','E-12 · 30 days','R2'],
+ ['T02','West','West',430,'Manual desk','Review date','R1, R2'],
+ ['T03','West','West',501,'Manual desk','W-09 · 14 days','R1, R2'],
+ ['T04','West','West',630,'Manual desk','W-09 · 14 days','R1, R2'],
+ ['T05','East','East',701,'Review date','Review date','R2'],
+ ['T06','West','West',701,'Manual desk','Review date','R1, R2'],
+ ['T07','East','West',510,'Deny access','Deny access','R0'],
+ ['T08','West','East',510,'Deny access','Deny access','R0'],
+ ['T09','East','East',331,'Review date','Review date','R2']
+];
+function lookup(desk,branch,date,both,patch){
+ if(desk!==branch)return 'Deny access';
+ if(branch==='West'&&!both)return 'Manual desk';
+ const rows=[['E-12','East',401,630,30],['W-09','West',501,630,14]];
+ const a=rows.find(r=>r[1]===(patch?branch:'East')&&date>=r[2]&&date<=r[3]);
+ return a?a[0]+' · '+a[4]+' days':'Review date';
+}
+function dates(d){return ['','','','Mar','Apr','May','Jun','Jul'][Math.floor(d/100)]+' '+(d%100)}
+let items=[],scope,version,owners,req;
+function render(){
+ let both=$('[name=scope]:checked').value==='both',patch=$('[name=build]:checked').value==='b';
+ scope=both?'East + West':'East only';version=patch?'B · Match branch':'A · Reuse East';
+ $('#change').textContent=both?'Four expected outcomes change. West starts May 1. Test the day before, the first day, June 30 and July 1.':'The original desk keeps its April 1 start. West still handles inquiries manually.';
+ items=data.map(([id,desk,branch,d,one,two,rule])=>{
+  let expected=both?two:one,actual=lookup(desk,branch,d,both,patch);
+  return {id,rule,request:(desk===branch?desk:desk+' user asks for '+branch)+' · '+dates(d),expected,actual,pass:expected===actual,changed:one!==two};
+ });
+ let fail=items.filter(r=>!r.pass),bad=fail.length;
+ $('#status').className=bad?'issue':'';
+ $('#count').textContent=(items.length-bad)+' / '+items.length+' pass';
+ $('#decision').textContent=bad?'Hold the expansion':both?'Ready for a West desk review':'Keep West on manual lookup';
+ $('#why').textContent=bad?'On April 30 the West bulletin is not yet active. On May 1 the answer should be 14 days. All three misses point to a real East source. Switch to build B.':both?'The scoped lookup passes these fixtures. Next, confirm both branch permissions with Security and have the desk leads review real revisions.':'Passing the pilot tests says nothing about West’s return window. Select East + West with build A to see the risk.';
+ $('tbody').innerHTML=items.map(r=>'<tr class="'+(r.pass?'':'miss')+'"><td>'+r.id+'</td><td>'+r.request+'</td><td>'+r.expected+'</td><td>'+r.actual+'</td><td>'+(r.pass?'Pass':'Fail')+'</td></tr>').join('');
+ req=[['CR-07','Service owner',scope+' / '+version,'Time to a verified answer. Compare the same mix of cases with manual lookup.','Proposed'],
+ ['R0','Security lead','Match assigned desk to requested branch before retrieval.','No cross-branch snippets or source identifiers on denial.','Test actual entitlements'],
+ ['R1','Operations',both?'Include West in the assistant. Four expectations change from pilot.':'Only East participates. West remains manual.','Outside scope, leave the request with the manual desk.','Client scope decision'],
+ ['R2','Content steward','E-12 rev 2, East, Apr 1 to Jun 30, 30 days. W-09 rev 1, West, May 1 to Jun 30, 14 days.','2026 inclusive local service dates. Return the applicable source and window or request date review.','Validate revisions']];
+ owners=[['Technical lead',bad?'Resolve '+fail.map(x=>x.id).join(', ')+'. Match branch before applying date limits.':'Test overlapping revisions and missing effective dates in a sandbox.','R2','Open'],
+ ['Security lead','Test production-like user permissions and denial logs without exposing a document.','R0','Open'],
+ ['Service owner','Check local date definition and revision policy. Review exceptions. Retain manual lookup.','R1, R2','Open'],
+ ['Client sponsor','Accept or decline '+scope+' with '+version+' after evidence review. No automated return decisions.','CR-07',bad?'Blocked':'Pending review']];
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('change',render));render();
+$('#file').onclick=()=>{
+ let book=workbook([
+ {title:'Scope',widths:[16,23,52,54,26],height:68,rows:[['Reference','Owner','Rule or scope','Evidence to request','Client status'],...req],select:x=>x===4},
+ {title:'Test run',widths:[12,15,26,27,23,23,16,25],height:46,rows:[['Case','Rule',scope,'Request · 2026','Expected','Actual · '+version[0],'Result','Reviewer note'],...items.map((r,i)=>[r.id,r.rule,r.changed?'Changes with West':'Unchanged',r.request,r.expected,r.actual,{formula:'IF(F'+(i+2)+'="","Pending",IF(EXACT(E'+(i+2)+',F'+(i+2)+'),"Pass","Fail"))',result:r.pass?'Pass':'Fail'},''])],select:x=>x===5||x===7},
+ {title:'Handover',widths:[24,72,16,24,28],height:62,rows:[['Owner','Action','Reference','Status','Evidence or decision'],...owners.map(row=>[...row,'']),['Analyst','Fictional acceptance exercise. Replace highlighted values on a copy to record a rerun. Do not treat test results as sign-off.','CR-07','Example only','']],select:x=>x>=3}
+ ]);take(book,'CR07-'+(scope==='East only'?'pilot':'both')+'-'+version[0]+'.xlsx');
+}
+
+</script></body></html>
