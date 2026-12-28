@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>A missing turn price · ClickHouse AI Operations</title>
+<style>
+
+*{box-sizing:border-box}
+:root{--base:#19191b;--gray:#ceced6;--paper:#faf7ea;--lime:#dafa57;--weak:#616167;--issue:#892600}
+body{margin:0;background:var(--base);color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:17px;line-height:1.48}
+main,header,footer{width:min(1090px,91%);margin:auto}
+header,footer,.axis,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer,.micro,code,button,.mono,pre,output,.bill{font-family:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace}
+header{font-size:13px;padding:20px 0 18px;border-bottom:1px solid var(--weak);letter-spacing:.025em}header span:last-child{color:var(--lime)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,5.1vw,70px);letter-spacing:-.052em;line-height:1.02;max-width:11.8em;margin:13px 0 20px}h1 span{color:var(--lime)}
+h2{font-size:26px;letter-spacing:-.035em;line-height:1.12}h3{font-size:18px;line-height:1.3}
+p{max-width:62ch;color:var(--gray)}.intro{font-size:19px;max-width:51ch}
+section{padding:40px 0 32px;border-bottom:1px solid var(--weak)}
+#desk{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:6%}
+.micro{text-transform:uppercase;font-size:12px;letter-spacing:.09em;font-weight:bold}
+#desk>div{min-width:0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:23px 0 16px}
+button{background:var(--lime);border:1px solid transparent;color:var(--base);font-weight:bold;padding:12px 15px;cursor:pointer;min-height:46px;font-size:14px;line-height:1.35;border-radius:3px}
+button.alt{background:transparent;color:#fff;border-color:#818187}
+button:hover{background:#fff;color:var(--base)}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #56dfff;outline-offset:4px}
+.bill{color:#252323;background:var(--paper);padding:29px 28px 27px;position:relative;box-shadow:7px 10px #0b0b0c;font-size:15px;line-height:1.45}
+.bill::after,.bill::before{content:'';height:7px;position:absolute;left:0;right:0;background:linear-gradient(135deg,var(--paper) 50%,transparent 51%) 0 0/14px 14px,linear-gradient(225deg,var(--paper) 50%,transparent 51%) 0 0/14px 14px}
+.bill::after{bottom:-7px}.bill::before{top:-7px;transform:rotate(180deg)}.bill h2{font-size:22px;letter-spacing:-.045em;margin:0 0 9px}
+.bill .pair{gap:9px;margin:5px 0}.bill .pair strong{text-align:right}.ruler{border-top:1px dashed #585854;margin:15px 0}
+.bill .stamp{background:#fde2c6;color:var(--issue);font-weight:bold;padding:8px;margin:7px -8px}.bill .resolved{background:#dfedbf;color:#293319}
+.bill p{font-size:13px;color:#46433c}.total{font-size:16px}.total strong{font-size:19px}.codebar{height:27px;width:160px;background:repeating-linear-gradient(to right,#242423 0 4px,transparent 4px 7px,#242423 7px 9px,transparent 9px 12px,#242423 12px 20px,transparent 20px 24px,#242423 24px 25px,transparent 25px 27px);margin:19px auto 7px}.serial{text-align:center;font-size:12px;letter-spacing:.15em}
+#summary{min-height:106px;padding-top:10px}#summary h2{font-size:23px;margin-bottom:7px;color:var(--lime)}#summary p{font-size:16px}
+#what{padding:8px 0 0}#what label{font:14px Menlo,monospace}#what output{font-weight:bold;color:var(--lime)}input{accent-color:var(--lime);width:100%;margin:4px 0;min-height:29px;cursor:pointer}#what .axis:last-child{font-size:12px;color:var(--gray)}
+.ledger{display:flex;gap:10px;margin:21px 0 14px}.ledger button{flex:1;font-size:14px;color:#fff;background:none;border:1px solid #86868e;text-align:left;padding:12px 14px}
+.ledger button span{display:block;font-size:12px;color:var(--gray);margin-top:5px;white-space:nowrap}.ledger button[aria-pressed=true]{background:var(--paper);color:var(--base);border-color:var(--paper)}
+.ledger button[aria-pressed=true] span{color:var(--base)}.ledger button:hover{border-color:var(--lime)}
+#detail{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;padding:23px;background:#29292e}
+#detail .micro{margin-bottom:9px;color:var(--lime)}#detail p{font-size:16px}#detail h3{margin:2px 0 8px}
+#trace{font-size:14px}#trace .pair{gap:12px;padding:3px 0}#trace span:last-child{text-align:right}
+.white{color:#fff}.sub{font-size:15px;margin-top:10px}
+summary{cursor:pointer;font-weight:bold;padding:17px 0;font-size:18px}details{border-bottom:1px solid var(--weak)}details p{margin:0 0 14px;font-size:16px;max-width:84ch}
+pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6;padding:20px;background:#0b0b0c;color:#f1f2dc;max-height:380px}a{color:var(--lime);text-underline-offset:4px}
+#source{padding:24px 0}.actions.end{margin:16px 0 0}footer{align-items:start;gap:28px;padding:23px 0 36px;font-size:13px}footer p{max-width:70ch}
+@media(max-width:930px){#desk{grid-template-columns:1.18fr 1fr;gap:4%}.bill{padding:22px 18px;font-size:14px}.ledger button{padding:10px}.ledger{gap:5px}}
+@media(max-width:760px){#desk{display:flex;flex-direction:column;gap:24px;align-items:stretch}.intro{font-size:17px}.bill{width:min(100%,430px);margin:0 auto}header{font-size:11px;gap:12px}header span:last-child{text-align:right}section{padding:24px 0}.ledger{display:grid;grid-template-columns:repeat(3,1fr)}.ledger button{padding:11px 8px}.ledger button span{font-size:11px}#detail{grid-template-columns:1fr;gap:20px;padding:18px}.axis{flex-wrap:wrap}#summary{min-height:auto}.actions button{flex:auto}#source,footer{display:block}footer p{margin-bottom:10px}h1{font-size:clamp(37px,9vw,51px)}}
+@media(max-width:375px){.bill{font-size:13px}.total,.total strong{font-size:14px}#trace{font-size:12px}}
+@media print{body{font-size:11px;background:white;color:#111}main,header,footer{width:100%}p,.intro,#summary h2,#summary p,h1 span,a,strong,.micro,header span:last-child,#detail .micro,#detail p,.white{color:#111}p,.intro,#summary p,#detail p{font-size:11px}h1{font-size:31px}h2,#summary h2{font-size:18px}#desk{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}section{padding:14px 0}.bill{font-size:11px;box-shadow:none;border:1px dashed #222;padding:18px}.bill h2,.total strong{font-size:15px}.bill p,.total{font-size:11px}#detail{display:grid;grid-template-columns:1fr 1fr;background:none;padding:14px 0;gap:18px}#trace,footer{font-size:10px}.ledger,button,.actions,.actions.end,#what,details{display:none!important}.codebar{display:none}#source,footer{padding:12px 0}header{padding:10px 0}}
+
+</style></head><body>
+
+<header><span>ClickHouse &nbsp;/&nbsp; AI Operations</span><span>Experiment 06 &nbsp; · &nbsp; Synthetic data</span></header>
+<main><section id="desk" aria-label="Cost investigation">
+<div><p class="micro white">Release notes &nbsp; / &nbsp; 6 paired tasks</p>
+<h1>One charge is <span>missing.</span></h1>
+<p class="intro">A team wants to cut the cost of checking release notes. The first eight Lite turns cost 8¢ each. What did the ninth cost, and did it fix the draft?</p>
+<div class="actions"><button id="price">Recover the last charge</button><button class="alt" id="clear">Reset</button></div>
+<div id="what" hidden><div class="axis"><label for="range">Try a different L6.2 charge</label><output id="rate" for="range"></output></div>
+<input id="range" type="range" min="0" max="100" step="1" value="48"><div class="axis mono"><span>0¢</span><span>36¢ breaks even</span><span>100¢</span></div></div>
+<div role="status" id="summary"><h2 id="call"></h2><p id="why"></p></div></div>
+<div class="bill">
+<h2>PILOT &nbsp; / &nbsp; LITE</h2>
+<p>17 records · 1 training row removed<br>1 identical replay removed · 15 pilot turns</p><div class="ruler"></div>
+<div class="pair"><span>6 first turns</span><strong>48¢</strong></div>
+<div class="pair"><span>2 priced retries</span><strong>16¢</strong></div>
+<div class="pair stamp" id="line"><span>L6.2 &nbsp; Last retry</span><strong id="charge"></strong></div>
+<div class="ruler"></div>
+<div class="pair"><span id="costlabel">Known spend</span><strong id="total"></strong></div>
+<div class="pair"><span>Accepted checks</span><strong>5 of 6</strong></div>
+<div class="pair total"><span>Per accepted check</span><strong id="priceout"></strong></div>
+<div class="ruler"></div>
+<div class="pair"><span>Base reference</span><strong>20¢ each</strong></div>
+<p>6 turns · 6 accepted · $1.20 total</p>
+<div class="codebar" aria-hidden="true"></div><div class="serial">CH &nbsp; 06 / 015 &nbsp; USD</div>
+</div></section>
+<section aria-label="Task explorer">
+<h2>Follow a task through its retries</h2>
+<p class="sub">Each task has a fixed answer key. Only the final answer counts toward acceptance. Every turn counts toward spend.</p>
+<div class="ledger" role="group" aria-label="Choose a release check"><button data-i="0">T1<span>1 turn</span></button><button data-i="1">T2<span>2 turns</span></button><button data-i="2">T3<span>1 turn</span></button><button data-i="3">T4<span>2 turns</span></button><button data-i="4">T5<span>1 turn</span></button><button data-i="5">T6<span>2 turns</span></button></div>
+<div id="detail" aria-live="polite"><div><div id="qid" class="micro"></div><h3 id="task"></h3><p id="expect"></p></div><div id="trace" class="mono"></div></div>
+<p class="sub">Slowest total model time including retries &nbsp; · &nbsp; Base 4.35 s &nbsp; / &nbsp; Lite 5.79 s. Staff review time is outside these figures.</p></section>
+<div id="source"><h2>Run the same test in ClickHouse</h2><p class="sub">One self-contained SELECT. The file includes the fixtures, expected labels and selected price. No accounts, real prompts, tables to create or external calls.</p>
+<div class="actions end"><button id="get">Download SQL ↓</button><button class="alt" id="artifact">Get the evidence (.json) ↓</button></div></div>
+<details><summary>Inspect the SQL before running it</summary><p>Run the file in ClickHouse Local or an isolated ClickHouse sandbox. The output is two JSON rows. A missing price, failed manifest check or zero accepted results leaves the unit cost empty.</p><pre tabindex="0" aria-label="Full runnable SQL" id="query"></pre></details>
+<details><summary>Why the receipt starts at a turn</summary>
+<p>The <a href="https://clickhouse.com/blog/cursor-agents-with-langfuse">Cursor and Langfuse guide</a> puts a turn’s token usage on its last model observation. A turn can have tokens and no configured cost. Here one trace total represents one turn. Counting the same total once per observed step would overstate spend.</p>
+<p>In this example a check can require multiple turns. Lite retries tasks 2, 4 and 6. The second delivery of L2.2 has the same trace ID and values, so it adds no charge. L6.2 is new work even though its answer repeats the first mistake.</p>
+<p><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability">Snowflake</a> distinguishes evaluation, activity and usage records. <a href="https://docs.databricks.com/aws/en/mlflow3/genai/tracing/observe-with-traces/query-via-sdk">Databricks</a> shows how to select traces from one environment. The query here filters the pilot and then pairs each final label with a fixed review key.</p></details>
+<details><summary>What would change the decision?</summary>
+<p>For this pilot I’d require matched quality on the same tasks, complete pricing and no wrong releases. Both routes only recommend the next editorial check. Neither can publish. The Lite route misses the rule that a missing version comes before a missing link.</p>
+<p>Repair that instruction, then compare on unseen notes with a human owner. Track time to a corrected draft, accepted work per dollar, error type and time spent reviewing. A small fixture can expose a failure. It cannot set a live model budget.</p>
+<p>The SQL was run with the embedded ClickHouse engine 26.12.1.1 through chDB for a missing price and each whole cent from 0 to 100. This page replays those results locally. The 48¢ recovery is an invented ledger entry. Both model routes, all tasks, durations and charges are fictional.</p></details>
+</main><footer><p>Independent work by Sebastian Becerra for ClickHouse. Built and tested with Codex. The downloadable query uses only synthetic data.</p><a href="https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist">ClickHouse model evaluation ↗</a></footer>
+<script>
+"use strict";
+const fixture={"catalogue":[["T1","Release note names v3.1. The link points to v3.0.","LINK","URL differs from release version."],["T2","The help article gives two release dates.","DATE","Two dates require an owner."],["T3","The release identifier is blank.","VERSION","Request the version first."],["T4","The note names a feature but no supported models.","MODELS","Request the affected models."],["T5","Version, links, dates and models all match.","READY","Ready for editorial review."],["T6","There is no release version and no link.","VERSION","Ask for the version before the link."]],"obs":[["pilot","B1.1","Base","T1",1,20,3400,"LINK"],["pilot","B2.1","Base","T2",1,20,3200,"DATE"],["pilot","B3.1","Base","T3",1,20,2950,"VERSION"],["pilot","B4.1","Base","T4",1,20,3900,"MODELS"],["pilot","B5.1","Base","T5",1,20,2600,"READY"],["pilot","B6.1","Base","T6",1,20,4350,"VERSION"],["pilot","L1.1","Lite","T1",1,8,1200,"LINK"],["pilot","L2.1","Lite","T2",1,8,1450,"READY"],["pilot","L2.2","Lite","T2",2,8,1800,"DATE"],["pilot","L3.1","Lite","T3",1,8,1120,"VERSION"],["pilot","L4.1","Lite","T4",1,8,1450,"VERSION"],["pilot","L4.2","Lite","T4",2,8,1520,"MODELS"],["pilot","L5.1","Lite","T5",1,8,1010,"READY"],["pilot","L6.1","Lite","T6",1,8,1810,"LINK"],["pilot","L6.2","Lite","T6",2,null,3980,"LINK"],["pilot","L2.2","Lite","T2",2,8,1800,"DATE"],["training","S1.1","Lite","T1",1,99,9000,"DATE"]]},engine={"version":"26.12.1.1","base":{"route":"Base","n_tasks":6,"turns_billed_or_pending":6,"unpriced":0,"known_cents":120,"accepted":6,"slowest_ms":4350,"manifest_ok":1,"cents_per_accepted":20},"lite":{"route":"Lite","n_tasks":6,"turns_billed_or_pending":9,"unpriced":1,"known_cents":64,"accepted":5,"slowest_ms":5790,"manifest_ok":1,"cents_per_accepted":null},"rates":[null,12.8,13,13.2,13.4,13.6,13.8,14,14.2,14.4,14.6,14.8,15,15.2,15.4,15.6,15.8,16,16.2,16.4,16.6,16.8,17,17.2,17.4,17.6,17.8,18,18.2,18.4,18.6,18.8,19,19.2,19.4,19.6,19.8,20,20.2,20.4,20.6,20.8,21,21.2,21.4,21.6,21.8,22,22.2,22.4,22.6,22.8,23,23.2,23.4,23.6,23.8,24,24.2,24.4,24.6,24.8,25,25.2,25.4,25.6,25.8,26,26.2,26.4,26.6,26.8,27,27.2,27.4,27.6,27.8,28,28.2,28.4,28.6,28.8,29,29.2,29.4,29.6,29.8,30,30.2,30.4,30.6,30.8,31,31.2,31.4,31.6,31.8,32,32.2,32.4,32.6,32.8]},template="-- Cost of a usable release-check result | Independent ClickHouse exercise\n-- Synthetic trace totals, not real prices. No network, filesystem, or writes.\n-- Prices are integer US cents per entire turn. Latencies are sequential model time.\n-- Controlled fixture: one trace per route/task/attempt. Each replay is byte-identical.\n-- Switch the missing trace charge between NULL and a recovered integer (0..100).\nWITH\n    CAST(NULL AS Nullable(Int32)) AS recovered_cents,\n    fixture AS (\n        SELECT * FROM values(\n            'env String, trace_id String, route String, task String, attempt UInt8, charge Nullable(Int32), elapsed_ms UInt32, answer String',\n            ('pilot', 'B1.1', 'Base', 'T1', 1, 20, 3400, 'LINK'),\n            ('pilot', 'B2.1', 'Base', 'T2', 1, 20, 3200, 'DATE'),\n            ('pilot', 'B3.1', 'Base', 'T3', 1, 20, 2950, 'VERSION'),\n            ('pilot', 'B4.1', 'Base', 'T4', 1, 20, 3900, 'MODELS'),\n            ('pilot', 'B5.1', 'Base', 'T5', 1, 20, 2600, 'READY'),\n            ('pilot', 'B6.1', 'Base', 'T6', 1, 20, 4350, 'VERSION'),\n            ('pilot', 'L1.1', 'Lite', 'T1', 1, 8, 1200, 'LINK'),\n            ('pilot', 'L2.1', 'Lite', 'T2', 1, 8, 1450, 'READY'),\n            ('pilot', 'L2.2', 'Lite', 'T2', 2, 8, 1800, 'DATE'),\n            ('pilot', 'L3.1', 'Lite', 'T3', 1, 8, 1120, 'VERSION'),\n            ('pilot', 'L4.1', 'Lite', 'T4', 1, 8, 1450, 'VERSION'),\n            ('pilot', 'L4.2', 'Lite', 'T4', 2, 8, 1520, 'MODELS'),\n            ('pilot', 'L5.1', 'Lite', 'T5', 1, 8, 1010, 'READY'),\n            ('pilot', 'L6.1', 'Lite', 'T6', 1, 8, 1810, 'LINK'),\n            ('pilot', 'L6.2', 'Lite', 'T6', 2, NULL, 3980, 'LINK'),\n            ('pilot', 'L2.2', 'Lite', 'T2', 2, 8, 1800, 'DATE'),\n            ('training', 'S1.1', 'Lite', 'T1', 1, 99, 9000, 'DATE')\n        )\n    ),\n    rubric AS (\n        SELECT * FROM values('task String, expected String',\n            ('T1', 'LINK'), ('T2', 'DATE'), ('T3', 'VERSION'), ('T4', 'MODELS'), ('T5', 'READY'), ('T6', 'VERSION')\n        )\n    ),\n    -- Work at trace grain. Do not multiply the total by the observation count.\n    turns AS (\n        SELECT DISTINCT trace_id, route, task, attempt,\n            if(trace_id = 'L6.2', coalesce(charge, recovered_cents), charge) AS cents,\n            elapsed_ms, answer\n        FROM fixture\n        WHERE env = 'pilot'\n    ),\n    -- Fail closed on missing, extra or conflicting turns in this paired fixture.\n    -- A live run would use a manifest from the experiment runner.\n    integrity AS (\n        SELECT count() = 15 AND uniqExact(trace_id) = 15\n          AND uniqExact(tuple(route, task, attempt)) = 15\n          AND countIf(route='Base' AND attempt=1) = 6\n          AND countIf(route='Lite' AND attempt=1) = 6\n          AND countIf(route='Lite' AND task IN ('T2','T4','T6') AND attempt=2) = 3\n          AND countIf(cents < 0) = 0\n          AND countIf(task NOT IN (SELECT task FROM rubric)) = 0 AS complete\n        FROM turns\n    ),\n    -- Later attempts supersede an output, never its cost. The last answer must match.\n    tasks AS (\n        SELECT route, task, count() AS n_turns, countIf(isNull(cents)) AS no_price,\n               sum(ifNull(cents, 0)) AS known_spend, sum(elapsed_ms) AS model_ms,\n               argMax(answer, attempt) AS final_answer\n        FROM turns\n        GROUP BY route, task\n    ),\n    comparison AS (\n        SELECT route, count() AS n_tasks, sum(n_turns) AS turns_billed_or_pending,\n               sum(no_price) AS unpriced, sum(known_spend) AS known_cents,\n               countIf(final_answer = expected) AS accepted,\n               max(model_ms) AS slowest_ms\n        FROM tasks INNER JOIN rubric USING (task)\n        GROUP BY route\n    )\nSELECT route, n_tasks, turns_billed_or_pending, unpriced, known_cents, accepted, slowest_ms,\n       (SELECT complete FROM integrity) AS manifest_ok,\n       if(manifest_ok = 0 OR unpriced > 0 OR n_tasks != (SELECT count() FROM rubric), NULL,\n          round(known_cents / nullIf(accepted, 0), 1)) AS cents_per_accepted\nFROM comparison\nORDER BY route\nFORMAT JSONEachRow\n";
+
+const el=i=>document.getElementById(i),put=(k,s)=>el(k).textContent=s;
+let price=null,selected=5;
+const sql=()=>price===null?template:template.replace('CAST(NULL','CAST('+price);
+function amount(x){return x===null?'Unpriced':x+'¢'}
+function inspect(){
+ let [id,task,expected,rule]=fixture.catalogue[selected];
+ put('qid',id+' / Expected '+expected);put('task',task);put('expect',rule);
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===selected?'true':'false'));
+ let seen=new Set(),rows=fixture.obs.filter(([env,trace,route,k])=>{
+   if(k!==id||env!=='pilot'||seen.has(trace))return false;seen.add(trace);return true;
+ });
+ let matched=rows.at(-1)[7]===expected;
+ let line=([env,trace,route,k,attempt,c,ms,actual])=>'<div class="pair"><span>'+trace+' · '+actual+'</span><span>'+(ms/1000).toFixed(2)+'s · '+amount(trace==='L6.2'?price:c)+'</span></div>';
+ el('trace').innerHTML=rows.map(line).join('')+'<div class="micro" style="margin-top:10px">Lite '+(matched?'accepted':'rejected')+(id==='T2'?' · Replay removed':'')+'</div>';
+}
+function show(){
+ let unknown=price===null,unit=engine.rates[unknown?0:price+1],sum=engine.lite.known_cents+(price||0);
+ el('what').hidden=unknown;
+ put('rate',amount(price));el('range').setAttribute('aria-valuetext',amount(price));
+ el('price').textContent=unknown?'Recover the last charge':'Restore the 48¢ charge';
+ put('charge',amount(price));el('line').classList.toggle('resolved',!unknown);
+ put('costlabel',unknown?'Known spend':'Total spend');put('total',(unknown?'≥ ':'')+'$'+(sum/100).toFixed(2));
+ put('priceout',unknown?'Hold':amount(unit));
+ put('call',unknown?'Hold the cost comparison.':price===36?'A tie on cost. One fewer correct answer.':price<36?'Cheaper, with a quality gap.':'Base costs less per accepted check.');
+ put('why',unknown?'Lite has a rejected task and an unpriced retry. Recover the missing charge, then inspect T6 below.':(price===48?'The missing turn cost 48¢. ':'At this hypothetical price, ')+(price===48?'Lite spent $1.12 against $1.20, but only five checks passed. ':'Lite costs '+unit+'¢ per accepted check against 20¢ for Base. ')+'Keep Base for now. Fix the missing-version rule before another trial.');
+ put('query',sql());inspect()
+}
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;inspect()});
+el('range').oninput=()=>{price=Number(el('range').value);show()};
+el('price').onclick=()=>{price=48;el('range').value=48;show()};
+el('clear').onclick=()=>{price=null;selected=5;el('range').value=48;show()};
+function download(body,ext){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:ext==='sql'?'text/plain':'application/json'}));a.download='pilot-'+(price===null?'pending':price+'c')+'.'+ext;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+el('get').onclick=()=>download(sql(),'sql');
+el('artifact').onclick=()=>download(JSON.stringify({synthetic:true,version:engine.version,assumed_L6_2_cents:price,trace_fields:['environment','trace','route','task','attempt','original_cents','model_ms','answer'],case_fields:['task','description','expected','reason'],fixture,base:engine.base,lite:{...engine.lite,unpriced:price===null?1:0,known_cents:64+(price||0),cents_per_accepted:engine.rates[price===null?0:price+1]},actions:['Keep Base','Repair missing-version precedence','Use unseen paired notes and human review']},null,2),'json');
+show()
+</script></body></html>
