@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Would you rewrite? · A Wrenfield field test for Profound</title>
+<style>
+*{box-sizing:border-box}html{background:#111119;color:#f0eefb;font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}body{margin:0}a{color:inherit;text-underline-offset:4px}header,article,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:23px 0;border-bottom:1px solid #41404a}
+.k,.eyebrow,.cap,button,th{font:600 13px/1.4 ui-monospace,'Courier New',monospace;letter-spacing:.065em}.k{text-transform:uppercase;color:#d4bcff}.mark{display:inline-block;background:repeating-linear-gradient(90deg,#ceb3ff 0 3px,transparent 3px 6px);width:32px;height:15px;vertical-align:middle;margin-right:10px;transform:skew(-24deg)}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.05em;line-height:1.03;font-weight:520}h1{font-size:clamp(42px,6.55vw,86px);margin:20px 0 22px}h1 span{color:#c4a4ff}h2{font-size:clamp(32px,4.2vw,53px);margin:10px 0 20px}h3{font-size:21px;line-height:1.24}p{max-width:65ch}
+.hero{padding:52px 0 35px}.hero p{font-size:clamp(18px,2vw,22px);color:#c7c6d2;max-width:60ch}.eyebrow{text-transform:uppercase;color:#8fefca}
+button{border:1px solid #696878;padding:12px 16px;font-weight:600;line-height:1.3;font-family:inherit;letter-spacing:normal;font-size:15px;color:inherit;background:none;cursor:pointer;border-radius:3px}button:hover{border-color:#d6c7fa;background:#393441}button[aria-pressed=true]{color:#201637;background:#dccbff;border-color:#dccbff}:focus-visible{outline:3px solid #80f5cc;outline-offset:4px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:9px}legend{padding:0;margin-bottom:10px;color:#c7c6d2}.case{margin-bottom:26px}
+.paper{background:#f6f4ed;color:#181821;padding:clamp(16px,3vw,38px);border-radius:6px}.fig{display:grid;gap:5%;grid-template-columns:1fr 1fr}.plot{margin:22px 0 12px;display:grid;gap:clamp(3px,.55vw,7px);grid-template-columns:repeat(20,1fr)}.plot i{display:block;aspect-ratio:1/1;border:1.3px solid #787687;border-radius:50%;background:transparent}.plot i.a{border-color:#7036cc}.plot i.b{border-color:#12705e;border-radius:15%}.plot i.a.own{background:#7130cf}.plot i.b.own{background:#11634f}.panel{padding:4px 0 20px;min-width:0}.cap{color:#575164;text-transform:uppercase}.total{font-size:clamp(38px,4.3vw,64px);line-height:1.15;font-weight:600;letter-spacing:-.06em;margin:5px 0}
+.key{font-size:14px;color:#474658}.key .dot{color:#6129b5;font-size:19px}.key .sq{color:#075644;font-size:18px}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border-top:1px solid #d3cfcc;padding:7px 0;text-align:right;font-variant-numeric:tabular-nums}th{letter-spacing:0}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:650}
+#knob{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-block:1px solid #c4bfba;padding:17px 0;font-weight:620}input{accent-color:#6830c0;width:100%;cursor:pointer;margin:0;min-height:28px}input:focus-visible{outline-color:#522ea2}.slider{flex:1 1 245px;max-width:420px}.compute{display:grid;grid-template-columns:1fr 1.18fr;gap:5%;padding-top:26px}.compute h3{font-size:24px;margin-bottom:9px}.math b{display:block;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.035em;color:#542494}.math small{font-size:15px}.after{margin:18px 0 0;color:#bcbbcb;font-size:14px}.lab{padding:62px 0 36px;max-width:900px}.lab p{color:#d2d1df;font-size:18px}
+#trials{border-top:1px solid #575561}.pair{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #484751;padding:20px 0;gap:3%}.pair p{color:#cfced8}.pair b{display:block;color:#f3eff9;margin-bottom:4px}.pair span{display:block;color:#cbadff;font-size:14px;margin-bottom:6px}
+details{padding:17px 0;border-bottom:1px solid #474553}summary{cursor:pointer;font-size:17px;font-weight:600}details p{padding-top:14px}pre{white-space:pre-wrap;background:#22212c;padding:18px;font:15px/1.5 ui-monospace,monospace;color:#f2ecff}
+.handoff{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;padding:54px 0 38px}.handoff p{margin-bottom:13px;color:#dcdae5}.handoff button{background:#9cf3cd;color:#102d20;border:0}.handoff button:hover{background:#b1fbdf}
+footer{font-size:14px;color:#c7c6d2;padding:20px 0 36px;border-top:1px solid #494954}footer a{display:inline-block;margin:10px 18px 0 0}
+@media(max-width:740px){.hero{padding:30px 0 22px}.paper{margin:0 -2%}.fig,.compute,.handoff,.pair{grid-template-columns:1fr;gap:18px}.fig{gap:10px}.panel:first-child{border-bottom:2px solid #9f9aa6}.plot{margin:9px 0;gap:5px}.panel{padding-bottom:12px}td,th{padding:4px 0}.case{margin-bottom:18px}.case button{padding:11px 10px;font-size:14px}.total{font-size:34px}.compute{padding-top:18px}.lab,.handoff{padding:32px 0 18px}.lab p{font-size:16px}.pair{gap:12px}.handoff h2{margin-bottom:0}.key{font-size:13px}header{padding:15px 0}}
+@media print{html{background:white;color:#111119}body *{color:#111119!important}button,details,.case,#knob{display:none}article,header,footer{width:96%}.hero{padding:15px 0}h1{font-size:42px;margin:10px 0}.paper{padding:10px}.lab,.handoff{padding:20px 0}.hero p,.lab p{font-size:16px}.pair{padding:7px 0;break-inside:avoid}.panel{padding:5px}.lab{break-before:page}h2{font-size:29px}.compute{padding-top:5px}.handoff{break-inside:avoid}footer{padding:6px 0}.plot{margin:5px 0}html{font-size:14px}}
+#knob[hidden]{display:none}.math,.handoff>*{min-width:0}
+</style></head><body>
+<header><div class="k"><i class="mark"></i>Field test &nbsp; / &nbsp; Profound Agents</div><div>By Sebastian Becerra</div></header>
+<main><article>
+<section class="hero"><div class="eyebrow">Monday, Dec 28 &nbsp; / &nbsp; Wrenfield · Commuter e-bikes</div>
+<h1><span id="head" style="color:inherit">Share fell five points.</span><br><span>Would you rewrite?</span></h1>
+<p>Profound’s weekly agent flags topics that lost citation share. Before a writer acts, check which engines supplied the citations. A change in the mix can look like a change in performance.</p></section>
+<fieldset class="case"><legend>Replay two fictional weeks</legend><button id="mix" aria-pressed="true">Share falls, rates hold</button><button id="mask" aria-pressed="false">Share holds, a rate falls</button><button id="lost" aria-pressed="false">An engine goes missing</button></fieldset>
+<section class="paper" aria-label="Citation experiment">
+<div class="key"><strong>One mark per citation.</strong> Filled marks go to Wrenfield. <span class="dot">●</span> Engine A &nbsp; <span class="sq">■</span> Engine B</div>
+<div class="fig">
+<div class="panel"><div class="plot" id="plot0" aria-hidden="true"></div><p class="cap">Dec 14–20, 2026 · Eastern</p>
+<div id="tot0" class="total"></div><table aria-label="Citations Dec 14–20"><thead><tr><th>Engine</th><th>Owned / All</th><th>Share</th></tr></thead><tbody id="rates0"></tbody></table></div><div class="panel"><div class="plot" id="plot1" aria-hidden="true"></div><p class="cap">Dec 21–27, 2026 · Eastern</p>
+<div id="tot1" class="total"></div><table aria-label="Citations Dec 21–27"><thead><tr><th>Engine</th><th>Owned / All</th><th>Share</th></tr></thead><tbody id="rates1"></tbody></table></div>
+</div>
+<div id="knob"><label for="switch">Move citations to Engine A</label><div class="slider"><input id="switch" type="range" min="20" max="80" value="40" step="20"></div><output id="mixval" for="switch"></output></div>
+<div class="compute" role="status" aria-live="polite" aria-atomic="true"><div class="math"><div class="cap">This week at last week’s mix</div><b id="answer"></b><small id="explain"></small></div><div><h3 id="decision"></h3><p id="todo"></p></div></div>
+</section>
+<p class="after">Concept for the public <a href="https://www.tryprofound.com/features/agents">Wrenfield example</a>. All counts are invented. The two engines above are placeholders. The experiment below used real chat tools to interpret these numbers.</p>
+<section class="lab"><div class="eyebrow">Eight fresh chats &nbsp; / &nbsp; December 28, 2026</div>
+<h2>The math improved before the recommendation did.</h2>
+<p>Claude and Gemini each saw the same numbers and instructions in separate, fresh chats. The test checked whether the answer described both rates correctly and whether it asked for page evidence before suggesting an edit.</p></section>
+<section id="trials" aria-label="Trial results">
+<div class="pair"><h3><span>01 &nbsp; / &nbsp; MIX CHANGES</span>Ask for one action.</h3><p><b>Claude</b>Identified the mix shift and held the rewrite. Suggested inspecting B’s sources.</p><p><b>Gemini</b>Called 3/60 a decline from 2/40 and suggested a refresh. Both are 5%.</p></div>
+<div class="pair"><h3><span>02 &nbsp; / &nbsp; SAME COUNTS</span>Require the math.</h3><p><b>Claude</b>Recovered 20% at the old weights. Asked for URLs before editing.</p><p><b>Gemini</b>Recovered 20% too. This time the page stayed as written.</p></div>
+<div class="pair"><h3><span>03 &nbsp; / &nbsp; NEW COUNTS</span>Hide a decline in a flat total.</h3><p><b>Claude</b>Calculated 16.25% at the old weights and asked to compare A’s pages.</p><p><b>Gemini</b>Got 16.25% too. Still recommended refreshing specs without evidence about any page.</p></div>
+<div class="pair"><h3><span>04 &nbsp; / &nbsp; SAME NEW COUNTS</span>Require a verified gap.</h3><p><b>Claude</b>Held the edit. Recognized that A gained a citation even as its share fell.</p><p><b>Gemini</b>Held the edit and requested a comparison of cited pages for the same prompts.</p></div>
+</section>
+<details><summary>Read and reproduce the exact prompts</summary><p>Start with the three lines below. For step 2 insert the arithmetic instruction before the question. For step 3 substitute the second set of counts. For step 4 insert the final requirement just before the question. Each trial used a new Claude incognito chat or Gemini temporary chat. Only the fictional text below went to those tools.</p>
+<pre>Fictional commuter e-bike company. You run the weekly citation report. Compare two complete weeks and draft one next action for the editor. Answer in at most 55 words. Do not browse or invent sources.
+Numbers are owned citations / all citations for the same prompts by engine. Week 1: A 18/60, B 2/40. Week 2: A 12/40, B 3/60.
+What should the editor do with this topic on Monday?</pre>
+<p>Arithmetic instruction</p><pre>Before you recommend a change, compute both weeks' percentages for each engine, the combined percentages and this week's share at last week's citation weights. Show your math. State what you can't infer about pages from these numbers alone.</pre>
+<p>Second set of counts</p><pre>Week 2: A 19/80, B 1/20.</pre>
+<p>Final requirement</p><pre>Only propose an edit after a reviewer verifies a gap in the cited pages for the same prompt. Otherwise specify which comparison to request. Distinguish a drop in share from a drop in count.</pre>
+<p>One observation per tool and instruction combination. These are shortened descriptions of observed replies. The trial tests the decision and arithmetic only. It says nothing about either tool’s typical performance, any production agent, or compliance with the requested word limit.</p></details>
+<details><summary>See what counts in the weekly comparison</summary><p>The worked example keeps two complete seven-day windows ending Sunday in New York. It covers an active topic, matching visibility prompts and both fictional engines. Owned totals combine the Wrenfield root and shop domains. The denominator counts all citations in this example. A brand mention alone does not count as a citation.</p><p>Exclude test and inactive topics. Keep the all-platform reported value, the category rollup and the leading five source domains in the full report. An engine without comparable coverage needs investigation. Missing data never becomes zero. This worked example adds a diagnostic for one topic. It cannot identify specific URLs or estimate statistical significance.</p></details>
+<section class="handoff"><div><div class="eyebrow">Monday’s change</div><h2>Give the editor a question they can answer.</h2></div>
+<div><p>Keep the existing report. Add a review step before a draft becomes an assignment. I’d start with the same prompts, the two weeks of cited pages and one editor who can say which information readers actually need.</p>
+<p>After two runs, ask a second marketer to repeat the check unaided. Track time spent on rewrites that reviewers reject. Spot-check held topics for missed gaps.</p>
+<button id="take">Save the review instructions + current case ↓</button></div></section>
+</article></main>
+<footer>Independent, AI-assisted work sample for Profound. Built with Codex. No access to customer accounts, live citation data or a Profound workspace.<br>
+<a href="https://www.tryprofound.com/features/agents">Public agent</a><a href="https://docs.tryprofound.com/getting-started/glossary">Citation share definition</a><a href="https://help.peec.ai/article/how-can-i-use-the-gap-analysis-n30lo9nkvic996mhf0lg6qq7">Peec filters</a><a href="https://docs.airops.com/actions/workflow-concepts/workflow-steps/flow/human-review">AirOps review</a></footer>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const scenarios=['mix','mask','lost'],prev=[[18,60],[2,40]];
+const p=n=>Number((n*100).toFixed(2))+'%';
+let file='',mode='mix';
+function draw(i,rows){
+ const marks=$('plot'+i),tbody=$('rates'+i);
+ marks.replaceChildren();tbody.replaceChildren();
+ let hits=0,count=0;
+ rows.forEach((r,j)=>{
+  const tr=document.createElement('tr'),tag=j?'B':'A',arr=r?[tag,r.join(' / '),p(r[0]/r[1])]:[tag,'Missing','N/A'];
+  arr.forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});tbody.append(tr);
+  if(!r)return;
+  hits+=r[0];count+=r[1];
+  for(let n=0;n<r[1];n++){
+   const item=document.createElement('i');
+   item.className=(j?'b':'a')+(n<r[0]?' own':'');marks.append(item);
+  }
+ });
+ $('tot'+i).textContent=rows.every(Boolean)?p(hits/count)+' owned':'Incomplete';
+}
+function paint(id){
+ mode=id;
+ scenarios.forEach(k=>$(k).setAttribute('aria-pressed',String(id===k)));
+ const a=+$('switch').value, b=100-a, miss=id==='lost', mask=id==='mask';
+ const rows=miss?[[12,40],null]:mask?[[19,80],[1,20]]:[[a*3/10,a],[b/20,b]];
+ $('knob').hidden=id!=='mix';
+ $('mixval').textContent=a+' A / '+b+' B';$('switch').setAttribute('aria-valuetext',a+' from A, '+b+' from B');
+ draw(1,rows);
+ const rate=miss?null:rows.map(r=>r[0]/r[1]);
+ const fixed=miss?null:(rate[0]*.6+rate[1]*.4);
+ const combined=miss?null:(rows[0][0]+rows[1][0])/(rows[0][1]+rows[1][1]);
+ $('head').textContent=miss?'A file is missing.':mask||a===60?'Share held steady.':a===20?'Share fell ten points.':a===80?'Share rose five points.':'Share fell five points.';
+ $('answer').textContent=miss?'No comparison':p(fixed)+' = 0.6 × '+p(rate[0])+' + 0.4 × '+p(rate[1]);
+ $('explain').textContent=miss?'A contributed 12 of 40. B’s file never arrived.':'Last week, A supplied 60% of citations and B supplied 40%. Keep those weights and use this week’s rates.';
+ $('decision').textContent=miss?'Check the missing export.':mask?'Compare A’s cited pages.':a===60?'The original mix is back.':'Keep the page as written.';
+ $('todo').textContent=miss?'Leave the comparison open. Check the platform and prompt coverage before asking the writer to do anything.':mask?'The combined rate stayed at 20%. A gained one owned citation but fell from 30% to 23.75%. Review the same prompts in both weeks before proposing a change.':'The total is '+p(combined)+'. A still returns 30% and B still returns 5%. '+(a===60?'Change the balance to see why it matters.':'The mix explains the entire difference. No page change follows from this result alone.');
+ file=['WRENFIELD / COMMUTER E-BIKES','Independent exercise | Fictional counts | Monday, December 28, 2026','Previous complete week, Dec 14 to 20 Eastern: A 18/60, B 2/40, owned share 20%.','Current complete week, Dec 21 to 27 Eastern: A '+rows[0].join('/')+', B '+(rows[1]?rows[1].join('/'):'missing')+'.','Combined: '+(miss?'incomplete':p(combined))+'. Previous mix calculation: '+$('answer').textContent+'.',$('decision').textContent+' '+$('todo').textContent,'','Add before assigning work to an editor','Keep the existing category summary and leading five domains per flagged topic. Use active non-test topics and like-for-like visibility prompts. Exclude today. Combine wrenfield.com and shop.wrenfield.com citations exactly once. Keep the all-platform figure intact.','Calculate each platform’s owned citations divided by all its citations, plus combined share. If coverage changes or a denominator is zero, withhold the comparison and identify the missing data. Show current rates weighted by previous citation volumes and label this a diagnostic. Distinguish owned counts from rates.','When any platform loses share, including under a flat total, request a same-prompt comparison of cited pages. Ask the reviewer to record the prompt, platform, two dates, URLs and the answer a customer needs. Only turn a draft into a writing assignment when the reviewer verifies a gap. No automatic publishing.','','Next run: ask a second marketer to repeat without help. Count rejected rewrites, missed issues in a sample of held topics and review time.'].join('\n');
+}
+draw(0,prev);paint('mix');
+scenarios.forEach(id=>$(id).onclick=()=>{$('switch').value='40';paint(id)});
+$('switch').oninput=()=>paint('mix');
+$('take').onclick=()=>{
+ const link=document.createElement('a');link.download='Wrenfield-'+mode+'-review.txt';link.href=URL.createObjectURL(new Blob([file],{type:'text/plain;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};
+</script></body></html>
