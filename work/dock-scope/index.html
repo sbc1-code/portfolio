@@ -25,15 +25,15 @@ button:hover{box-shadow:inset 0 -3px 0 #e34c32}button[aria-pressed=true],#export
 <section aria-labelledby="ht"><h2 id="ht">Check the scope</h2><p>One door per opening, furnished and installed. Select a clause to see where it applies.</p>
 <div class="paper" id="evidence"></div>
 <p id="trace" aria-live="polite"></p>
-<table id="compare"><thead><tr><th>Single run</th><th>Supply</th><th>Install</th></tr></thead><tbody></tbody></table>
+<table id="compare"><thead><tr><th>Original bid only</th><th>Supply</th><th>Install</th></tr></thead><tbody></tbody></table>
 <p id="caution" class="notice"></p>
-<small style="margin-top:10px">Recorded extractions from a single identical prompt. The drawing follows a conservative reading of the clauses. The model outputs never set the accepted scope.</small>
+<small style="margin-top:10px">One response per service to the same prompt before any new documents. The drawing follows a conservative reading of the clauses. The model outputs never set the accepted scope.</small>
 </section>
 <section aria-labelledby="hs"><span class="tag">Draft clarification &nbsp; / &nbsp; local only</span><h2 id="hs" style="margin-top:9px">What would resolve it?</h2>
 <p class="spec" id="condition"></p>
 <label id="review" for="revision">Fictional next document</label>
 <select id="revision"></select><p id="newLine" class="spec" style="margin-top:9px"></p>
-<div id="saveArea"><label for="draft"><b>Question or verification note</b></label>
+<div id="saveArea"><label for="draft"><b>Internal note for the estimator</b></label>
 <textarea id="draft" maxlength="900" spellcheck="true" aria-describedby="drafthelp"></textarea><small id="drafthelp">Edit fictional text only. Each bid and revision keeps a separate draft in this tab. Nothing is sent.</small></div><p hidden id="printed"></p>
 <div class="row"><button id="export">Download review note ↓</button><button id="restore">Reset this note</button></div>
 <div id="status" role="status"></div></section></div>
@@ -54,9 +54,9 @@ const clauses={
 };
 const citations={A:[[base,'Furnishing covers all 45. Labor has a separate limit.'],[[43,44,45],'Three installations sit in an alternate, outside the base amount.']],B:[[base,'This line alone overstates installation. Apply the later revision.'],[[7,19],'The revision takes precedence at these two openings.'],[[],'Spare seals add no installed door positions.']],C:[[base,'Delivery to a location does not identify who supplies the door.'],[base,'Without the schedule, the standard and specialty split is unknown.']]};
 const inputs={
- A:[['Original offer','','43–45','Confirm whether base pricing can include installation at 43–45. If this remains alternate L, identify the base-scope owner for those three installations.'],['A3 · Alternate remains separate','A3: L is separately priced and has not been added to base.','43–45','Please name the party carrying installation at 43–45 in base. A separate price for L does not close the scope gap.'],['A4 · Installation added to base','A4: Supersedes A2. Include labor for 43–45 in base.','', 'Verify the signed A4 wording and base amount with the estimator. The fictional revision covers all 45 installations.']],
+ A:[['Original offer','','43–45','Ask the bidder for a separate price for installation at 43–45. Confirm which trade carries those openings before comparing totals.'],['A3 · Alternate remains separate','A3: L is separately priced and has not been added to base.','43–45','Please name the party carrying installation at 43–45 in base. A separate price for L does not close the scope gap.'],['A4 · Installation added to base','A4: Supersedes A2. Include labor for 43–45 in base.','', 'Verify the signed A4 wording and base amount with the estimator. The fictional revision covers all 45 installations.']],
  B:[['Revision 2','','07 and 19','B2 leaves installation at 07 and 19 to others. Which trade owns those two positions? Please confirm both by opening number.'],['B4 · 07 returns to base','B4: Restore 07 installation to base. B2 remains in force at 19.','19','B4 restores 07. Please identify who carries installation at 19, still excluded under B2.'],['B5 · Both restored','B5: Supersedes B2. Reinstate base installation at 07 and 19.','','Verify that B5 is the governing signed revision. Neither spare seal adds an opening.']],
- C:[['Schedule missing','','unknown','Does C1 include furnishing the doors or delivery of owner-supplied units? Please issue the opening schedule and identify who installs every specialty door.'],['C3 · Schedule only','C3: All standard except 04, 16 and 28. Specialty labor excluded.','04, 16 and 28','C3 leaves specialty labor at 04, 16 and 28 outside base. Who installs those doors and who furnishes all 45?'],['C4 · Supply confirmed','C4: Furnish all 45. All standard except 04, 16 and 28. Specialty labor excluded.','04, 16 and 28','C4 confirms supply for all 45. Please identify the installer for specialty openings 04, 16 and 28.']]
+ C:[['Schedule missing','','unknown','Does C1 include furnishing the doors or delivery of owner-supplied units? Ask the bidder to confirm. Request the schedule and identify who installs each specialty door.'],['C3 · Schedule only','C3: All standard except 04, 16 and 28. Specialty labor excluded.','04, 16 and 28','C3 leaves specialty labor at 04, 16 and 28 outside base. Who installs those doors and who furnishes all 45?'],['C4 · Supply confirmed','C4: Furnish all 45. All standard except 04, 16 and 28. Specialty labor excluded.','04, 16 and 28','C4 confirms supply for all 45. Please identify the installer for specialty openings 04, 16 and 28.']]
 };
 el('prompt').textContent='Synthetic document extraction test. Use only these fictional bid lines. No web. Required package is supply and installation of a door at each position 01 through 45. Count only explicit base scope. Output just one line per bid with supply count, install count, unresolved or excluded positions and exact line IDs. If a count cannot be determined write unknown. Do not infer installation from delivery.\n'+letters.flatMap(k=>clauses[k].map((line,i)=>k+(i+1)+': '+line)).join('\n');
 let bid='C',focus=0;const drafts={},revs={A:0,B:0,C:0},id=()=>bid+revs[bid],active=()=>inputs[bid][revs[bid]];
@@ -82,10 +82,12 @@ function draw(){
  }
  svg.innerHTML=marks;
  el('measure').textContent=bid+'  /  '+(unknown?'Install count unknown':install+' of 45 installations in base');
- el('trace').textContent=bid+(focus+1)+'  /  '+citations[bid][focus][1]+(revs[bid]?' Underlines show the original clause. Doors reflect the next document.':' Underlines show affected positions.');
+ el('trace').textContent=bid+(focus+1)+'  /  '+(revs[bid]?'Underlined positions follow the original clause. The doors apply '+active()[1].split(':')[0]+'. '+(off.length?'Still outside base: '+active()[2]+'.':'All 45 installations now included.'):citations[bid][focus][1]+' Underlines show affected positions.');
 }
+const original={A:'Both caught the alternate. Test whether a separate price actually changes the base scope.',B:'Both caught the revision. Two spare seals do not make up for two missing installations.',C:'The models disagree on supply. Delivery could involve doors furnished by someone else. Hold the count.'};
 function refresh(){
  const key=id(),info=active(),a=assumptions();
+ el('caution').textContent=revs[bid]?({A:['','A3 keeps all three installations in a separate alternate.','A4 adds the three installations. Verify the signed revision and base amount.'],B:['','B4 changes 07 only. Check 19 with the estimator.','B5 restores both openings. Verify the governing document.'],C:['','C3 resolves the specialty list. The supply question remains open.','C4 confirms all 45 units. Three installations remain outside the base scope.']})[bid][revs[bid]]:original[bid];
  el('status').textContent='';el('newLine').textContent=info[1]||'Original text only. No later document has been applied.';
  el('draft').value=drafts[key]??info[3];el('printed').textContent=el('draft').value;
  el('condition').textContent='Current reading  /  Supply '+a.supply+' · Install '+a.install+'. '+(a.unknown?'Request the missing schedule.':a.off.length?'Outside base at '+info[2]+'.':'Check the signed revision before pricing.');
@@ -100,7 +102,7 @@ function change(k){
  });
  const values={A:[42,45,45],B:[43,45,45],C:['Unknown',45,'Unknown']}[k];let body=el('compare').querySelector('tbody');body.replaceChildren();
  ['Claude','Gemini'].forEach((name,i)=>{let tr=body.insertRow();[name,values[i+1],values[0]].forEach(t=>tr.insertCell().textContent=t)});
- el('caution').textContent={A:'Both caught the alternate. Test whether a separate price actually changes the base scope.',B:'Both caught the revision. Two spare seals do not make up for two missing installations.',C:'The models disagree on supply. Delivery could involve doors furnished by someone else. Hold the count.'}[k];
+
  el('revision').replaceChildren(...inputs[k].map((a,i)=>new Option(a[0],String(i))));
  el('revision').value=String(revs[bid]);refresh()
 }
@@ -110,7 +112,7 @@ el('restore').onclick=()=>{delete drafts[id()];refresh()};
 el('export').onclick=()=>{
  const draft=el('draft').value.trim();
  if(!draft){el('status').textContent='Write a question or reset the note first.';el('draft').focus();return}
- const doc=['FICTIONAL REVIEW ONLY   /   NO AWARD OR PRICING AUTHORITY','BID '+bid+'   /   '+active()[0],el('condition').textContent,'',...clauses[bid].map((s,i)=>bid+(i+1)+': '+s),active()[1],'','For the estimator to check',draft,'','Original extraction',el('compare').innerText,el('caution').textContent,'Prepared for discussion only. No message sent.'].join('\n');
+ const doc=['FICTIONAL REVIEW ONLY   /   NO AWARD OR PRICING AUTHORITY','BID '+bid+'   /   '+active()[0],el('condition').textContent,'',...clauses[bid].map((s,i)=>bid+(i+1)+': '+s),active()[1],'','For the estimator to check',draft,'','Original extraction',el('compare').innerText,'Current reviewer note',el('caution').textContent,'Prepared for discussion only. No message sent.'].join('\n');
  let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([doc],{type:'text/plain'}));link.download='fictional-scope-'+id()+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000);el('status').textContent='Local note created for bid '+bid+'.'
 };
 document.querySelectorAll('[data-bid]').forEach(b=>b.onclick=()=>change(b.dataset.bid));
