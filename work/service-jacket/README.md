@@ -2,6 +2,14 @@
 
 Independent application sample by Sebastian Becerra, built with Codex. All records, policies and times in the exercise are fictional.
 
+## Code map
+
+- [Open the buyer exercise](https://sbc1-code.github.io/portfolio/work/service-jacket/) or [go straight to the invoice comparison](https://sbc1-code.github.io/portfolio/work/service-jacket/#review).
+- [Read the browser implementation](./index.html). Look for the match function, then the five source variations. The ZIP data in the download link is self-contained.
+- [Read the assignment adapter](./receipt.py) and [the 13 executable tests](./test_receipt.py). The last test opens separate connections against one temporary database and delivers the same receipt twelve times.
+
+The web exercise does not run the Python example or send any input to a server.
+
 ## For a buyer
 
 [Open the example and download the full project](https://sbc1-code.github.io/portfolio/work/service-jacket/). The ZIP includes both blocks.html files and a standalone index.html. Open the downloaded page with no sign-in, build or dependencies. The same customer can have more than one receiving location. Compare two invoices with a service slip. A name and shared switchboard alone cannot authorize a shipment. The fictional rule requires a confirmed bill-to key for the original order and a unique match on the request serial. A different key on the comparison order means no consolidation. Leave unresolved links in review. Always retain both sites and service histories. The downloaded record is a training example with no deliverable address.
