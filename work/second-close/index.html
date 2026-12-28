@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The second close | A Tenon acceptance test</title><meta name="description" content="Reopen a fictional service case, close it again, then rehearse the email decision after a wait. An independent implementation example by Sebastian Becerra."><link rel="icon" href="data:,">
+<style>
+:root{--ink:#142f29;--pine:#06382d;--rust:#94391b;--cream:#fffbee;--base:#e1e7de;--m:ui-monospace,'Courier New',monospace;--mark:#ffcb57}*{box-sizing:border-box}body{margin:0;font:16px/1.48 Arial,sans-serif;background:var(--base);color:var(--ink)}h1,h2,p{margin:0}button,a,select,input{font:inherit;color:inherit}a{font-weight:bold;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}button{cursor:pointer;background:var(--cream);border:1.6px solid;padding:10px 14px;line-height:1.2;font-weight:bold;min-height:43px;border-radius:3px;box-shadow:0 2px var(--ink)}button:active{transform:translateY(2px);box-shadow:none}button:hover,button[aria-pressed=true]{background:var(--mark)}:focus-visible{outline:3px solid #9d3214;outline-offset:4px}header,main,footer{width:min(1190px,94%);margin:auto}header{padding:22px 0 14px;display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid;align-items:center;flex-wrap:wrap}.cap,small,legend,.stamp,#state,output{font:700 13px/1.3 var(--m);letter-spacing:.04em;text-transform:uppercase}header b:before{content:'■ ■ ';color:var(--rust)}header a{font-size:14px}.lead{display:flex;align-items:center;gap:5%;padding:32px 0}.lead p{max-width:465px;font-size:18px}h1{font:normal clamp(51px,6.6vw,93px)/.98 Georgia,serif;letter-spacing:-.06em;flex:1}h1 em{color:var(--rust)}.station{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;align-items:start}.roll{min-width:0;position:relative;background:var(--cream);box-shadow:0 3px 0 #18372a25,0 8px 30px #18372a0d;padding:28px 38px}.roll:before,.roll:after{content:'';position:absolute;top:0;bottom:0;width:20px;background:radial-gradient(circle,var(--base) 4.5px,transparent 5px) center 2px/18px 23px repeat-y}.roll:before{left:2px;border-right:1px dashed #829083}.roll:after{right:2px;border-left:1px dashed #829083}.head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-bottom:1px solid;padding-bottom:13px}.head strong{display:block;font:700 24px/1.15 var(--m);padding-top:4px;letter-spacing:-.05em}#state{color:var(--pine);max-width:50%;text-align:right}.trace{position:relative;margin-top:13px}.trace svg{display:block;width:100%;height:auto}.trace .minor{font:13px var(--m);fill:var(--ink)}.trace .label{font:bold 15px var(--m);fill:var(--ink)}.trace .active{fill:var(--rust)}input[type=range]{width:100%;accent-color:var(--pine);cursor:ew-resize;display:block;height:29px;margin:2px 0}.scrub{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}.scrub label{font-weight:bold}.scrub output{font-size:14px}.jump{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 21px}.jump button{font-size:14px;flex:1}.jump button[disabled]{cursor:default;background:#eae9de;color:#49594e;box-shadow:none}.reading{border-top:2px dashed #78897e;padding:19px 0 3px;display:grid;grid-template-columns:1fr auto;gap:11px;align-items:center}h2{font:normal 30px/1.08 Georgia,serif;letter-spacing:-.035em}.reading p{margin-top:8px;max-width:58ch}.stamp{color:var(--rust);padding:9px;border:4px double;transform:rotate(-5deg);font-size:17px;max-width:144px;text-align:center}.stamp.good{color:var(--pine)}.mail{padding:17px 19px;background:white;border:1px solid var(--ink);margin-top:18px}.mail p{margin-top:8px}.mail strong{display:block;margin-top:6px}.board{background:var(--pine);color:#fffcf0;padding:25px;min-width:0}.board h2{font-size:27px}.board .cap{color:#ffd674}.board select{background:var(--cream);border:0;color:var(--ink);min-height:43px;width:100%;padding:6px;display:block;margin-top:5px}.board input{accent-color:var(--mark)}.board label{font-size:15px;display:block;margin:15px 0 5px}.board .cb{display:flex;gap:8px;align-items:center}.board input[type=checkbox]{width:20px;height:20px;flex-shrink:0;margin:0}.board output{color:var(--mark);display:block;margin-top:5px;text-transform:none}.board button{background:transparent;color:inherit;border-color:#cedfd4;width:100%;margin:20px 0 0}.board button:hover{color:var(--ink);background:var(--mark)}.board :focus-visible{outline-color:var(--mark)}.board p{font-size:14px;margin-top:17px}.log{margin:34px 0;border-top:1px solid;padding-top:24px}.strip{display:grid;grid-template-columns:3fr 2fr;gap:5%}.log h2{margin:0 0 12px}.log ol{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:99px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #a0ada3}.log time{font:bold 14px/1.65 var(--m)}.log li.pending{color:#455c52}.log li.key{font-weight:bold}.log .download{padding:21px 0}.download p{margin:12px 0}.download button{margin:0 5px 8px 0}.download button:first-of-type{background:var(--mark)}.download button:hover{outline:2px solid}.flow{border-top:2px solid;margin:15px 0}details{border-bottom:1px solid}summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:18px}details p{max-width:78ch;margin:0 0 18px}footer{padding:13px 0 32px;font-size:14px}.smTrace{display:none}.tip{font-size:14px;margin:4px 0 14px}code{overflow-wrap:anywhere}
+@media(max-width:1000px){.station{grid-template-columns:minmax(0,1fr) 270px;gap:13px}.board{padding:20px}.lead{display:block}.lead p{margin-top:13px;max-width:70ch}.reading{display:block}.stamp{transform:none;margin-top:12px;max-width:max-content;font-size:15px}.roll{padding:22px 30px}}
+@media(max-width:800px){.station,.strip{display:block}.board{margin-top:20px}.log .download{margin-top:15px}.jump{gap:6px}.jump button{padding:7px 5px}.lead{padding:21px 0}.lead p{font-size:16px}}
+@media(max-width:580px){.trace svg{display:none}.smTrace{display:block;font:14px/1.4 var(--m);margin:16px auto}.smTrace p{margin-top:8px}.smTrace .rail{height:14px;background:#dadfd2;position:relative}.rail span{background:var(--pine);position:absolute;height:100%}.rail i{position:absolute;top:-2px;height:18px;width:4px;background:var(--rust)}.head{display:block}#state{text-align:left;max-width:none;margin:8px 0 0}.head strong{font-size:21px}h1{font-size:clamp(38px,10.7vw,57px)}.cap{font-size:12px}.roll{padding:17px 24px}.roll:before,.roll:after{width:14px;background-size:14px 22px}.jump{display:grid;grid-template-columns:repeat(3,1fr)}.scrub{gap:4px}header{padding:16px 0 10px;gap:6px}.log li{grid-template-columns:78px 1fr;gap:7px}.log time{font-size:12px}.log{margin-top:24px}h2{font-size:27px}}
+@media print{body{background:white;font-size:11pt}header,main,footer{width:97%}.lead h1{font-size:46px}.lead{padding:12px 0}.station,.strip{display:block}.board,.jump,button,.flow,input,.scrub label,header a{display:none}.roll{padding:15px 27px;box-shadow:none}.log{break-before:page}.mail{break-inside:avoid}}
+</style></head><body>
+<header><b class="cap">Tenon &nbsp;/&nbsp; Customer acceptance lab</b><a href="#kit">Get the test kit ↓</a></header>
+<main><div class="lead"><h1>The <em>second</em> close</h1><p>A customer reopens a service case. It closes a second time before the first survey is due. Both timers see “closed.” Should both emails go out?</p></div>
+<div class="station"><section class="roll" aria-label="Case clock">
+<div class="head"><div><small>Case C-17 &nbsp; / &nbsp; Fictional</small><strong id="now"></strong></div><div id="state"></div></div>
+<div class="trace"><svg id="scope" role="img" aria-label="Two timers, each due 24 hours after its own close" viewBox="0 0 700 163"></svg><div class="smTrace" id="small"></div></div>
+<div class="scrub"><label for="hour">Move the clock</label><output id="elapsed" for="hour"></output></div><input type="range" min="0" max="48" step="1" id="hour" value="24">
+<div class="jump"><button id="origin">Start</button><button id="first">A due</button><button id="last">B due</button></div>
+<div role="status"><div class="reading"><div><h2 id="title"></h2><p id="tip"></p></div><div id="stamp" class="stamp"></div></div><div id="mail" class="mail" hidden><small>Draft preview · no delivery</small><div id="copy"></div></div></div>
+</section>
+<aside class="board"><span class="cap">Workshop controls</span><h2>Change the case</h2>
+<label for="return">After close A</label><select id="return"><option value="twice">Reopen and close again</option><option value="open">Leave it reopened</option><option value="once">Stay closed</option></select>
+<label for="again">Close B arrives <output id="delay" for="again"></output></label><input type="range" min="8" max="24" id="again" value="14">
+<label for="pref">Email permission at hour 23</label><select id="pref"><option value="on">Still allowed</option><option value="off">Opted out</option><option value="unknown">Record unavailable</option></select>
+<label class="cb"><input id="retry" type="checkbox" checked> Repeat the A event at hour 1</label>
+<label class="cb"><input id="es" type="checkbox"> Switch to Spanish at hour 22</label>
+<button id="reset">Restore the example</button><p>Local rehearsal. All times in UTC. Editing an event replays this case up to the clock you chose. No account, connection or delivery.</p></aside></div>
+<section class="strip log" id="kit"><div><h2>Read the event log</h2><p class="tip">Future events are marked “later.” Times are relative to Monday at 09:00.</p><ol id="history"></ol></div>
+<div class="download"><small id="suite"></small><h2>Test it with your client</h2><p>Take this exact example into acceptance testing. The script runs the same rules locally. The workshop sheet includes the expected result, a place for the actual result and the next check if the two disagree.</p><button id="js">JavaScript ↓</button><button id="sheet">Test sheet ↓</button><p class="tip">Run <code>node second-close.mjs</code> in the folder with the download. No installation of packages needed.</p></div></section>
+<section class="flow" aria-label="Implementation notes"><details><summary>The rule to agree on first</summary><p>Here, a reopened case cancels the old follow-up. A new close earns its own 24-hour wait. A repeat of the same event never starts a new clock. A simultaneous state change takes priority over a timer. Missing permission blocks delivery. A language change affects the draft. These are sample customer requirements.</p><p>Ask the service owner whether feedback belongs to a case, a resolution or a contact. If they want one survey per customer per month, the case key alone is insufficient. Test that rule across cases before launch.</p></details>
+<details><summary>Implementation and recovery</summary><p>Map a stable case ID and a unique closure ID at intake. Record the due time. Before releasing work, read the latest resolution, channel permission and language. Reject a stale timer even if the record is closed again. In a real integration, reserve a unique delivery key atomically and reconcile provider acknowledgments before any retry.</p><p>This model has ordered events and a single in-memory case. In a sandbox, add late events, an unavailable case, parallel workers and a timeout after provider acceptance. Pause the survey branch if delivery is uncertain. Retain the request key and check the downstream log before resuming.</p></details>
+<details><summary>What comes from the products</summary><p><a href="https://www.tenonhq.com/features/journey-builder">Tenon Journeys</a> can start with a closed case and include waits, branches and record changes. <a href="https://www.tenonhq.com/features/audience-builder">Audience Builder</a> reflects changing preferences. Keep the service record as the starting point. This independent model illustrates requirements to verify in a customer instance. It makes no claim about the default behavior of Tenon or ServiceNow.</p><p><a href="https://trailhead.salesforce.com/content/learn/modules/journey-builder-campaigns/prepare-the-entry-source">Salesforce</a> separates an entry snapshot from changing contact data. <a href="https://knowledge.hubspot.com/workflows/set-unenrollment-triggers-in-company-deal-ticket-quote-based-workflows">HubSpot</a> describes removing records from legacy workflows when criteria change. Keep the original close ID and use a reopen as an exit even if a later close appears.</p></details>
+<details><summary>One pilot with no outgoing messages</summary><p>Run the current and proposed rules side by side on approved test cases. Time the support lead’s investigation of disputed invitations. Count missed eligible invitations and inappropriate previews separately. Stop on any opt-out breach or duplicate. Only after sign-off compare completed surveys per eligible resolution.</p></details></section></main>
+<footer>Independent implementation study by Sebastian Becerra. Built with Codex using synthetic records. No ServiceNow instance or live customer data.</footer>
+<script id="logic">
+/* The second close. Synthetic acceptance example for a customer workshop.
+   Run the downloaded module with Node. No dependencies and no network.
+   This is proposed logic, not a Tenon API. One fictional case C-17.
+   Hour zero is the first close. The test checks the episode after a 24 h wait.
+   At the same timestamp, process state changes before evaluating a reminder. */
+function schedule(config){
+ const {again,second,preference,language,retry}=config;
+ if(!['once','open','twice'].includes(again)||!Number.isInteger(second)||second<8||second>24||
+    !['on','off','unknown'].includes(preference)||!['en','es'].includes(language)||typeof retry!=='boolean')
+   throw new Error('Use one of the documented fixture values.');
+ const log=[{at:0,event:'close',version:'A'}];
+ if(retry)log.push({at:1,event:'close',version:'A'});
+ if(again!=='once')log.push({at:6,event:'reopen'});
+ if(again==='twice')log.push({at:second,event:'close',version:'B'});
+ if(preference!=='on')log.push({at:23,event:'email',value:preference});
+ if(language==='es')log.push({at:22,event:'locale',value:'es'});
+ const versions=new Map();
+ for(const e of log.filter(e=>e.event==='close'))if(!versions.has(e.version))versions.set(e.version,e.at);
+ for(const [version,t] of versions)log.push({at:t+24,event:'check',version});
+ return log.sort((a,b)=>a.at-b.at);
+}
+function play(config,until=Infinity){
+ let active='',email='on',locale='en';
+ const visited=new Set(),checks=[],events=[];
+ for(const e of schedule(config)){
+  if(e.at>until)break;
+  if(e.event==='close'){
+   if(visited.has(e.version)){events.push({...e,event:'ignored'});continue}
+   visited.add(e.version);active=e.version;
+  }
+  if(e.event==='reopen')active='';
+  if(e.event==='email')email=e.value;
+  if(e.event==='locale')locale=e.value;
+  if(e.event==='check'){
+   const reason=!active?'reopened':active!==e.version?'replaced':email==='off'?'opted out':email==='unknown'?'unverified':'preview';
+   checks.push({hour:e.at,key:'C-17/'+e.version,active:active||null,email,locale,closedOnly:Boolean(active)&&email==='on',reason});
+  }
+  events.push(e);
+ }
+ return {events,checks,active,email,locale}
+}
+const original={again:'twice',second:14,preference:'on',language:'en',retry:true};
+const recipes=[
+ ['Original A, then B',{},'replaced|preview'],
+ ['One close',{again:'once'},'preview'],
+ ['Still open',{again:'open'},'reopened'],
+ ['Repeat without retry',{retry:false},'replaced|preview'],
+ ['Opted out',{preference:'off'},'replaced|opted out'],
+ ['Permission unavailable',{preference:'unknown'},'replaced|unverified'],
+ ['One close, refused',{preference:'off',again:'once'},'opted out'],
+ ['One close, missing',{preference:'unknown',again:'once'},'unverified'],
+ ['Exact tie',{second:24},'replaced|preview'],
+ ['Earliest B',{second:8},'replaced|preview'],
+ ['Language edit',{language:'es'},'replaced|preview']
+];
+function verify(){
+ for(const [label,c,expected] of recipes){
+  const got=play({...original,...c}).checks.map(x=>x.reason).join('|');
+  if(got!==expected) throw new Error(label+' got '+got);
+ }
+ let n=0;
+ for(const again of ['once','open','twice']) for(let second=8;second<=24;second++)
+ for(const preference of ['on','off','unknown']) for(const language of ['en','es']) for(const retry of [true,false]){
+  const p={again,second,preference,language,retry}, result=play(p);
+  const hits=result.checks.filter(x=>x.reason==='preview');
+  const due=again==='twice'?second+24:24,ok=again!=='open'&&preference==='on';
+  if(hits.length!==Number(ok)||ok&&(hits[0].hour!==due||hits[0].locale!==language||hits[0].key!==(again==='twice'?'C-17/B':'C-17/A')))throw new Error(JSON.stringify(p));
+  if(play(p,23).checks.length||result.checks.length!==(again==='twice'?2:1))throw new Error('Timer mismatch');
+  n++;
+ }
+ return n;
+}
+
+</script>
+<script>
+const $=id=>document.getElementById(id), get=()=>({again:$('return').value,second:+$('again').value,preference:$('pref').value,language:$('es').checked?'es':'en',retry:$('retry').checked});
+const time=h=>['Mon','Tue','Wed'][Math.floor((h+9)/24)]+' '+String((h+9)%24).padStart(2,'0')+':00';
+function trace(p,at){
+ const x=n=>49+n*12.5;
+ let el='',m='';
+ for(let k=0;k<=48;k+=6)el+='<path d="M'+x(k)+' 27v110" stroke="#b3b9ae" stroke-dasharray="4 4"/><text class="minor" x="'+x(k)+'" y="16" text-anchor="middle">+'+k+'h</text>';
+ let lines=p.again==='twice'?[0,p.second]:[0];
+ for(let i=0;i<lines.length;i++){
+  let t=lines[i],start=x(t),end=x(t+24),y=58+59*i,tag=i?'B':'A',label=tag+' · '+time(t)+' to '+time(t+24),sw=i?'#126859':'#1d3a30';
+  el+='<text x="5" y="'+(y+5)+'" class="label">'+tag+'</text><rect x="'+start+'" y="'+(y-10)+'" width="300" height="20" fill="#c9d6c9"/><rect x="'+start+'" y="'+(y-10)+'" width="'+Math.max(0,Math.min(300,x(at)-start))+'" height="20" fill="'+sw+'"/><circle cx="'+start+'" cy="'+y+'" r="6" fill="#ffc751" stroke="#142f29" stroke-width="2"/><circle cx="'+end+'" cy="'+y+'" r="7" fill="#fffbee" stroke="#142f29" stroke-width="3"/><text class="minor" x="'+(start+150)+'" y="'+(y+27)+'" text-anchor="middle">'+label+'</text>';
+  m+='<p>'+label+'</p><div class="rail"><span style="left:'+t/48*100+'%;width:50%"></span><i style="left:calc('+at/48*100+'% - 2px)"></i></div>';
+ }
+ if(lines.length===1)el+='<text x="50" y="122" class="label">No second clock</text>';
+ if(p.again!=='once')el+='<path stroke="#a53710" stroke-width="5" d="M115 49l18 18m0 -18l-18 18"/><text x="124" y="40" text-anchor="middle" class="minor active">Reopen</text>';
+ el+='<path stroke="#ae340a" stroke-width="2" d="M'+x(at)+' 24v46 m0 28v31"/><path fill="#ae340a" d="M'+x(at)+' 36l-6 -12h12Z"/>';
+ $('scope').innerHTML=el;$('small').innerHTML=m+(p.again!=='once'?'<p>Reopen · Mon 15:00 cancels A</p>':'');
+ $('scope').setAttribute('aria-label','Clock A is due at hour 24. '+(p.again!=='once'?'Reopened at hour 6. ':'')+(p.again==='twice'?'Clock B is due at hour '+(p.second+24)+'. ':'')+'Viewing hour '+at+'.');
+}
+function eventLine(e,checks){
+ if(e.event==='check')return 'Timer '+e.version+' · '+checks.find(c=>c.key==='C-17/'+e.version).reason;
+ return {close:'Close '+e.version+' · start a 24 h wait',reopen:'Case reopens · cancel A eligibility',ignored:'Repeated close A · keep one timer',email:'Email · '+(e.value==='off'?'opted out':'unavailable'),locale:'Language changes to Spanish'}[e.event]
+}
+function readout(p,at){
+ const a=play(p,at),b=a.checks.at(-1),total=play(p),next=total.checks.find(c=>c.hour>at);
+ let title,tip,tag,can=false;
+ if(!b){
+  title=a.active?'Waiting on '+a.active:'Service is still working';
+  tip=a.active?'At '+time(next.hour)+', check the current close ID and email preference before preparing the survey.':'A is no longer eligible. A new resolution would need its own wait.';tag='Waiting';
+ }else{
+  const id=b.key.slice(-1);can=b.reason==='preview';
+  [title,tip,tag]=({
+   'replaced':['Cancel the first survey.',(b.closedOnly?'Checking “closed” and permission alone would let A through. ':'')+'B replaced A. '+(next?'Wait for B at '+time(next.hour)+'.':'The old invitation is stale.'),'Cancel A'],
+   'reopened':['No current resolution.','The customer reopened the case. The first timer has expired, but the issue remains open.','Cancel A'],
+   'opted out':['Keep the inbox quiet.','Email permission changed before the timer expired. Record the reason and suppress the survey.','No email'],
+   'unverified':['Hold for verification.','The current permission record is unavailable. Recover the record and recheck the case before considering delivery.','Check data'],
+   'preview':['One survey for '+id+'.','At '+time(b.hour)+', the current close matches '+b.key+'. Email is allowed in this example. Use the current language.','Preview '+id]
+  })[b.reason];
+ }
+ $('title').textContent=title;$('tip').textContent=tip;$('stamp').textContent=tag;$('stamp').classList.toggle('good',can);
+ $('mail').hidden=!can;$('copy').replaceChildren();
+ if(can){
+  $('copy').lang=b.locale;$('copy').innerHTML=b.locale==='es'?'<strong>¿Se resolvió el problema del caso C-17?</strong><p>Cuéntanos si la última solución te funcionó. Si todavía necesitas ayuda, responde a este correo para que revisemos tu caso.</p>':'<strong>Did our latest fix resolve case C-17?</strong><p>Tell us how it went. If you still need help, reply to this email and we’ll take another look.</p>';
+ }
+ $('history').replaceChildren();
+ for(const e of total.events){
+  let li=document.createElement('li'),tm=document.createElement('time'),msg=document.createElement('span');tm.textContent=time(e.at);msg.textContent=(e.at>at?'Later · ':'')+eventLine(e,total.checks);li.className=e.at>at?'pending':e.event==='check'?'key':'';li.append(tm,msg);$('history').append(li);
+ }
+ $('now').textContent=time(at)+' UTC';$('elapsed').textContent='Hour '+at+' of 48';
+ $('state').textContent=(a.active?'Closed · '+a.active:'Open')+' / Email '+({on:'allowed',off:'off',unknown:'unknown'})[a.email]+' / '+a.locale;
+ $('hour').setAttribute('aria-valuetext',time(at)+' UTC. Hour '+at);
+ $('again').disabled=$('last').disabled=p.again!=='twice';$('delay').textContent=p.again==='twice'?'Hour '+p.second+' · '+time(p.second):'No second close';
+ for(let [id,num] of [['origin',0],['first',24],['last',p.second+24]])$(id).setAttribute('aria-pressed',String(num===at&&!$(id).disabled));
+ trace(p,at);
+}
+function render(){readout(get(),+$('hour').value)}
+function go(v){$('hour').value=v;render()}
+for(const e of document.querySelectorAll('input,select'))e.oninput=render;
+$('origin').onclick=()=>go(0);$('first').onclick=()=>go(24);$('last').onclick=()=>go(get().second+24);
+$('reset').onclick=()=>{$('again').value=14;$('return').value='twice';$('pref').value='on';$('es').checked=false;$('retry').checked=true;go(24)};
+function download(name,data){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('js').onclick=()=>download('second-close.mjs',$('logic').textContent+'\nconst selected = '+JSON.stringify(get(),null,2)+';\nconsole.log(verify(), "configurations passed");\nconsole.table(play(selected).checks);\nexport {play, schedule, verify};\n');
+$('sheet').onclick=()=>{
+ const p=get(),r=play(p);
+ let txt='THE SECOND CLOSE | Customer acceptance sheet\nIndependent Tenon concept by Sebastian Becerra. Fictional case. Send nothing.\nSample rule: each new resolution has a 24-hour wait. Reopening retires the prior close. At equal times apply updates first.\n\nWorkshop owner _____________   Date _____________   Instance _____________\n1. Use a test contact in a no-send environment with permission on, language EN.\n2. Use a test clock and reproduce every row in order. Each time below is UTC.\n3. Compare decision, close ID and language to the expected output at each check.\n\n';
+ txt+=r.events.map(e=>time(e.at)+'  '+eventLine(e,r.checks)).join('\n')+'\n\n';
+ for(let c of r.checks)txt+=c.key+' at hour '+c.hour+' · '+c.reason+' · current close '+(c.active||'none')+' · email '+c.email+' · locale '+c.locale+'\nObserved ____________________   Pass / fail ______   Evidence __________\n\n';
+ txt+='An unexpected preview? Pause the branch. Check the active resolution ID, reopen order, permissions and duplicate key. A missing preview? Confirm the due time, channel and data availability. Do not retry uncertain deliveries. Repeat after correction.\n\nService owner __________   Marketing operations __________   Decision __________\nExtended tests: parallel retries, stale reads, unavailable case data, missed permission update, delayed acknowledgments. No production approval implied.\nhttps://sbc1-code.github.io/portfolio/work/second-close/\n';
+ download('C17-workshop.txt',txt)
+};
+$('suite').textContent=verify()+' configurations checked locally';render()
+
+</script></body></html>
