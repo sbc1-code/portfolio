@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A two-screen sales demonstration. Use a wafer’s edge mark to test a claim about six bright squares. With an offline copy, a presentation graphic and independent Python checks.">
+<title>The quarter turn | A field demo for Emergence AI</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f5f3ee;--ink:#171c2a;--grey:#505566;--plum:#5624a6;--mint:#81ffdf;--cream:#fff7de;--acid:#ffe774;--night:#101324;--m:ui-monospace,Menlo,"Courier New",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Arial,Helvetica,sans-serif}
+header,main,footer{width:min(94%,1216px);margin:auto}h1,h2,h3,p,figure,figcaption,ul{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+button{cursor:pointer;background:transparent;color:inherit;font:inherit;font-weight:700;border:1px solid #888998;min-height:44px;padding:10px 16px;line-height:1.27;border-radius:3px}
+button:hover{background:#e4def2;border-color:var(--plum);color:var(--plum)}:focus-visible{outline:3px solid #7052df;outline-offset:4px}
+.wrap,header,footer,.deck,.story,.links,.pair,.control{display:flex;align-items:center;gap:16px;justify-content:space-between}
+header{padding:19px 0 15px;font-size:15px;border-bottom:1px solid #888993}
+.name{display:flex;align-items:center;gap:10px;font-weight:bold;line-height:1.2}
+.logo{display:inline-grid;grid-template-columns:repeat(2,12px);gap:2px;transform:rotate(12deg)}
+.logo i{width:12px;aspect-ratio:1;background:var(--plum)}.logo i:nth-child(1){border-radius:100% 0 0}.logo i:nth-child(2){border-radius:0 100% 0 0}.logo i:nth-child(3){border-radius:0 0 0 100%}.logo i:nth-child(4){clip-path:polygon(0 0,100% 0,0 100%)}
+header nav{display:flex;gap:24px;font-size:14px}
+.mono,.tag,small{font:700 12px/1.4 var(--m);letter-spacing:.08em;text-transform:uppercase}
+.deck{gap:42px;padding:24px 0 27px;align-items:flex-end}
+.deck .tag,.notes .tag{color:var(--plum)}
+h1{font:normal clamp(54px,7vw,96px)/.99 Georgia,serif;letter-spacing:-.064em;padding-top:7px}
+h1 em{font-weight:400;color:var(--plum)}
+.deck p{font-size:clamp(17px,1.54vw,21px);max-width:420px;line-height:1.38;padding-bottom:4px;text-wrap:pretty}
+.stage{position:relative;color:white;background:radial-gradient(ellipse at 50% 25%,#232440 0%,#121629 63%,#101324 100%);overflow:hidden;border-radius:5px}
+.stage button{font-size:16px}
+.stage button:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+.pair{gap:1px;padding:18px clamp(12px,5vw,80px) 7px;position:relative}
+.pair:before{content:"";position:absolute;top:14%;bottom:12%;left:50%;border-left:1px dashed #777996}
+figure{flex:1;min-width:0;text-align:center}
+.titlebar{display:flex;gap:7px;justify-content:center;align-items:center;font:600 14px/1.4 var(--m);color:#dbdded}
+.titlebar strong{color:white;font-size:15px}
+.titlebar .bar{height:14px;border-left:1px solid #71788e;margin:0 8px}
+.pic{display:block;width:min(100%,350px);height:auto;margin:-3px auto -2px;overflow:visible}
+.key{font:14px/1.45 var(--m);color:#dcdef3;min-height:23px}
+
+.guide{animation:appear .9s ease both}
+@keyframes appear{0%,72%{opacity:0}100%{opacity:1}}
+.control{margin:6px 26px 0;padding:20px 5px 23px;border-top:1px solid #555979;gap:20px}
+.readout{min-width:0}.readout h2{font:normal clamp(26px,2.5vw,36px)/1.13 Georgia,serif;letter-spacing:-.025em;color:var(--cream)}
+.readout p{font-size:16px;line-height:1.4;margin-top:6px;max-width:735px;color:#dce1ed}
+#align{font-size:17px;letter-spacing:-.01em;min-width:214px;min-height:53px;background:var(--acid);color:var(--night);border:none;display:flex;align-items:center;justify-content:center;gap:9px}
+#align:hover{background:#fff3b9}
+#align svg{width:23px;flex-shrink:0}
+.footstage{background:#24273e;color:#daddec;padding:10px 30px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;font:12px/1.45 var(--m)}
+#variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#variants .tag{margin-right:5px}
+#variants button{padding:8px 11px;font-size:14px;border-color:#bbb9bf}
+#variants button[aria-pressed=true]{color:white;background:var(--plum);border-color:var(--plum)}
+.story{gap:12px;padding:15px 0;border-bottom:1px solid #aaa8ad;flex-wrap:wrap}
+#project{font-size:14px;border-color:var(--ink);display:flex;align-items:center;gap:8px}
+#project svg{width:20px}
+#feedback{display:block;font:14px/1.4 Arial,sans-serif;color:var(--plum)}
+#feedback:not(:empty){padding:10px 0 0}
+.links{padding:17px 0;align-items:flex-start;gap:13px;flex-wrap:wrap}
+.links button{padding:5px 0 3px;min-height:39px;font-size:15px;border:none;border-bottom:1px solid var(--plum);border-radius:0;color:var(--plum)}
+.links button:hover{background:none;box-shadow:0 1px var(--plum)}
+.links span{font-size:19px;margin-left:4px}.links>div{display:flex;gap:23px;flex-wrap:wrap}
+.links p{font-size:14px;line-height:1.4;color:var(--grey);max-width:382px}
+.notes{margin:22px 0 30px;display:grid;grid-template-columns:1.08fr 1.4fr;gap:6%;border-top:3px solid var(--ink);padding:25px 0 6px}
+.notes h2,.answers h2{font:normal clamp(31px,3vw,45px)/1.04 Georgia,serif;letter-spacing:-.04em;max-width:460px;margin:7px 0 18px}
+.notes p{margin-top:12px;max-width:545px}
+.notes h3{font-size:17px;line-height:1.3}
+.notes article{padding:17px 0;border-bottom:1px solid #bbbac0}
+.notes article:first-child{padding-top:0}
+.notes article p{margin-top:4px;max-width:100%}
+.boundary{color:var(--grey);font-size:15px}
+.answers{border-top:2px solid var(--ink)}
+summary{display:flex;list-style:none;align-items:center;justify-content:space-between;gap:14px;min-height:65px;padding:14px 2px;cursor:pointer;font-size:19px;font-weight:bold;line-height:1.24}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font:28px/1 var(--m);color:var(--plum)}
+details[open] summary:after{content:"−"}details{border-bottom:1px solid #bcbac0}
+details[open]{padding-bottom:20px}
+details p{font-size:16px;max-width:870px;line-height:1.55;margin:0 0 12px}
+details a{color:var(--plum);font-weight:700}
+pre{font:14px/1.55 var(--m);white-space:pre-wrap;overflow-wrap:anywhere;background:#e8e4f3;padding:17px;max-width:930px}
+table{border-collapse:collapse;font:15px/1.42 var(--m);width:min(100%,810px);margin:12px 0 20px}
+th,td{padding:8px;border-bottom:1px solid #bebbc4;text-align:left}
+caption{font:bold 15px Arial;text-align:left;color:var(--plum);padding:5px 8px}
+footer{font-size:14px;line-height:1.4;padding:22px 0 42px;gap:14px;flex-wrap:wrap}
+@media(max-width:940px){
+ .deck{align-items:flex-start;gap:14px;flex-direction:column;padding:22px 0}
+ .deck p{max-width:690px}
+ .pair{padding:16px 4px 4px}
+ .footstage{gap:5px 16px;padding:10px 20px}
+ .control{margin:5px 15px 0}
+ .links p{max-width:650px}
+ .notes{grid-template-columns:1fr;gap:24px}
+ .notes p,.notes h2{max-width:760px}
+ .key{font-size:12px}
+}
+@media(max-width:650px){
+ header,main,footer{width:92%}
+ header{padding:14px 0;font-size:14px}header nav{font-size:13px}header nav a:last-child{display:none}
+ h1{font-size:clamp(41px,10.7vw,65px)}
+ .titlebar{font-size:11px;display:block}.titlebar strong{font-size:14px;display:block}.titlebar .bar{display:none}
+ .control{align-items:flex-start;flex-direction:column;padding:15px 0 16px;gap:14px}
+ .readout p{font-size:15px}
+ .footstage{font:11.5px/1.3 var(--m);padding:10px 14px}
+ .key{font:12px/1.35 Arial,sans-serif;padding:0 4px}
+ .pic{margin:1px auto}
+ #align{width:100%;min-width:0;min-height:48px}
+ #variants{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #variants .tag{grid-column:span 2}
+ #variants button{padding:6px 5px;min-height:45px;font-size:14px}
+ #project{width:100%;justify-content:center;border-width:0;background:#e5e0ee}
+ .links>div{display:grid;grid-template-columns:1fr 1fr;gap:7px 20px}.links button{text-align:left;font-size:14px}
+ .notes{margin:13px auto;font-size:16px;padding-top:18px}
+ summary{font-size:17px;padding:14px 0}
+ table{font-size:12px}td,th{padding:6px 3px}
+ pre{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.guide{animation:none}}
+@media print{
+ @page{size:letter portrait;margin:.36in}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12px}
+ header,footer,main{width:100%}
+ header nav,#align,.story,.answers,.links,#feedback,.arrow{display:none}
+ header{padding:2px 0 9px}.deck{padding:10px 0;align-items:start;gap:6px}.deck p{font-size:14px}
+ .deck h1{font-size:38px}.deck{align-items:center;flex-direction:row}.deck p{max-width:335px}.deck .tag{font-size:10px}
+ .guide{animation:none}.pic{width:199px}
+ .control{padding:10px 0 14px}.readout h2{font-size:24px}.readout p{font-size:13px}.footstage{font-size:10px}
+ .notes{grid-template-columns:1.07fr 1.17fr;gap:22px;padding-top:10px;margin:10px 0}.notes h2{font-size:21px;margin:4px auto 8px}.notes article{padding:7px 0}.notes h3{font-size:13px}.notes p,.boundary{font-size:12px;line-height:1.36;margin-top:5px}
+ footer{border-top:1px solid;padding:5px 0;font-size:10.5px;gap:3px}
+}
+</style></head><body data-first="17">
+<header><div class="name"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>The quarter turn</div>
+<nav aria-label="Jump to"><a href="#talk">Speaker notes</a><a href="#proof">Check the math</a></nav></header>
+<main>
+<div class="deck"><div><div class="tag">Independent demo for Emergence AI</div>
+<h1>Same six <em>spots?</em></h1></div>
+<p>Two wafer maps. Six yellow squares on each. Before you tell a customer the pattern repeated, look at the edge of each circle.</p></div>
+<section class="stage" aria-label="Interactive wafer comparison">
+<div class="pair">
+<figure><figcaption class="titlebar"><strong>A12</strong><span class="bar"></span>Reference</figcaption><div id="a"></div><p class="key">Notch at bottom</p></figure>
+<figure><figcaption class="titlebar"><strong id="second">B17</strong><span class="bar"></span><span id="phase">As received</span></figcaption><div id="b"></div><p id="edge" class="key">Notch at right</p></figure>
+</div>
+<div class="control">
+<div class="readout" role="status" aria-atomic="true"><h2 id="statement">Six marks line up on screen.</h2><p id="sub">The triangular cuts point different ways. Turn the second map before comparing positions.</p></div>
+<button type="button" id="align"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21.5 11A9 9 0 1 0 20 18M15 10.8h7V4"/></svg><span id="act">Align the notches</span></button>
+</div>
+<div class="footstage"><span id="legend">Yellow squares = flagged sites</span><span>Fictional data · Positions only · Cause unknown</span></div>
+</section>
+<div class="story"><div id="variants" role="group" aria-label="Select the second map">
+<span class="tag">Change the evidence</span>
+<button id="v17" aria-pressed="true">Original pair</button>
+<button id="v18" aria-pressed="false">True repeat</button>
+<button id="v19" aria-pressed="false">Missing notch</button>
+<button id="v20" aria-pressed="false">Partial overlap</button></div>
+<button type="button" id="project"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M2 4H22V18H2ZM12 18v3M7 21h10M8 14L16 7M10 7H16V13"/></svg><span id="pLabel">Open audience screen</span></button>
+</div>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="links">
+<div><button id="picture">Save slide · PNG <span aria-hidden="true">↓</span></button><button id="replay">Offline demo · HTML <span aria-hidden="true">↓</span></button>
+<button id="check">Python source <span aria-hidden="true">↓</span></button></div>
+<p>The slide keeps the current explanation. The offline demo starts with your selected pair. The Python file checks the coordinates independently.</p>
+</div>
+<section class="notes" id="talk" aria-label="Speaker notes"><div>
+<div class="tag">The 45-second pitch</div>
+<h2 id="intro">“Would you put that finding in a report?”</h2>
+<p id="script"></p>
+<p>“Craft lets your team ask about wafer patterns in plain language. I’d like to take a question you already know the answer to and have our engineer show you the source, the rule and what happens if the data is incomplete.”</p>
+<p class="boundary">This pitch is a proposal for a sales team. This independent exercise illustrates Craft’s distinction between a proposed answer and a check against a rule. The browser uses geometry. It runs no agent and measures no product performance.</p>
+</div>
+<div>
+<article><h3>For the operations lead</h3><p id="ops"></p></article>
+<article><h3>For the engineer</h3><p id="engineer"></p></article>
+<article><h3>For the person writing the headline</h3><p id="reporter"></p></article>
+</div></section>
+<section class="answers" aria-label="Behind the demonstration">
+<details id="proof"><summary>Which coordinates support this answer?</summary>
+<p>A site is one square in a shared grid. Both front views have the same center, scale, grid and axis convention. The origin is the middle square. Right and down are positive. Inputs allow quarter turns only, with no reflection or shift. Blue and purple shading is decorative. Only the marked coordinates matter. This teaching example is independent of any file standard.</p>
+<pre id="coords"></pre>
+<table><caption id="cap">If the second notch is…</caption><thead><tr><th scope="col">Edge</th><th scope="col">Turn right</th><th scope="col">Shared sites</th><th scope="col">Fits source</th></tr></thead><tbody id="counts"></tbody></table>
+<p>For each clockwise quarter turn, replace (x, y) with (−y, x). Apply the turn that places the second notch at the bottom. Count unique coordinates present on both maps. When the edge record is missing, keep all four alternatives and withhold a single answer.</p>
+<p id="witness"></p><p>A shared position on two different wafers identifies a location relative to the center. It cannot tell us whether the two distinct devices share the same fault.</p>
+<p>Inspect the Python file, then run <code id="cmd"></code> with Python 3.9 or later. It uses a separate formula for each edge and checks the four examples, input errors and every grid location. No packages, network requests or customer data.</p>
+</details>
+<details><summary>How to run this in a room</summary>
+<p>Open the audience screen and move that window to the projector. Keep the controls and notes here. Pick the original pair and ask what the two images have in common. Pause for a guess. Align the notches. The projected explanation updates with the pictures.</p>
+<p>Now try the true repeat. Ask the engineer to name the evidence that would change their answer. Remove the edge information with the missing-notch case. The most useful next step may be to ask for a better export.</p>
+<p>If pop-ups are unavailable, use the PNG before and after the turn. Download the HTML before leaving for the event. It carries all four cases. Close the projection from this tab when done.</p>
+</details>
+<details><summary>Where Craft fits and what I would measure</summary>
+<p><a href="https://docs.emergence.ai/semiconductor/overview">Craft’s semiconductor guide</a> describes natural-language analysis of wafer patterns, generated Python and reports. The <a href="https://docs.emergence.ai/releases">release notes</a> describe heatmaps in chat. <a href="https://www.emergence.ai/technology">Emergence’s technology overview</a> describes checking proposed results against specifications and linking answers to source data.</p>
+<p>My addition is a short, falsifiable story a rep can use to explain that principle. It keeps the condition and the limit of the claim on the exported image. This example does not establish which orientation checks are available in Craft. I’d ask an engineer to demonstrate the actual data contract and rejection behavior before promising a feature.</p>
+<p>For a pilot, compare a product walkthrough with and without this opening. Count qualified accounts that schedule a technical evaluation within 14 days. Ask buyers which observation was established and whether a cause was found. Revise the pitch if anyone mistakes this example for a benchmark or a diagnosis.</p>
+</details>
+<details><summary>What other tools taught me</summary>
+<p><a href="https://www.boin-gmbh.com/pdf/ApplNote1-Selftest.pdf#page=1">Boin’s metrology example</a> rotates a second map back before calculating differences. The example uses a half turn. I used a quarter turn here to make a different teaching case.</p>
+<p><a href="https://stratumyield.com/docs/wafer-and-spatial/">Stratum Yield</a> distinguishes the reported orientation from its on-screen position. It withholds absolute direction for an unaligned frame. The missing-notch case keeps the uncertainty visible, even on the projected image.</p>
+<p><a href="https://wafertools.github.io/wafermap/user-guide/">The wafermap viewer</a> keeps original coordinates in its readouts when the display turns. Above, both sets of original positions stay available alongside the calculation. No product interface or equipment data was copied.</p>
+</details>
+</section>
+</main>
+<footer><span>Sebastian Becerra · Independent work sample · AI-assisted design, implementation and testing</span><span>No live fab data or process recommendations.</span></footer>
+<script type="text/plain" id="reference">"""The quarter turn / Independent reference for four synthetic scenarios.
+Run with Python 3.9+ using only the standard library. Local, no files written.
+The exact common-position count is the only question this program answers.
+Coordinates are relative to the grid center. Right and down increase.
+"""
+from itertools import product
+
+A = ((-4, -4), (-3, -4), (-4, -3), (-3, -3), (-2, -3), (-3, -2))
+B = ((-4, -4), (-3, -4), (-4, -3), (-3, -3), (-2, -3), (-3, -2))
+C = ((-4, 4), (-4, 3), (-3, 4), (-3, 3), (-3, 2), (-2, 3))
+D = ((-4, 4), (-4, 3), (-4, -3), (-3, -3), (-2, -3), (-3, -2))
+SOURCES = {"17": (B,"E"), "18": (C,"E"), "19": (B,None), "20": (D,"E")}
+SELECTED = "17"
+# For each notch edge, map a local coordinate directly to the south-notch
+# reference grid. The presentation instead performs repeated quarter turns.
+TO_SOUTH = {"S": lambda x,y:(x,y), "E": lambda x,y:(-y,x),
+            "N": lambda x,y:(-x,-y), "W": lambda x,y:(y,-x)}
+
+def validate(points):
+    if not isinstance(points,(list,tuple)) or len(points)!=6:
+        raise ValueError("Expected the six original marked sites.")
+    for p in points:
+        if (not isinstance(p,(list,tuple)) or len(p)!=2 or
+            any(type(v) is not int or abs(v)>6 for v in p) or
+            p[0]**2 + p[1]**2 > 42):
+            raise ValueError("Invalid or off-grid coordinate.")
+    pts = frozenset(tuple(p) for p in points)
+    if len(pts)!=6:
+        raise ValueError("Duplicate sites.")
+    return pts
+
+def compare(left, right, edge):
+    if edge is not None and edge not in TO_SOUTH:
+        raise ValueError("Unknown edge code. Use None for a missing reference.")
+    a,b = validate(left),validate(right)
+    rows = {}
+    for k,convert in TO_SOUTH.items():
+        if edge is None or k==edge:
+            rows[k]=sorted(a.intersection(convert(*p) for p in b))
+    return rows
+
+def test():
+    assert compare(A,B,"E")=={"E":[]}
+    assert compare(A,C,"E")=={"E":sorted(A)}
+    assert {k:len(v) for k,v in compare(A,B,None).items()}=={"S":6,"E":0,"N":0,"W":0}
+    assert compare(A,D,"E")=={"E":[(-4,-4),(-3,-4)]}
+    assert compare(A,list(reversed(C)),"E")==compare(A,C,"E")
+    bad_samples = [[],B[:-1],B*300,B+(B[0],),B[:-1]+(B[0],),
+                   ("abc",)+B[1:],((6,6),)+B[1:],((1,1.5),)+B[1:],
+                   ((True,0),)+B[1:],((0,),)+B[1:]]
+    for bad in bad_samples:
+        try:
+            compare(A,bad,"E")
+        except ValueError:
+            continue
+        raise AssertionError("Malformed coordinates were accepted")
+    try:
+        compare(A,C,"NE")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid orientation accepted")
+    sites = [(x,y) for x,y in product(range(-6,7),repeat=2) if x*x+y*y<=42]
+    for f in TO_SOUTH.values():
+        assert {f(*p) for p in sites} == set(sites)
+    print("Checks passed / 4 cases, reordered input, 11 invalid inputs and",
+          len(sites), "grid locations in each of four orientations.")
+
+if __name__=="__main__":
+    test()
+    right,edge = SOURCES[SELECTED]
+    found=compare(A,right,edge)
+    print("A12 to B"+SELECTED, "with reported B edge",edge)
+    for k,v in found.items():
+        print("If edge is",k,":",len(v),"shared grid positions",v)
+    if edge is None:
+        print("HOLD. Ask for B's orientation record. Do not report a single count.")
+    print("Scope: Same centered square grid, no mirror, only quarter turns.")
+    print("Synthetic position comparison only. No cause, yield or process inference.")
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const A=[[-4,-4],[-3,-4],[-4,-3],[-3,-3],[-2,-3],[-3,-2]];
+const cases={
+ 17:{edge:'right',pts:[[-4,-4],[-3,-4],[-4,-3],[-3,-3],[-2,-3],[-3,-2]],
+     raw:'Six marks line up on screen.',reason:'The triangular cuts point different ways. Turn the second map before comparing positions.',
+     pitch:'“These pictures could send us looking for a repeat problem. Now watch the small cut on the right. When I line it up with the one at the bottom, all six squares move away from the first group. The picture suggested a story. The rule gave us a way to test it. What would your team want to see before opening an investigation?”',
+     ops:'Ask for the map reference before assigning a team to investigate a repeat at these positions. Other concerns about the two wafers remain open.',
+     engineer:'The second export has its notch on the right. Rotate it clockwise. Its first local point (−4, −4) lands at (4, −4). None of the six transformed sites is in the first set.',
+     press:'Two views seemed to show the same six locations. After alignment, the example had no flagged positions in common.'},
+ 18:{edge:'right',pts:[[-4,4],[-4,3],[-3,4],[-3,3],[-3,2],[-2,3]],
+     raw:'The groups look far apart.',reason:'These two exports use different orientations. Will the marks still be apart after the turn?',
+     pitch:'“The second group looks lower than the first. Before we dismiss a repeat, I want to put the two maps in the same frame. Look again. Each square now sits on one of the first six. That is worth a closer look. To explain why, I would still need independent evidence from the process. Which record would you open first?”',
+     ops:'There is a repeat at these positions in the example. Ask for process history and comparison wafers before assigning a cause.',
+     engineer:'The first local point (−4, 4) maps to (−4, −4). The other five also match. This is the positive control for the same rotation rule.',
+     press:'All six flagged positions matched after alignment. The comparison leaves the cause open.'},
+ 19:{edge:null,pts:[[-4,-4],[-3,-4],[-4,-3],[-3,-3],[-2,-3],[-3,-2]],
+     raw:'The second map lost its edge record.',reason:'Six squares coincide on screen. We need the missing orientation before we can trust a single count.',
+     pitch:'“Suppose the file arrived without its orientation record. I can make all six squares match, or make them all miss, by choosing how to turn it. Both pictures fit the information we have. I’d ask for the missing record. This is the moment I’d like to see in a product evaluation. What does the system show you when a source is incomplete?”',
+     ops:'Request the original orientation record from the data owner. A cropped screenshot cannot settle the comparison.',
+     engineer:'All four quarter turns remain admissible. The possible intersection counts are six, zero, zero and zero. No probabilities are assigned to them.',
+     press:'The second export lacks the orientation needed to determine whether these positions repeat.'},
+ 20:{edge:'right',pts:[[-4,4],[-4,3],[-4,-3],[-3,-3],[-2,-3],[-3,-2]],
+     raw:'Four marks coincide on screen.',reason:'Two others sit lower on the second map. Which ones will still match after alignment?',
+     pitch:'“We could give the room an easy yes or no. In this case, either one would hide something. After a quarter turn, two positions line up. They are the two that looked farthest away. Now an engineer can inspect the exact pair instead of trying to reproduce the whole pattern.”',
+     ops:'Send the two common positions with the source identifiers for review. Avoid treating all six marks as a single repeated event.',
+     engineer:'The two lower points map to (−4, −4) and (−3, −4). The other four rotate into positive x. Check the intersection in the coordinate table.',
+     press:'Two of the six flagged positions were common to both aligned maps in this fictional example.'}
+};
+const edges=['bottom','right','top','left'];
+function rotate(p,n){
+ let [x,y]=p;
+ for(let i=0;i<n;i++){[x,y]=[-y,x]}
+ return [x,y]
+}
+const key=p=>p.join(',');
+const pos=p=>'('+p[0]+', '+p[1]+')';
+const order=p=>p.map(pos).join(' ');
+function inspect(v){
+ const permitted=edges.map((e,j)=>{
+  const turned=v.pts.map(p=>rotate(p,j));
+  const group=new Set(turned.map(key));
+  return {edge:e,q:j,allowed:v.edge===null||v.edge===e,turned,match:A.filter(p=>group.has(key(p)))}
+ }).filter(t=>t.allowed);
+ return permitted.length===1 ? permitted[0] : null;
+}
+function escapeText(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+let code=Object.hasOwn(cases,document.body.dataset.first)?document.body.dataset.first:'17', reveal=false, projection=null;
+function observe(){
+ const v=cases[code], hit=inspect(v), n=hit?hit.match.length:null,show=hit&&reveal;
+ let title=v.raw,sub=v.reason;
+ let line=code==='19'?'Orientation missing. No count is established.':'Check the orientation before reporting a repeat.';
+ if(reveal){
+  title=hit?(n===0?'No flagged positions match.':n===6?'All six flagged positions match.':'Two of six flagged positions match.'):'The overlap could be zero or six.';
+  sub=hit? (n===0?'The second map turned 90° clockwise. The rings show where the first six marks would be.':n===6?'After the turn, each ring sits on a yellow square. The cause still needs separate evidence.':'The two lower marks moved into the first group. Only those two sit inside rings.'):'Hold the claim. A bottom notch gives six matches. A notch on any other edge gives zero. Request the source orientation.';
+  line=hit?'B'+code+' rotated 90° clockwise. Rings mark the original A12 sites.':'The count depends on which edge is down. Request the original export.';
+ }
+ return {v, hit, n, show, title, sub, line, phase:show?'Aligned':reveal?'Unresolved':'As received', status:!hit?'Edge unknown':show?'Notch at bottom':'Notch at right', legend:show?'Yellow = flagged site   ·   Ring = A12 position':'Yellow squares = flagged sites'}
+}
+const X=i=>180+20*i;
+function plate(id,points,edge,q,outline){
+ const mk=n=>'url(#'+id+n+')',delta=edge==='right'?-90:0;
+ const desc=id==='aa'?'A12, reference notch at bottom':'B'+code+(edge===null?', edge unknown':q?', rotated 90 degrees clockwise, notch at bottom':', notch at right');
+ let s='<title>'+desc+'. Six flagged sites. Coordinates are listed in the evidence section.</title><defs>';
+ s+='<linearGradient id="'+id+'metal" x1="0" y1=".1" x2="1" y2=".75"><stop stop-color="#bdf7ff"/><stop offset=".22" stop-color="#666aaf"/><stop offset=".44" stop-color="#a4eedf"/><stop offset=".73" stop-color="#a57dff"/><stop offset="1" stop-color="#efe8ff"/></linearGradient>';
+ s+='<linearGradient id="'+id+'d" x2="1" y2="1"><stop stop-color="#282656"/><stop offset=".6" stop-color="#1c2342"/><stop offset="1" stop-color="#321f51"/></linearGradient>';
+ s+='</defs>';
+ s+='<g opacity=".72" stroke="#8789ac" fill="none"><circle cx="180" cy="180" r="161" stroke-dasharray="1 5.32"/>';
+ for(let i=0;i<12;i++){s+='<path d="M180 12V18" transform="rotate('+i*30+' 180 180)"/>'}
+ s+='</g><g class="disc" transform="rotate('+q*90+' 180 180)">';
+ if(edge===null){s+='<circle cx="180" cy="180" r="155" fill="'+mk('d')+'" stroke="#ced0ed" stroke-width="3" stroke-dasharray="9 6"/>'}
+ else{s+='<g transform="rotate('+delta+' 180 180)"><path d="M168 334.53 A155 155 0 1 1 192 334.53 L180 317Z" fill="'+mk('d')+'" stroke="'+mk('metal')+'" stroke-width="3"/><path d="M161 333L168 334.53L180 317 192 334.53 199 333" fill="none" stroke="#93ffe6" stroke-width="4"/><path d="M174 351L180 339L186 351Z" fill="#93ffe6"/></g>'}
+ const flags=new Set(points.map(key));
+ for(let j=-6;j<=6;j++){
+  for(let i=-6;i<=6;i++){
+   if(i*i+j*j>42)continue;
+   const highlight=flags.has(key([i,j])),x=X(i),y=X(j),light=Math.round(35+14*Math.sin((i*1.17+j*.7)/2)+4*Math.cos(j*2)),hue=Math.round(232+18*Math.sin(i*.56-j*.2));
+   const fill=highlight?'#ffe774':'hsl('+hue+' 41% '+light+'%)';
+   s+='<rect '+(highlight?'class="flag" ':'')+'x="'+(x-9)+'" y="'+(y-9)+'" width="18" height="18" rx="1.6" fill="'+fill+'" stroke="'+(highlight?'#fff4bc':'#969ad2')+'" stroke-opacity="'+(highlight?1:.52)+'" stroke-width=".65"/>';
+   if(highlight){s+='<path d="M'+(x-3.5)+' '+y+'h7m-3.5 -3.5v7" stroke="#302748" stroke-width="1.7"/>'}
+   else if((i+3*j)%4===0){s+='<path d="M'+(x-6)+' '+(y-1)+'h12m-12 3h12" opacity=".22" stroke="#e2d5ff" stroke-width=".68"/>'}
+  }
+ }
+ s+='</g>';
+ if(outline){
+  s+='<g class="guide" fill="none" stroke="#fff" stroke-width="2">';
+  const local=new Set(points.map(p=>key(rotate(p,q))));
+  for(const p of A){const x=X(p[0]),y=X(p[1]),shared=local.has(key(p));s+='<circle class="ring" cx="'+x+'" cy="'+y+'" r="'+(shared?'8.1':'7')+'" stroke="'+(shared?'#18152d':'#fff')+'" />'}
+  s+='</g>'
+ }
+ return s
+}
+function disc(id,pts,edge,q,overlay){
+ return '<svg class="pic" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(id==='aa'?'Reference A12':'Comparison B'+code)+', six marked locations">'+plate(id,pts,edge,q,overlay)+'</svg>'
+}
+function label(x,y,sz,value,col,face='Arial',anchor='start',w='400'){
+ return '<text x="'+x+'" y="'+y+'" font-family="'+face+'" fill="'+col+'" font-size="'+sz+'" font-weight="'+w+'" text-anchor="'+anchor+'">'+escapeText(value)+'</text>'
+}
+function frame(){
+ const s=observe(),cream='#fff9e6',grey='#d5d9ec',light='#86ffe3';
+ let g='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Fictional wafer comparison. '+s.title+' '+s.line+'">';
+ g+='<rect width="1600" height="900" fill="#121629"/>';
+ g+=label(70,61,22,'THE QUARTER TURN    /    A12  +  B'+code,light,'monospace','start','700');
+ g+=label(1530,61,22,'FICTIONAL DATA   /   CAUSE UNKNOWN',grey,'monospace','end','700');
+ g+='<path d="M70 86H1530M70 655H1530M800 124V613" stroke="#525675" stroke-width="2"/>';
+ g+='<g transform="translate(145 83) scale(1.46)">'+plate('left',A,'bottom',0,false)+'</g>';
+ g+='<g transform="translate(928 83) scale(1.46)">'+plate('right',s.v.pts,s.v.edge,s.show?s.hit.q:0,s.show)+'</g>';
+ g+=label(408,623,26,'A12  /  Notch at bottom',grey,'monospace','middle');
+ g+=label(1191,623,26,'B'+code+'  /  '+s.status,grey,'monospace','middle');
+ g+=label(70,735,58,s.title,cream,'Georgia');
+ g+=label(70,791,34,s.line,grey);
+ g+=label(70,858,21,'Yellow squares = flagged sites. Identical centered grids with quarter turns only.',grey);
+ g+=label(1530,858,21,'Sebastian Becerra  /  Independent illustration',light,'Arial','end');
+ return g+'</svg>'
+}
+function draw(animate=false){
+ const s=observe(),after=s.show?s.hit.q:0;
+ $('a').innerHTML=disc('aa',A,'bottom',0,false);
+ $('b').innerHTML=disc('bb',s.v.pts,s.v.edge,after,s.show);
+ const disk=$('b').querySelector('.disc');
+ if(animate&&s.hit&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&disk.animate){
+  disk.style.transformOrigin='180px 180px';
+  disk.style.transform='rotate('+after*90+'deg)';
+  disk.animate([{transform:'rotate('+(after?0:90)+'deg)'},{transform:'rotate('+after*90+'deg)'}],{duration:850,easing:'cubic-bezier(.22,.73,.22,1)'})
+ }
+ $('second').textContent='B'+code;
+ $('phase').textContent=s.phase;$('edge').textContent=s.status;
+ $('statement').textContent=s.title;$('sub').textContent=s.sub;
+ $('act').textContent=reveal?'Show original views':s.hit?'Align the notches':'Test all four turns';
+ $('legend').textContent=s.legend;
+ for(let k of Object.keys(cases))$('v'+k).setAttribute('aria-pressed',String(k===code));
+ $('intro').textContent=({17:'“Would you put that finding in a report?”',18:'“Would you rule out a repeat?”',19:'“What evidence would settle this?”',20:'“Which two would you check first?”'})[code];
+ $('script').textContent=s.v.pitch;
+ $('ops').textContent=s.v.ops;$('engineer').textContent=s.v.engineer;$('reporter').textContent=s.v.press;
+ $('coords').textContent='A12  /  bottom\n'+order(A)+'\n\nB'+code+'  /  '+(s.v.edge||'missing')+'\n'+order(s.v.pts)+'\n\n'+(s.hit?'B'+code+'  /  aligned\n'+order(s.hit.turned):'B'+code+'  /  cannot choose one aligned set');
+ $('counts').replaceChildren();
+ for(const [q,e] of edges.entries()){
+  let row=document.createElement('tr');
+  let t=inspect({...s.v,edge:e});
+  [e,q*90+'°',t.match.length,s.v.edge===null?'Possible':s.v.edge===e?'Yes':'No'].forEach((v,i)=>{let cell=document.createElement(i===0?'th':'td');if(i===0)cell.scope='row';cell.textContent=v;row.append(cell)});
+  $('counts').append(row)
+ }
+ $('witness').textContent=s.hit?s.n?'Shared positions after alignment include exactly '+order(s.hit.match)+'.':'The two aligned sets have no position in common. All x values in the second set are positive, and all x values in the first are negative.':'If the notch was at the bottom all six would be shared. A right notch is one counterexample. Both are consistent with this incomplete file.';
+ $('cmd').textContent='python3 sites-B'+code+'.py';
+ if(projection&&!projection.closed)projectFrame(animate);
+ else{$('pLabel').textContent='Open audience screen';projection=null}
+}
+function download(blob,name){
+ const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function projectFrame(move=false){
+ projection.document.body.innerHTML=frame();
+ if(move&&cases[code].edge&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const doc=projection.document,disk=doc.querySelectorAll('.disc')[1];
+  const animator=doc.createElementNS('http://www.w3.org/2000/svg','animateTransform');
+  for(const [attr,val] of Object.entries({attributeName:'transform',type:'rotate',from:(reveal?0:90)+' 180 180',to:(reveal?90:0)+' 180 180',dur:'0.85s',begin:'indefinite',fill:'freeze'}))animator.setAttribute(attr,val);
+  disk.append(animator);if(animator.beginElement)animator.beginElement();
+  const guide=doc.querySelector('.guide');if(guide&&guide.animate)guide.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],{duration:950});
+ }
+ projection.document.title='A12 + B'+code+' | The quarter turn';
+ projection.document.body.style.cssText='display:grid;place-items:center;background:#121629;height:100vh;margin:0';
+ projection.document.querySelector('svg').style.cssText='width:min(100vw,177.77vh);height:auto;display:block'
+}
+const fullCopy='<!doctype html>\n'+document.documentElement.outerHTML;
+$('project').onclick=()=>{
+ if(projection&&!projection.closed){projection.close();projection=null;$('pLabel').textContent='Open audience screen';$('feedback').textContent='Audience screen closed.';return}
+ const p=window.open('','_blank','popup,width=1184,height=666');
+ if(!p){$('feedback').textContent='The browser blocked the new window. Use Save slide to present an image instead.';return}
+ projection=p;projection.opener=null;projection.document.documentElement.lang='en';projectFrame();
+ $('pLabel').textContent='Close audience screen';$('feedback').textContent='Move the new window to the audience display. Your controls stay here.';
+};
+window.addEventListener('focus',()=>{if(projection&&projection.closed){projection=null;$('pLabel').textContent='Open audience screen';$('feedback').textContent='Audience screen closed.'}});
+window.addEventListener('pagehide',()=>{if(projection&&!projection.closed)projection.close()});
+$('align').onclick=()=>{reveal=!reveal;$('feedback').textContent='';draw(true)};
+for(const k of Object.keys(cases))$('v'+k).onclick=()=>{code=k;reveal=false;$('feedback').textContent='';draw()};
+$('picture').onclick=()=>{
+ const svg=frame(),name='A12-B'+code+(reveal?'-checked':'-question')+'.png';
+ const img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+ img.onload=()=>{
+  URL.revokeObjectURL(url);const canvas=document.createElement('canvas');canvas.width=1920;canvas.height=1080;canvas.getContext('2d').drawImage(img,0,0,1920,1080);
+  canvas.toBlob(b=>{if(b){download(b,name);$('feedback').textContent='Slide prepared. '+name}else{$('feedback').textContent='Could not save this image. Print the view instead.'}},'image/png')
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);$('feedback').textContent='Slide unavailable. Print this view instead.'};img.src=url
+};
+$('check').onclick=()=>{
+ const ref=$('reference').textContent.replace('SELECTED = "17"','SELECTED = "'+code+'"');
+ download(new Blob([ref],{type:'text/plain;charset=utf-8'}),'sites-B'+code+'.py');
+ $('feedback').textContent='Reference file prepared for B'+code+'. Inspect before running locally.'
+};
+$('replay').onclick=()=>{
+ const h=fullCopy.replace(/data-first="\d+"/,'data-first="'+code+'"');
+ download(new Blob([h],{type:'text/html;charset=utf-8'}),'quarter-turn-B'+code+'.html');
+ $('feedback').textContent='Offline copy prepared. Open the file in a browser to start with B'+code+'.'
+};
+
+function showProof(){if(location.hash==='#proof')$('proof').open=true}
+addEventListener('hashchange',showProof);
+draw();showProof();
+
+</script>
+</body></html>
