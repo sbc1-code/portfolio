@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Can we take four more? | Kotter training exercise</title>
+<style>
+*{box-sizing:border-box}html{background:#f5f3e9;color:#1b3128;font:17px/1.45 system-ui,sans-serif}body{max-width:1140px;margin:auto;padding:0 clamp(15px,3vw,48px)}header,footer,.bar,.flag{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{padding:21px 0;border-bottom:3px solid}header strong,small,.caption,output{font:700 .78rem/1.35 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}header span,.aside{font-size:.85rem}h1,h2,h3,p,figure{margin:0}h1{font:normal clamp(2.35rem,5.8vw,4.7rem)/1.1 Georgia,serif;letter-spacing:-.043em;margin:28px 0 13px}h2{font:normal clamp(1.45rem,3vw,2rem)/1.15 Georgia,serif;letter-spacing:-.02em}h3{font-size:1rem}a{color:inherit;text-underline-offset:3px}p.intro{max-width:68ch;font-size:clamp(1rem,2vw,1.13rem)}.ticket{background:#20382b;color:white;margin:27px 0 26px;display:grid;grid-template-columns:1.8fr 1.4fr auto;align-items:center;gap:18px;padding:18px 22px}.ticket small{color:#ceedab;display:block;margin-bottom:4px}.ticket b{font-size:1.05rem}.ticket span{display:block;font-size:.89rem}.ticket .time{border-inline-start:1px dotted #aeccae;padding-left:25px}.bench{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:4.6%}.decision{font-size:.96rem;border-block:1px solid;margin-top:14px;padding:15px 0;min-height:108px}.decision strong{font:bold 1.28rem/1.35 Georgia,serif;display:block}.decision p{margin:6px 0}button,input{font:inherit;color:inherit;border-radius:2px;border:1px solid currentColor;background:transparent;cursor:pointer}button{padding:9px 14px;font-weight:600;font-size:.89rem}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #b33819;outline-offset:3px}input[aria-invalid=true]{outline:2px solid #942b1b}input[type=number]{width:90px;text-align:right;padding:5px 4px;cursor:text;background:#fffdf8;font-variant-numeric:tabular-nums}button:hover,.bars button:hover{background:#fff}.bars{display:grid;grid-template-columns:repeat(6,1fr);height:214px;column-gap:4px;position:relative;margin-top:14px}.bars button{position:relative;min-width:0;display:block;padding:0;width:100%;border:1px solid transparent;height:100%;font-size:clamp(.75rem,1.3vw,.94rem);font-variant-numeric:tabular-nums}.bars button[aria-pressed=true]{border:2px solid #243b31;background:#fffef7}.bars button{padding:0}.bars b{position:absolute;left:0;right:0;bottom:4px;font-size:1.1rem}.axis{position:absolute;inset:23px 0 54px;background:linear-gradient(transparent 49.4%,#435849 49.4% 50.6%,transparent 50.6%)}.axis i{position:absolute;background:#3a7246;left:23%;width:54%}.axis i.neg{background:repeating-linear-gradient(45deg,#992e17 0 4px,#fff5de 4px 5px)}.bars .money{position:absolute;left:0;right:0;top:0;font-size:.82rem;letter-spacing:-.03em;line-height:1.3}.bars .money.loss{color:#942b1b}.bars button.picked{z-index:1}.vis{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}.caption{display:block;text-align:center;margin-top:5px}.cap{font-size:.83rem;color:#426049;margin-top:6px}form{border-left:1px solid #9ba899;padding-left:8%}.line,.flag{padding:9px 0;border-bottom:1px dotted #afad9f;font-size:.9rem}.line{display:flex;align-items:center;justify-content:space-between;gap:6px}.flag{flex-wrap:nowrap;justify-content:start;cursor:pointer}.flag input{accent-color:#254031;flex:none;width:19px;height:19px;margin:0}.flag:last-of-type{margin-bottom:12px}.primary{background:#20382b;color:#fff;width:100%;min-height:46px}.primary:hover{background:#355337}button:disabled{opacity:.6;cursor:default}#reset{border:0;padding:7px;text-decoration:underline}.ledger{display:grid;grid-template-columns:repeat(3,auto);gap:7px;margin-top:18px}.ledger dt{font-size:.81rem}.ledger dd{font:bold 1.13rem/1.5 ui-monospace,monospace;margin:0}.ledger div+div{border-left:1px dotted;padding-left:12px}details{margin:32px 0 24px;padding:18px 0;border-block:1px solid #9ba899}summary{cursor:pointer;font-weight:bold}details div{max-width:80ch;font-size:.91rem}details p{margin:12px 0}footer{font-size:.86rem;padding-bottom:29px}#error{color:#942b1b;font-weight:600}#error:not(:empty){margin:12px 0}#error:empty{display:none}
+@media(max-width:860px){.ticket{grid-template-columns:1.1fr 1fr;gap:14px}.ticket div:last-child{grid-column:1/-1;border-top:1px dotted #aeccae;padding-top:12px}.bench{display:block}form{border:0;padding:0;margin-top:30px}.line{font-size:1rem}.bars .money{font-size:.89rem}}
+@media(max-width:535px){html{font-size:16px}.ticket{grid-template-columns:1fr;padding:15px;gap:9px;margin:20px 0}.ticket .time{padding:7px 0 0;border:0;border-top:1px dotted #aeccae}.ticket div:last-child{padding-top:6px}.ticket small{margin-bottom:0}.ticket .time b{font-size:.95rem}.bars{column-gap:0;height:183px}.bars .money{font-size:clamp(.58rem,2.96vw,.86rem)}.ledger{grid-template-columns:repeat(3,1fr)}.ledger dd{font-size:1rem}.ledger div+div{padding-left:6px}.ledger dt{min-height:40px}.bar{gap:5px}h1{margin-top:19px}.decision{min-height:130px}header{gap:3px;padding:14px 0}}@media print{html{font-size:13px;background:white}body{padding:0}.ticket{background:white;color:inherit;padding:8px 0;border-block:1px solid}.ticket small{color:black}.bench{display:grid;grid-template-columns:60% 36%;gap:4%}form{margin-top:0}#save,#reset{display:none}.bars{height:174px}.ticket div:last-child{padding-top:0}.ticket{grid-template-columns:1.8fr 1.4fr auto}.ticket div:last-child{grid-column:auto}details{margin:10px 0;padding:10px 0}.decision{min-height:auto}}
+@media(forced-colors:active){input:checked+span,button[aria-pressed="true"],[role="button"][aria-pressed="true"]{text-decoration-line:underline!important;text-decoration-style:double!important;text-underline-offset:.14em!important}button:focus-visible,input:focus-visible+span{outline:3px solid Highlight!important;outline-offset:3px}.copy button.done::before{content:"✓ ";font-weight:700}}
+</style></head><body>
+<header><strong>Training operations &nbsp; / &nbsp; Field note 01</strong><span>Independent simulation for Kotter &nbsp; · &nbsp; Fictional enrollment</span></header>
+<main><h1>Can we take four more?</h1>
+<p class="intro">A client wants places in a public class. One extra seat could cost more than it brings in. Decide how many to offer together, then check who can support the room.</p>
+<section class="ticket" aria-label="Public course reference"><div><small>Thursday &nbsp; 25 Feb 2027</small><b><a href="https://www.kotterinc.com/learning-development/change-certification-program/">Leading Change in the Era of AI</a></b><span>Public course &nbsp; · &nbsp; Online</span></div><div class="time"><small>Same class, both coasts</small><b>8:00 to 10:30 AM Eastern</b><span>5:00 to 7:30 AM Pacific</span></div><div><small>Published fee</small><b>$595 USD</b><span>per person</span></div></section>
+<div class="bench"><section aria-labelledby="growth"><h2 id="growth">What would the group add?</h2><p class="cap" id="cap">Choose a group size to compare with leaving the roster as it is.</p>
+<figure><div class="bars" role="group" aria-label="Select additional paid seats and see change in contribution" id="bars"></div><figcaption class="caption">Additional seats booked together</figcaption></figure>
+<div id="verdict" aria-live="polite" aria-atomic="true"><div class="decision"><strong id="head"></strong><p id="why"></p></div>
+<dl class="ledger"><div><dt>New fees</dt><dd id="fees"></dd></div><div><dt>Seat costs</dt><dd id="costs"></dd></div><div><dt>New staffing</dt><dd id="step"></dd></div></dl></div></section>
+<form id="worksheet" novalidate><div class="bar"><h2>Try a scenario</h2><button type="reset" id="reset">Reset</button></div><p class="cap">Illustrative assumptions only. Whole numbers.</p>
+<label class="line">Enrolled now <input type="number" id="start" min="0" max="40" value="12" required></label>
+<label class="line">Seats before extra help <input type="number" min="1" max="40" id="limit" value="12" required></label>
+<label class="line">Cost per new seat ($) <input type="number" min="0" max="999" id="each" value="45" required></label>
+<label class="line">Extra producer &amp; prep ($) <input type="number" min="0" max="9000" id="support" value="1300" required></label>
+<label class="flag"><input type="checkbox" id="staff" checked>Extra producer available</label>
+<label class="flag"><input type="checkbox" id="custom">Client needs a dedicated breakout and translated materials</label>
+<p id="error" role="alert"></p><button type="button" id="save" class="primary">Get the costing sheet (.xlsx)</button>
+<p class="cap">Includes the six comparisons and a separate note for the training lead. Nothing is reserved.</p></form></div>
+<details><summary>What the figures include and what to check before replying</summary><div><p>Each bar compares a single group request to the original roster. Multiply new paid seats by the listed fee less the assumed variable cost. Deduct the extra producer once if this request crosses the staffing threshold. Above that threshold, assume the producer is already booked. There is only one step in this short example. Figures exclude discounts, taxes, cancellations, lost alternatives and fixed costs already committed. They show a change in contribution before overhead.</p>
+<p>For a live decision, the training lead would confirm the actual seat cap, current paid roster, scope and facilitator coverage. Finance would check net fee and remaining vendor commitments. Sales would get one owner for the reply, a time in both zones and a clear distinction between a proposed place and a confirmed registration. Separately price any custom work.</p>
+<p>Public reference checked December 28, 2026. <a href="https://learn.kotterinc.com/courses/leading-change-ai-ilt">Verify the current course listing</a> before relying on its dates or price. All staffing and cost rules here are invented for this exercise.</p></div></details></main><footer><strong>Sebastian Becerra</strong><span>Independent, AI-assisted work sample. No enrollment or affiliation.</span></footer>
+<script>
+"use strict";
+function archive(files,type){
+ const parts=[],dir=[],enc=new TextEncoder(),h=(...n)=>n.flatMap(v=>[v&255,(v>>>8)&255]),d=n=>h(n,n>>>16),num=a=>new Uint8Array(a);let at=0;
+ for(const [name,body] of Object.entries(files)){
+  const bytes=typeof body==='string'?enc.encode(body):body,path=enc.encode(name);let crc=-1;
+  for(const x of bytes){crc^=x;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+  let base=[...h(20,2048,0,0,0x5d9c),...d(~crc),...d(bytes.length),...d(bytes.length),...h(path.length,0)];
+  let local=num([...d(0x04034b50),...base,...path]),index=num([...d(0x02014b50),...h(20),...base,...h(0,0,0),...d(0),...d(at),...path]);
+  parts.push(local,bytes);dir.push(index);at+=local.length+bytes.length;
+ }
+ const ending=num([...d(0x06054b50),...h(0,0,dir.length,dir.length),...d(dir.reduce((a,x)=>a+x.length,0)),...d(at),...h(0)]);
+ return new Blob([...parts,...dir,ending],{type:type||'application/zip'});
+}
+function take(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+
+function workbook(sheets){
+ let ns='http://schemas.openxmlformats.org/',office=ns+'officeDocument/2006/relationships',ss=ns+'spreadsheetml/2006/main',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.',files={};
+ function xml(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+ function rels(paths){return '<Relationships xmlns="'+ns+'package/2006/relationships">'+paths.map(([t,p],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+office+'/'+t+'" Target="'+p+'"/>').join('')+'</Relationships>'}
+ let list=sheets.map((s,i)=>'worksheets/sheet'+(i+1)+'.xml');
+ files['[Content_Types].xml']='<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+[['workbook.xml','sheet.main'],['styles.xml','styles'],...list.map(path=>[path,'worksheet'])].map(([file,t])=>'<Override PartName="/xl/'+file+'" ContentType="'+mime+t+'+xml"/>').join('')+'</Types>';
+ files['_rels/.rels']=rels([['officeDocument','xl/workbook.xml']]);
+ files['xl/workbook.xml']='<workbook xmlns="'+ss+'" xmlns:r="'+office+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.title)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr fullCalcOnLoad="1"/></workbook>';
+ files['xl/_rels/workbook.xml.rels']=rels([...list.map(p=>['worksheet',p]),['styles','styles.xml']]);
+ files['xl/styles.xml']='<styleSheet xmlns="'+ss+'"><fonts count="2"><font><sz val="11"/><color rgb="FF172F49"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+['FF25382C','FFE7F3EC','FFFFEDBE'].map(c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>').join('')+'</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4">'+[0,2,3,4].map((f,i)=>'<xf numFmtId="0" fontId="'+(i===1?1:0)+'" fillId="'+f+'" borderId="0" xfId="0" applyAlignment="1" applyFill="1" applyFont="1"><alignment wrapText="1" vertical="center" indent="1" horizontal="left"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ sheets.forEach(({rows,widths,select,height},i)=>{
+  let ref='A1:'+String.fromCharCode(64+widths.length)+rows.length;
+  let body=rows.map((row,y)=>'<row r="'+(y+1)+'" ht="'+(y?height||52:32)+'" customHeight="1">'+row.map((cell,x)=>{
+   let label=String.fromCharCode(65+x)+(y+1),style=!y?1:select&&select(x,y)?3:y%2?2:0;
+   let c='<c r="'+label+'" s="'+style+'" ';
+   if(typeof cell==='number')return c+'t="n"><v>'+cell+'</v></c>';if(typeof cell==='object'&&typeof cell.result==='number')return c+'t="n"><f>'+xml(cell.formula)+'</f><v>'+cell.result+'</v></c>';return typeof cell==='object'?c+'t="str"><f>'+xml(cell.formula)+'</f><v>'+xml(cell.result)+'</v></c>':c+'t="inlineStr"><is><t xml:space="preserve">'+xml(cell)+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  files['xl/'+list[i]]='<worksheet xmlns="'+ss+'"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="'+ref+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,x)=>'<col min="'+(x+1)+'" max="'+(x+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+body+'</sheetData><pageMargins left="0.35" right="0.35" top="0.45" bottom="0.45" header="0.2" footer="0.2"/><pageSetup orientation="landscape" paperSize="1" fitToWidth="1" fitToHeight="1"/></worksheet>';
+ });return archive(files,mime+'sheet');
+}
+
+const $=id=>document.getElementById(id), fields=['start','limit','each','support'],money=x=>(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-US'),fm=(formula,result)=>({formula,result});
+let chosen=4;
+const choices=Array.from({length:6},(_,k)=>{
+ const b=document.createElement('button');let n=k+1;b.type="button";b.id='pick'+n;b.innerHTML='<span class="money"></span><span class="axis"><i></i></span><span class="vis"></span><b>'+n+'</b><span class="vis"> additional '+(n===1?'seat':'seats')+'</span>'; b.addEventListener('click',()=>{chosen=n;paint()}); $('bars').append(b);return b;
+});
+function scenario(){
+ const [base,threshold,variable,producer]=fields.map(id=>$(id).valueAsNumber),staff=+$('staff').checked,custom=+$('custom').checked;
+ for(const id of fields){let el=$(id);el.setAttribute('aria-invalid',String(!el.validity.valid))}
+ const fault=fields.find(id=>!$(id).validity.valid);
+ if(fault){let el=$(fault);$('error').textContent=el.labels[0].textContent.trim()+' needs a whole number from '+el.min+' to '+el.max+'.';return null}
+ $('error').textContent='';
+ const rows=choices.map((b,i)=>{let n=i+1,total=base+n,fees=595*n,cost=n*variable,cross=base<=threshold&&total>threshold,step=cross?producer:0,delta=fees-cost-step,
+ route=custom?'Scope separately':cross&&!staff?'Find a producer':delta<=0?'Review costs':'Verify places';
+ return {n,total,fees,cost,cross,step,delta,route}});
+ return {rows,base,threshold,variable,producer,staff,custom}
+}
+function paint(){
+ const s=scenario();
+ $('save').disabled=!s;
+ for(const b of choices)b.disabled=!s;
+ if(!s){$('bars').style.visibility='hidden';$('head').textContent='Check the highlighted number.';$('why').textContent='Estimates are paused until the inputs are valid.';for(const id of ['fees','costs','step'])$(id).textContent='N/A';return}
+ $('bars').style.visibility='visible';
+ const {rows,base,threshold,staff,custom}=s,max=Math.max(1,...rows.map(r=>Math.abs(r.delta)));
+ rows.forEach(({n,delta},i)=>{
+  const b=choices[i],amt=b.querySelector('.money'),bar=b.querySelector('i');
+  b.setAttribute('aria-pressed',String(chosen===n));b.querySelector('.vis').textContent=' change in contribution for ';
+  amt.textContent=money(delta).replace(',','');amt.classList.toggle('loss',delta<0);bar.classList.toggle('neg',delta<0);bar.style.height=Math.abs(delta)*50/max+'%';bar.style.top=delta<0?'50%':'auto';bar.style.bottom=delta<0?'auto':'50%';
+ });
+ const r=rows[chosen-1],newStep=rows.filter(x=>x.cross),first=newStep.find(x=>x.delta>0);
+ $('head').textContent=r.route+'  /  '+(r.delta>0?'+':'')+money(r.delta)+' for '+chosen+(chosen===1?' seat':' seats');
+ let calc=base>threshold?'Extra staffing is already in the original roster. No second charge.':r.cross?'This group triggers extra staffing.':'The roster stays within the first staffing tier.';
+ let advice=custom?'Price the custom work separately before replying. The public figures exclude that scope.':r.cross&&!staff?'Keep the request open. Check coverage or propose a different class before offering seats.':r.delta<=0?'Price or group size needs another look. Confirm the true net fee with Finance.':'Check the actual seat cap and roster with the facilitator before offering those places.';
+ $('why').textContent='From '+base+' to '+r.total+'. '+calc+' '+advice;
+ $('fees').textContent=money(r.fees);$('costs').textContent=money(r.cost);$('step').textContent=money(r.step);
+ $('cap').textContent=(base>threshold?'Extra support already covered.':newStep.length?(first?'Smallest group that covers extra staffing and adds a surplus is '+first.n+(first.n===1?' seat.':' seats.'):'No positive group above the staffing step in this range.'):'No new support needed for these sizes.')+' Select a bar for detail.';
+}
+$('worksheet').addEventListener('input',paint);$('worksheet').addEventListener('reset',()=>{chosen=4;setTimeout(paint,0)});$('worksheet').addEventListener('submit',e=>e.preventDefault());
+$('save').addEventListener('click',()=>{
+ const s=scenario();if(!s)return;
+ const {rows,base,threshold,variable,producer,staff,custom}=s,r=rows[chosen-1];
+ let inputs=[['Public class • 25 Feb 2027','Change gold cells','Hypothetical planning only. Use whole numbers in the ranges shown.'],
+ ['Places already paid',base,'0 to 40. Assumes existing commitments are covered.'],['First staffing tier',threshold,'1 to 40 seats. Extra support only once over this limit.'],['Variable USD per place',variable,'0 to 999. Excludes custom work.'],['Producer and prep USD',producer,'0 to 9000. One extra producer at most.'],['Public fee USD',595,'See Kotter listing. Assumes full fee for each place.'],['Extra help available',staff,'1 for yes, 0 for no. Applies only to a new staffing step.'],['Custom work needed',custom,'1 for yes, 0 for no. Any customization goes to scoping.'],['Group to discuss',chosen,'Choose 1 to 6. Results on Comparisons recalculate.'],
+ ['Input check',fm('IFERROR(IF(AND(COUNT(B2:B9)=8,MIN(B2:B9)>=0,B2<=40,B3>=1,B3<=40,B4<=999,B5<=9000,B6=595,B7<=1,B8<=1,B9>=1,B9<=6,SUMPRODUCT(--(INT(B2:B9)<>B2:B9))=0),"OK","Check inputs"),"Check inputs")','OK'),'Check before use. Values are fictional except course details.'],
+ ['Change in contribution',fm('IF(B10="OK",INDEX(Comparisons!F2:F7,B9),"Check inputs")',r.delta),'USD for the selected request vs. current roster. Excludes overhead.'],
+ ['Next action',fm('IF(B10="OK",INDEX(Comparisons!G2:G7,B9),"Check inputs")',r.route),'No registration. Confirm actual capacity and terms before replying.']];
+ const comparisons=[['Seats added','Roster','Fees USD','Seat costs','New staff','Change USD','Next action'],...rows.map((x,i)=>{let j=i+2,cross='AND(Inputs!B2<=Inputs!B3,B'+j+'>Inputs!B3)';
+ return [x.n,fm('Inputs!B2+A'+j,x.total),fm('A'+j+'*Inputs!B6',x.fees),fm('A'+j+'*Inputs!B4',x.cost),fm('IF('+cross+',Inputs!B5,0)',x.step),fm('C'+j+'-D'+j+'-E'+j,x.delta),fm('IF(Inputs!B10<>"OK","Check inputs",IF(Inputs!B8=1,"Scope separately",IF(AND('+cross+',Inputs!B7=0),"Find a producer",IF(F'+j+'<=0,"Review costs","Verify places"))))',x.route)]})];
+ const notes=[['Training lead','Working notes • independent simulation by Sebastian Becerra'],['Session','Leading Change in the Era of AI. Feb 25, 2027. 8:00 to 10:30 AM ET, 5:00 to 7:30 AM PT.'],['Before replying','Check the paid roster, current capacity, facilitator and net fee. Confirm who handles participant instructions and any transfer request. No seat has been reserved.'],['If custom','Ask Sales for the agreed scope. Quote a company-only option and translation separately. Keep public places unconfirmed until the client selects a format.'],['After delivery','Compare the extra cost to the invoice. Check missed joining instructions and requests for technical help before adjusting the next staffing limit.'],['Limits','Single staffing step. No changes in sunk costs. No discount, tax or cancellation modeled. Each group is an alternative. Do not sum the six rows.'],['Source checked Dec 28, 2026','https://www.kotterinc.com/learning-development/change-certification-program/']];
+ take(workbook([{title:'Inputs',rows:inputs,widths:[30,25,66],height:38,select:(x,y)=>x===1&&y<9&&y!==5},{title:'Comparisons',rows:comparisons,widths:[15,12,13,14,14,16,28],height:38},{title:'Brief',rows:notes,widths:[30,85],height:56}]),'public-class-costing.xlsx');
+});
+paint();
+</script></body></html>
