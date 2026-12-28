@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Door 4 · A release exercise for Pantheon P1</title>
+<style>
+*{box-sizing:border-box}
+:root{--b:#102c61;--c:#fcd93e;--line:#adc1dc;--blue:#184da5;background:#fbfbf5;color:var(--b);font:17px/1.49 Arial,sans-serif}
+body{max-width:1110px;width:94%;margin:auto}button,summary{font:inherit;cursor:pointer;color:inherit;font-weight:bold}a{color:var(--blue);text-underline-offset:3px}button{background:transparent;min-height:46px;border:2px solid;padding:10px 17px}button:hover{text-decoration:underline;text-underline-offset:4px}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid #b24522;outline-offset:3px}header,footer,.row,.flags,.buttons{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:3px solid;padding:14px 0}header span,footer,.cap,.note,.tag,legend{font:700 .79rem/1.42 ui-monospace,Menlo,monospace;letter-spacing:.022em}header span:first-child{text-transform:uppercase}h1,h2,p{margin:0}h1{font:900 clamp(2.15rem,5.5vw,4.4rem)/.99 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.058em;max-width:900px;margin:32px 0 19px}h2{line-height:1.15;letter-spacing:-.025em}p{max-width:760px}.sub{font-size:1.14rem}.message{margin:24px 0 15px;padding:14px 18px;background:#e5edfe;border-left:5px solid var(--blue);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.message .note{color:#17447e}.sheet{border:2px solid;position:relative;background:#fff}.row{background:var(--b);color:#fff;padding:11px 17px}.row b{font-size:1rem;letter-spacing:.04em}.tag{color:#ffde67}.stage{display:grid;grid-template-columns:60% 40%;align-items:center;background-color:#eff5ff;background-image:linear-gradient(90deg,#5070bb13 1px,transparent 1px),linear-gradient(0deg,#5070bb13 1px,transparent 1px);background-size:25px 25px}.sign{min-width:0;padding:20px 7%;border-left:2px solid var(--b);display:grid;gap:1px;align-content:center;background:var(--c);align-self:stretch}.yard{width:100%;display:block}.big{display:block;font-size:clamp(2.5rem,6vw,4.9rem);line-height:1.03;font-weight:900;letter-spacing:-.055em;margin:0 0 9px}.subsign{font-size:clamp(1.3rem,2.35vw,1.95rem);line-height:1.12;font-weight:bold}.spot{transform:translate(144px,194px)}.door4 .spot{transform:translate(496px,194px)}
+@media(prefers-reduced-motion:no-preference){.spot{transition:transform .35s ease-in-out}}
+#cross{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:20px 0}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{margin:0 0 8px}label{display:inline-flex;align-items:center;padding:11px 10px;gap:6px;border:1px solid #6f87a7;font-weight:700;cursor:pointer;flex:1;justify-content:center;min-height:48px}input{accent-color:var(--b);width:18px;height:18px;margin:0}label:has(:checked){background:#e0ebfe;box-shadow:inset 0 0 0 2px var(--b)}.picks{display:flex;gap:8px;flex-wrap:wrap}.picks small{font-weight:400}.flags{padding:12px 0;margin-bottom:10px;border-top:1px dashed var(--blue);border-bottom:1px dashed var(--blue);font-size:.93rem}.buttons{justify-content:flex-start}#post,#save{background:var(--blue);color:white;border-color:var(--blue)}
+#warning{font-weight:bold;max-width:770px;margin-top:12px;color:#731d04}#review{background:#e4f4ed;margin:17px 0;padding:18px;border:1px solid #477762}#review button{margin:13px 5px 0 0}#copy{margin-top:18px}details{padding:18px 0;border-top:1px solid var(--line)}details p{margin:11px 0}aside{margin:33px 0;padding:22px 0 0;border-top:3px solid}aside p{margin:12px 0 19px}.small{font-size:.93rem}footer{margin:25px 0;letter-spacing:0;font-weight:400}[hidden]{display:none!important}
+@media(max-width:850px){html{font-size:16px}#cross{gap:15px}.picks small{width:100%}label{flex-wrap:wrap;text-align:center}.row b{font-size:.94rem}.message{gap:5px}}
+@media(max-width:640px){header{gap:5px}h1{margin:22px 0 13px}.sub{font-size:1.02rem}.stage{grid-template-columns:100%}.sign{padding:12px;text-align:center;border:0;border-top:2px solid}.big{font-size:2.1rem;margin:0 0 4px}.subsign{font-size:1.1rem}#cross{grid-template-columns:1fr}.row{gap:3px;padding:9px 12px}.message{margin:15px 0 12px;padding:10px 11px}.picks small{width:auto}.flags{gap:3px}.buttons button{flex-grow:1}.picks label{gap:4px;font-size:.91rem;padding:8px 4px}.cap,.tag{font-size:.73rem}}
+#alt{cursor:pointer;font-size:.9rem;font-weight:bold;color:var(--blue);text-decoration:underline;text-underline-offset:4px;padding:5px 0;min-height:36px;border:0}.duo{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:12px 0 18px}.duo article{border:2px solid;padding:18px;min-height:140px}.duo article+article{background:#4b1e38;color:#ffe0cc;border-color:#4b1e38}.duo b{display:block;margin:4px 0;font-size:1.25rem}.duo article+article b{font:italic bold 1.9rem/1.1 Georgia}.duo small{font-size:.84rem}.duo input{height:1.5em;width:100%}@media(max-width:590px){.duo{grid-template-columns:1fr}.duo article{min-height:112px}}@media print{html{font-size:11px;print-color-adjust:exact}button{display:none}h1{font-size:32px}.sheet,details,#cross{break-inside:avoid}.yard{max-height:180px}aside{margin:16px 0;padding-top:10px}details{padding:8px 0}}
+@media print{body{width:95%}.stage{grid-template-columns:3fr 2fr}.sign{border:0;border-left:2px solid #102c61}.message{margin:9px 0;padding:9px}#cross{grid-template-columns:1fr 1fr;margin:8px 0;gap:12px}.yard{max-height:162px}label{min-height:28px;padding:5px}footer{margin:8px 0}.flags{padding:6px 0}h1{margin:15px 0 12px}aside{margin:12px 0}.big{font-size:30px}.subsign{font-size:20px}details:not([open]){display:none}aside:after{content:"Exercise   /   Combine Door 4 with the 2 PM cutoff. Publish only the pickup page. The public homepage still says Pier Six.";font-weight:bold}}
+@media(forced-colors:active){input:checked+span,button[aria-pressed="true"],[role="button"][aria-pressed="true"]{text-decoration-line:underline!important;text-decoration-style:double!important;text-underline-offset:.14em!important}button:focus-visible,input:focus-visible+span{outline:3px solid Highlight!important;outline-offset:3px}.copy button.done::before{content:"✓ ";font-weight:700}}
+</style></head><body>
+<header><span>P1 &nbsp; / &nbsp; Agency demo</span><span>Independent simulation · No site connected</span></header>
+<main>
+<h1>The pickup door changed.<br>The rebrand can wait.</h1>
+<p class="sub">Your client’s customers are going to the wrong door. Fix the pickup page without releasing the new homepage. Try the two edits below to see what drivers would read.</p>
+<div class="message"><span class="note">Dispatch · Comment on pickup details</span><b>“We moved to Door 4. Keep the 2 PM order cutoff.”</b></div>
+<div class="sheet"><div class="row"><b>PIER SIX &nbsp; / &nbsp; Parts Supply</b><span class="tag" id="tag">CURRENT SITE · /pickup</span></div>
+<div class="stage" id="stage"><svg viewBox="0 0 810 339" aria-hidden="true" class="yard" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="rib" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M2 0v10" fill="none" stroke="#b4c5ec" stroke-width="1"/></pattern>
+<pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v12" fill="none" stroke="#294dac" stroke-width="8"/></pattern>
+<g id="box"><path d="M0 0v-30l14-10h27v29L27 0Z" fill="#eee8d0"/><path d="M0-30h27V0m0-30 14-10" fill="none"/><path d="M8-30v10h9v-10l14-10H22Z" fill="#f79752"/></g>
+<g id="gate"><path d="M0 0v-105h138V0Z" fill="#eeebdc"/><path d="M6-96H132V0H6Z" fill="#8dabe5"/><path stroke="#3a599d" d="M8-86h122M8-74h122M8-62h122M8-50h122M8-38h122M8-26h122M8-14h122"/><rect x="40" y="-57" width="58" height="14" fill="#d9ebff"/><path d="M69-57v14"/><path fill="#183970" d="M0 0v-28m138 28v-28" stroke-width="8"/></g>
+</defs>
+<g fill="none" stroke="#193676" stroke-linejoin="bevel" stroke-width="2">
+<path stroke="#6285c8" d="M0 260H810M90 260l-90 74m290-74-82 75m268-75-85 75m270-75-78 75M806 275l-70 64M55 309h736"/>
+<path d="M48 255V86l69-54h611v159l-72 64Z" fill="#aac2e7"/><path d="M48 86h608l72-54H117Z" fill="#f5f5e9"/>
+<path d="M48 86h608v169H48Z" fill="#ebf1f7"/><path d="M48 86h608v169H48Z" fill="url(#rib)"/>
+<path fill="#234fa4" d="M41 82h618v14H41zM659 82l72-54v14l-72 54z"/>
+<path d="M658 96v159M730 42v149"/>
+<path d="M45 100H652M58 249H646M61 241H646"/>
+<path d="M75 194v-55h40v55z" fill="#203d7d"/>
+<path d="M663 226l58-44V59l-58 41z" fill="url(#rib)"/>
+<use href="#gate" x="143" y="254"/><use href="#gate" x="318" y="254"/><use href="#gate" x="494" y="254"/>
+<path fill="url(#hatch)" d="M63 226h55v20H63Z"/>
+<use href="#box" x="659" y="266"/><use href="#box" x="699" y="273"/><use href="#box" x="674" y="237"/>
+<path fill="#f99f55" d="M30 280h28l-14-49zM313 299h22l-11-40zM617 279h26l-13-46z"/>
+<path stroke="#fff" stroke-width="5" d="M36 265h16M318 285h11M623 263h13"/>
+<path fill="#203c78" d="M26 280h36v5H26zM309 299h30v4h-30zM613 279h34v5h-34z"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#0f336a" font-weight="900" font-size="26"><text x="212" y="132">02</text><text x="387" y="132">03</text><text x="563" y="132">04</text></g>
+<g class="spot" fill="#ffd352" stroke="#193676" stroke-width="3"><path d="M-5-8v-46h143v46H-5Z" fill="#102f6b"/><path d="M16 21V-3h-27l40-38L68-3H42v24Z" transform="translate(30,65)" stroke-width="4"/><text x="67" y="-20" fill="#fbed86" font-size="22" stroke="none" font-family="Arial,sans-serif" text-anchor="middle" font-weight="bold">PICKUP</text></g></svg><div class="sign" aria-live="polite" aria-atomic="true"><span class="cap">PARTS PICKUP</span><span class="big" id="door">Door 2</span><span class="subsign">Order by <span id="hour">2 PM</span> for pickup today.</span></div></div></div>
+<div id="cross">
+<fieldset><legend>01 &nbsp; / &nbsp; Pickup door</legend><div class="picks"><label><input type="radio" name="door" value="2" checked>Door 2 <small>Live</small></label><label><input type="radio" name="door" value="4">Door 4 <small>Redesign</small></label></div></fieldset>
+<fieldset><legend>02 &nbsp; / &nbsp; Same-day cutoff</legend><div class="picks"><label><input type="radio" name="hour" value="2" checked>2 PM <small>Live</small></label><label><input type="radio" name="hour" value="3">3 PM <small>Redesign</small></label></div></fieldset>
+</div>
+<div class="flags"><span id="public">Visitors now see Door 2 · 2 PM</span><span>Homepage redesign · Waiting for brand review</span><button id="alt" aria-expanded="false" aria-controls="homepage">Compare homepages</button></div>
+<div id="homepage" hidden><div class="duo"><article><small>PUBLIC HOMEPAGE</small><b>PIER SIX / Parts Supply</b>Counter service and warehouse pickup</article><article><small>AWAITING SIGN-OFF</small><b>Harborline</b>Marine parts from the yard to your boat</article></div></div>
+<div class="buttons"><button id="post">Review this page only</button><button id="reset">Start over</button><button id="save" hidden>Get visitor page (.html)</button></div>
+<p id="warning" role="status"></p>
+<div id="review" hidden><h2 id="ready" tabindex="-1">One page is ready for review</h2><p>Pickup moves from Door 2 to Door 4. The cutoff stays at 2 PM. The new homepage stays in the workstream. In P1 a single-page publish reaches visitors immediately.</p><button id="confirm">Publish in the simulation</button><button id="cancel">Back to edits</button></div>
+<div id="copy" hidden><h2 id="done" tabindex="-1">The drivers have the new door.</h2><p>Open the downloaded page offline. It contains the corrected pickup instructions. Compare the homepages. The public name is still Pier Six. The new name stays in the draft.</p></div>
+<aside><h2>What this shows a P1 buyer</h2>
+<p>In Pantheon P1, an agency can keep a redesign in its own workstream. If the client changes the same content on Live, a reviewer can combine the parts they want to keep. Publishing just the reviewed page lets the rest of the project stay in progress.</p>
+<details><summary>How the demonstration maps to P1</summary>
+<p>Imagine a distributor preparing a site relaunch. Two people edited the same pickup block. Dispatch corrected the cutoff on Live while the agency changed the door and proposed later hours in a workstream. Publishing either version whole misses a detail.</p>
+<p>P1 supports block comments, reviewing changes inside nested components and cherry-picking during conflict resolution. This exercise compresses those steps. Dispatch checks, the illustration and the HTML export are teaching aids I added. P1 doesn’t verify the warehouse’s hours.</p>
+<p>In production I’d open the correct workstream, check the diff, confirm the full page and its metadata on mobile and desktop, resolve any conflicts and use an authorized publisher. P1 content is shared across Pantheon environments. Code follows the Git deployment process.</p>
+<a href="https://docs.p1.pantheon.io/marketers/workstreams">Workstreams and permissions</a> · <a href="https://docs.pantheon.io/release-notes/2026/12/p1-commenting-account-management">Review and commenting update</a></details>
+<details><summary>What I’d ask an agency and a client</summary><p><b>“Which change is waiting behind a bigger launch right now?”</b> Ask the client to show the two edits and identify the person who can approve the smaller one. Ask the agency who owns the React and Next.js build and what must stay in Git. If they only need a quick correction to one WordPress site, I’d help them ship it in their existing process.</p>
+<p>For a live project with parallel releases, a team ready for Pantheon hosting and time for regular feedback, use the <a href="https://p1.pantheon.io/paid-beta">P1 beta criteria</a>. Bring one real content conflict to the next technical discussion. Keep customer information in the customer’s own environment.</p></details>
+<details><summary>How I’d test the commercial case</summary><p>Offer this five-minute exercise to half of comparable qualified agency opportunities, assigned by agency. Compare the share that schedule a technical review with a named client project within 30 days. Ask both sides to predict what stayed unpublished. Stop and fix the demo if they misunderstand.</p>
+<p>In a pilot, watch the first authorized page release while another page is still in review. Check production, rollbacks, support time and the next unaided release. For pricing research, show the same scope once priced per active site and once per editing seat, alternating order. Ask who gets left out and which budget pays. These are research options. Pantheon sets its own terms.</p></details>
+</aside></main>
+<footer><span>Independent product marketing example by Sebastian Becerra · Built with Codex</span><span>Fictional distributor · Local simulation</span></footer>
+<script>
+"use strict";
+
+const get=id=>document.getElementById(id),m=s=>document.querySelector(s), inputs=[...document.querySelectorAll('#cross input')];
+const val=k=>m('[name="'+k+'"]:checked').value;
+const drawing=m('.yard').outerHTML;
+let posted=false;
+function homes(on){
+ get('homepage').hidden=!on;
+ get('alt').setAttribute('aria-expanded',String(on));
+ get('alt').textContent=on?'Hide homepages':'Compare homepages'
+}
+get('alt').onclick=()=>homes(get('homepage').hidden);
+function change(){
+ if(posted)return;
+ get('door').textContent='Door '+val('door');get('hour').textContent=val('hour')+' PM';
+ get('stage').classList.toggle('door4',val('door')==='4');
+ get('tag').textContent='REVIEW PREVIEW · /pickup';
+ get('review').hidden=true;get('warning').textContent='';get('post').hidden=false
+}
+inputs.forEach(n=>n.onchange=change);
+function errors(){let a=[];if(val('door')!=='4')a.push('Drivers would still go to Door 2. Choose the door in the redesign.');if(val('hour')!=='2')a.push('Orders would have an extra hour that Dispatch hasn’t approved. Keep the Live cutoff.');return a.join(' ')}
+get('post').onclick=()=>{
+ if(posted)return;
+ const msg=errors();if(msg){get('warning').textContent=msg;return}
+ get('review').hidden=false;get('post').hidden=true;get('ready').focus()
+};
+get('cancel').onclick=()=>{change();get('post').focus()};
+get('confirm').onclick=()=>{
+ if(get('review').hidden||errors()||posted)return;
+ posted=true;homes(true);get('review').hidden=true;get('cross').hidden=true;
+ get('tag').textContent='SIMULATED LIVE · /pickup';
+ get('public').textContent='Visitors now see Door '+val('door')+' · '+val('hour')+' PM';
+ get('save').hidden=false;get('copy').hidden=false;get('done').focus()
+};
+get('reset').onclick=()=>{
+ posted=false;homes(false);for(let x of inputs)x.checked=x.defaultChecked;change();
+ get('copy').hidden=get('save').hidden=true;get('cross').hidden=false;
+ get('tag').textContent='CURRENT SITE · /pickup';get('public').textContent='Visitors now see Door 2 · 2 PM';inputs[0].focus()
+};
+get('save').onclick=()=>{
+ if(!posted||errors())return;
+ let picture=drawing;
+ let page='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pier Six · Pickup</title><style>body{margin:6vw auto;width:min(90%,840px);color:#102c61;font:1.18rem/1.4 Arial;background:#f6f7f3}h1{font-size:clamp(2rem,6vw,4rem);margin:.5em 0}.spot{transform:translate(496px,194px)}svg{width:100%;display:block}b{background:#fcd93e;padding:.15em}footer{font-size:1rem;border-top:1px solid;padding-top:1em}</style><body><main><strong>PIER SIX / Parts Supply</strong><h1>Pick up your order at <b>Door '+val('door')+'</b></h1><p>Order by '+val('hour')+' PM for pickup today.</p>'+picture+'</main><footer>Fictional example by Sebastian Becerra · No orders accepted</footer></body></html>';
+ let a=document.createElement('a');a.download='pier-six-pickup.html';a.href=URL.createObjectURL(new Blob([page],{type:'text/html;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6000)
+}
+</script></body></html>
