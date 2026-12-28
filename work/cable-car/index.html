@@ -1,0 +1,416 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Between offices | A ZoomInfo web concept</title>
+<style>
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font:18px/1.45 'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;--paper:#fffbf3;--ink:#17172c;--color:#af321a;--rule:#bdafac;--high:#a192ea;--haze:#ffa489;--line:#d2b2f9;--shine:#ffe9a2;--ridge:#9b88d6;--distant:#855ea6;--far:#6e5492;--cliff:#493973;--face:#5142d8;--glow:#ffb65f;--leaf:#ac3750;--cloud:#ffead8;--chip:#f9dfcf}
+html.midnight{--paper:#100f24;--ink:#fcf6ed;--color:#ff9876;--rule:#675e84;--high:#111030;--haze:#4e42bc;--line:#fe6781;--shine:#ebdfff;--ridge:#463e96;--distant:#2f256e;--far:#211d63;--cliff:#563c93;--face:#7378ff;--glow:#f8dd8f;--leaf:#d95143;--cloud:#847cec;--chip:#3f2948}
+body{margin:auto;padding:0 4.5vw;max-width:1680px}header,footer,.bar,.ctas,.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+header{padding:21px 0;border-bottom:1px solid var(--rule);font-size:.83rem}a{color:inherit;text-underline-offset:4px}h1,h2,p{margin:0}h1{font-size:clamp(48px,5.73vw,91px);letter-spacing:-.078em;line-height:.94;font-weight:610;margin:17px 0 23px}h1 span{color:var(--color);display:block}h2{font-size:clamp(22px,2.15vw,38px);line-height:1.05;letter-spacing:-.043em;margin:10px 0}
+#brand{font-weight:720;letter-spacing:-.035em;display:flex;gap:11px;align-items:center;font-size:1rem}#brand:before{content:"";height:24px;width:29px;display:block;transform:skewX(-18deg);background:linear-gradient(90deg,#fa4c2f 17%,transparent 17% 24%,#fa4c2f 24% 51%,transparent 51% 58%,#fa4c2f 58%)}
+#top{display:grid;grid-template-columns:.9fr 1.23fr;gap:3.2vw;align-items:center;padding:4.2vw 0 3.6vw}
+#city{display:block;width:100%;border-radius:45% 45% 4px 4px / 55% 55% 4px 4px}
+.star{opacity:.3}.midnight .star{opacity:.92}
+#intro{max-width:36ch;font-size:clamp(17px,1.42vw,23px);letter-spacing:-.019em}.eyebrow,.small{font:650 .68rem/1.42 ui-monospace,monospace;color:var(--color);text-transform:uppercase;letter-spacing:.08em}
+button,textarea,select{font:inherit;color:inherit;border-radius:4px;background:transparent;border:1px solid var(--rule)}button,select{padding:10px 14px;font-weight:600;cursor:pointer;min-height:44px;font-size:.88rem}button:hover{border-color:var(--color)}.go{background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;border:none;gap:29px;font-size:.98rem;border-radius:100px;padding:16px 22px;letter-spacing:-.02em;font-weight:600}.go:hover{background:var(--color)}
+:focus-visible{outline:3px solid var(--color);outline-offset:4px}
+#move{margin-top:26px}#move:after{content:"→";font-size:1.35em;line-height:1}.bar{padding:17px 0;border-block:1px solid var(--rule);gap:9px}.bar p{display:flex;align-items:center;gap:10px;font-size:.84rem;letter-spacing:-.01em}.bar p:before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--color)}
+#mode{display:flex;align-items:center;gap:12px;font-size:.86rem}#mode select{background:var(--paper);padding:6px 12px}
+#consequence{display:grid;grid-template-columns:1fr 1fr;padding:28px 0 36px;gap:7vw;min-height:212px}
+#consequence p{max-width:52ch;font-size:.97rem}#consequence b{font-weight:600}
+#play[hidden],.hide,[hidden]{display:none!important}#product{padding-block:17px;border-block:1px solid var(--rule);font-size:.9rem}
+#product .actions a{font-weight:600}#product p{font-size:.88rem;max-width:72ch}
+details{margin:29px 0;padding:22px;background:var(--chip);border-radius:6px}
+summary{cursor:pointer;font-size:1.05rem;letter-spacing:-.01em;font-weight:650}summary:focus-visible{outline-offset:5px}
+#authoring{display:grid;grid-template-columns:1fr 1fr;gap:4.4vw;margin-top:20px;font-size:.9rem}#authoring p{margin:0 0 14px}#authoring h3{font-size:1.26rem;letter-spacing:-.03em;margin:0 0 12px}#authoring .actions{gap:9px;justify-content:flex-start;margin-bottom:18px}
+#authoring button{border-color:var(--ink);font-size:.82rem}#authoring .apply{background:var(--ink);color:var(--paper)}
+label.small{display:block;margin-bottom:6px}textarea{width:100%;background:var(--paper);font:14px/1.43 ui-monospace,monospace;padding:15px;display:block;margin-bottom:13px;resize:vertical}
+#judge{padding-bottom:12px;font-weight:650}#bd{font-size:.83rem}footer{padding:11px 0 24px;font-size:.76rem}footer .actions{gap:14px}
+@media(max-width:930px){h1{font-size:5.85vw}#top{grid-template-columns:1fr 1.15fr}#mode{width:100%;justify-content:space-between}#authoring{gap:20px}body{padding-inline:4vw}}
+@media(max-width:740px){header{padding:15px 0;gap:10px;font-size:.74rem}#brand{font-size:.86rem}#brand:before{width:21px;height:18px}#top{grid-template-columns:1fr;padding:29px 0 21px;gap:23px}h1{font-size:clamp(43px,12.55vw,76px);margin:12px 0 15px}#intro{max-width:46ch}#move{margin-top:19px;padding:13px 18px;font-size:.88rem}#mode{flex-wrap:wrap;gap:7px}#mode select{font-size:.82rem}#consequence,#authoring{grid-template-columns:1fr;gap:22px}#consequence{padding:21px 0 26px}#consequence p{font-size:.92rem}details{padding:16px;margin:19px 0}summary{font-size:.96rem}#product{gap:13px}#authoring>div{min-width:0}#city{max-width:600px;margin:auto}footer{gap:10px}}
+@media print{header a,#move,details{display:none}html{font-size:14px;print-color-adjust:exact}#top{grid-template-columns:1fr 1.2fr}h1{font-size:48px}#consequence{grid-template-columns:1fr 1fr}#intro{font-size:15px}#consequence h2{font-size:23px}}
+</style></head><body>
+<header><div id="brand">Between offices</div><a id="studioLink" href="#studio">Build a second version ↘</a></header>
+<main>
+<div id="top">
+<section><div class="eyebrow" id="edition">Job changes &nbsp; / &nbsp; Customer success</div>
+<h1 id="head">One move.<span>Two accounts.</span></h1>
+<p id="intro">Maya runs the monthly review at Kiln Works. She just took a job at Waveform. Who’s going to run next month’s meeting?</p>
+<button type="button" id="move" class="go">Follow Maya</button></section>
+<div><svg id="city" role="img" aria-label="Maya travels by cable car from Kiln Works to Waveform" viewBox="0 0 900 550" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--high)"/><stop offset=".48" stop-color="var(--haze)"/><stop offset="1" stop-color="var(--line)"/></linearGradient>
+<linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--shine)"/><stop offset="1" stop-color="var(--haze)"/></linearGradient>
+<pattern id="tiles" width="16" height="14" patternUnits="userSpaceOnUse"><path fill="#191429" d="M1 1h13v10H1Z"/><path fill="#eee4fa" opacity=".46" d="M2 1h12v2H2Z"/></pattern>
+<pattern id="glass" width="22" height="41" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="17" height="36" rx="2" fill="#111731"/><rect x="3" y="3" width="15" height="26" fill="var(--glow)"/><path d="M3 24l15-17v10L8 29H3Z" opacity=".36" fill="#fff"/></pattern>
+<g id="tower"><path d="M-35 225L-5 5H5L35 225M-22 120l44 41h-44l44-41ZM-14 75L14 116H-14L14 75Z" stroke="#221933" fill="none" stroke-width="6"/><rect x="-6" y="-5" width="12" height="90" rx="4" fill="#20162c"/><path d="M-20 2H20" stroke="#221933" stroke-width="9"/><circle r="9" cy="-6" fill="#ff422e" stroke="#211733" stroke-width="3"/></g>
+<g id="bush"><rect x="-3" y="-48" width="6" height="60" fill="#20162c"/><path d="M0-27Q-31-15-20-42Q-35-73 0-93Q23-79 20-54Q41-23 0-27" fill="#1b1c33"/><path d="M0-27Q15-38-1-92Q23-79 20-54Q42-23 0-27" fill="var(--leaf)"/></g>
+<clipPath id="cabWindow"><path d="M-70 60Q-71 49-58 45H58Q71 49 70 60L78 117H-78Z"/></clipPath></defs>
+<rect width="900" height="550" fill="url(#sky)"/>
+<g fill="var(--shine)"><circle cx="516" cy="190" r="132"/><circle cx="516" cy="190" r="151" fill="none" stroke="var(--shine)" opacity=".46"/></g>
+<circle class="star" cx="135" cy="285" r="2" fill="#fff"/>
+<circle class="star" cx="812" cy="258" r="1" fill="#fff"/>
+<circle class="star" cx="731" cy="223" r="1" fill="#fff"/>
+<circle class="star" cx="158" cy="55" r="1.3" fill="#fff"/>
+<circle class="star" cx="664" cy="112" r="1" fill="#fff"/>
+<circle class="star" cx="780" cy="261" r="2" fill="#fff"/>
+<circle class="star" cx="870" cy="260" r="1" fill="#fff"/>
+<circle class="star" cx="28" cy="37" r="1.3" fill="#fff"/>
+<circle class="star" cx="65" cy="67" r="1.3" fill="#fff"/>
+<circle class="star" cx="688" cy="83" r="1" fill="#fff"/>
+<circle class="star" cx="57" cy="280" r="1.3" fill="#fff"/>
+<circle class="star" cx="347" cy="172" r="1" fill="#fff"/>
+<circle class="star" cx="861" cy="122" r="1.3" fill="#fff"/>
+<circle class="star" cx="271" cy="7" r="2" fill="#fff"/>
+<circle class="star" cx="289" cy="70" r="1.3" fill="#fff"/>
+<circle class="star" cx="668" cy="223" r="1" fill="#fff"/>
+<circle class="star" cx="204" cy="205" r="2" fill="#fff"/>
+<circle class="star" cx="283" cy="13" r="1.3" fill="#fff"/>
+<circle class="star" cx="99" cy="147" r="2" fill="#fff"/>
+<circle class="star" cx="298" cy="254" r="2" fill="#fff"/>
+<circle class="star" cx="119" cy="58" r="1" fill="#fff"/>
+<circle class="star" cx="150" cy="168" r="1.3" fill="#fff"/>
+<circle class="star" cx="800" cy="220" r="1" fill="#fff"/>
+<circle class="star" cx="792" cy="5" r="1.3" fill="#fff"/>
+<circle class="star" cx="324" cy="0" r="2" fill="#fff"/>
+<circle class="star" cx="700" cy="207" r="1.3" fill="#fff"/>
+<circle class="star" cx="158" cy="188" r="1" fill="#fff"/>
+<circle class="star" cx="732" cy="114" r="2" fill="#fff"/>
+<circle class="star" cx="228" cy="79" r="1" fill="#fff"/>
+<circle class="star" cx="283" cy="297" r="2" fill="#fff"/>
+<circle class="star" cx="711" cy="222" r="2" fill="#fff"/>
+<circle class="star" cx="401" cy="295" r="1.3" fill="#fff"/>
+<circle class="star" cx="785" cy="6" r="1.3" fill="#fff"/>
+<circle class="star" cx="42" cy="48" r="1" fill="#fff"/>
+<circle class="star" cx="28" cy="1" r="2" fill="#fff"/>
+<circle class="star" cx="658" cy="171" r="1.3" fill="#fff"/>
+<circle class="star" cx="93" cy="229" r="2" fill="#fff"/>
+<circle class="star" cx="884" cy="224" r="1" fill="#fff"/>
+<circle class="star" cx="88" cy="247" r="1" fill="#fff"/>
+<circle class="star" cx="221" cy="36" r="2" fill="#fff"/>
+<circle class="star" cx="873" cy="124" r="1.3" fill="#fff"/>
+<circle class="star" cx="32" cy="202" r="2" fill="#fff"/>
+<circle class="star" cx="435" cy="18" r="1.3" fill="#fff"/>
+<circle class="star" cx="629" cy="10" r="2" fill="#fff"/>
+<circle class="star" cx="321" cy="203" r="2" fill="#fff"/>
+<circle class="star" cx="432" cy="44" r="2" fill="#fff"/>
+<circle class="star" cx="236" cy="237" r="1.3" fill="#fff"/>
+<circle class="star" cx="884" cy="63" r="2" fill="#fff"/>
+<circle class="star" cx="49" cy="35" r="1" fill="#fff"/>
+<circle class="star" cx="893" cy="67" r="1" fill="#fff"/>
+<circle class="star" cx="597" cy="54" r="1" fill="#fff"/>
+<circle class="star" cx="243" cy="134" r="1.3" fill="#fff"/>
+<circle class="star" cx="198" cy="67" r="2" fill="#fff"/>
+<g opacity=".57" transform="translate(25 130) scale(0.9)" fill="var(--cloud)"><path d="M0 0Q10-10 30-12Q56-57 81-23Q112-39 127-10Q160-8 177 0Z"/><path d="M48 11h88v3H48Z"/></g>
+<g opacity=".57" transform="translate(563 122) scale(0.75)" fill="var(--cloud)"><path d="M0 0Q10-10 30-12Q56-57 81-23Q112-39 127-10Q160-8 177 0Z"/><path d="M48 11h88v3H48Z"/></g>
+<g opacity=".57" transform="translate(714 91) scale(1.4)" fill="var(--cloud)"><path d="M0 0Q10-10 30-12Q56-57 81-23Q112-39 127-10Q160-8 177 0Z"/><path d="M48 11h88v3H48Z"/></g>
+<g opacity=".57" transform="translate(260 212) scale(1.25)" fill="var(--cloud)"><path d="M0 0Q10-10 30-12Q56-57 81-23Q112-39 127-10Q160-8 177 0Z"/><path d="M48 11h88v3H48Z"/></g>
+<g opacity=".57" transform="translate(230 45) scale(0.45)" fill="var(--cloud)"><path d="M0 0Q10-10 30-12Q56-57 81-23Q112-39 127-10Q160-8 177 0Z"/><path d="M48 11h88v3H48Z"/></g>
+<g opacity=".57" transform="translate(62 203) scale(0.52)" fill="var(--cloud)"><path d="M0 0Q10-10 30-12Q56-57 81-23Q112-39 127-10Q160-8 177 0Z"/><path d="M48 11h88v3H48Z"/></g>
+<g fill="none" stroke="#242239" stroke-width="3"><path d="M302 76q11-3 15 9q6-12 18-9M260 93q8-3 12 6q5-8 13-7M306 115q5-2 10 4q3-6 10-4"/></g><path d="M0 246L143 174L307 292L399 238L478 291L523 260L571 289L708 198L900 282V425H0Z" fill="var(--ridge)" opacity=".65"/>
+<path d="M0 248L151 188L290 301L401 262L511 315L729 232L900 280V420H0Z" fill="var(--ridge)"/>
+<path d="M0 399V325 h14V399" fill="var(--distant)"/>
+<path d="M23 399V280 h31V399" fill="var(--distant)"/>
+<path d="M33 281v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M46 399V282 h25V399" fill="var(--distant)"/>
+<path d="M69 399V335 h13V399" fill="var(--distant)"/>
+<path d="M79 336v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M92 399V306 h33V399" fill="var(--distant)"/>
+<path d="M115 399V290 h16V399" fill="var(--distant)"/>
+<path d="M125 291v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M138 399V287 h15V399" fill="var(--distant)"/>
+<path d="M161 399V283 h25V399" fill="var(--distant)"/>
+<path d="M171 284v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M184 399V339 h29V399" fill="var(--distant)"/>
+<path d="M207 399V329 h31V399" fill="var(--distant)"/>
+<path d="M217 330v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M230 399V313 h27V399" fill="var(--distant)"/>
+<path d="M253 399V322 h34V399" fill="var(--distant)"/>
+<path d="M263 323v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M276 399V309 h22V399" fill="var(--distant)"/>
+<path d="M299 399V332 h19V399" fill="var(--distant)"/>
+<path d="M309 333v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M322 399V287 h13V399" fill="var(--distant)"/>
+<path d="M345 399V329 h26V399" fill="var(--distant)"/>
+<path d="M355 330v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M368 399V299 h31V399" fill="var(--distant)"/>
+<path d="M391 399V310 h16V399" fill="var(--distant)"/>
+<path d="M401 311v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M414 399V296 h14V399" fill="var(--distant)"/>
+<path d="M437 399V294 h25V399" fill="var(--distant)"/>
+<path d="M447 295v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M460 399V283 h23V399" fill="var(--distant)"/>
+<path d="M483 399V322 h14V399" fill="var(--distant)"/>
+<path d="M493 323v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M506 399V316 h30V399" fill="var(--distant)"/>
+<path d="M529 399V292 h19V399" fill="var(--distant)"/>
+<path d="M539 293v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M552 399V314 h30V399" fill="var(--distant)"/>
+<path d="M575 399V289 h29V399" fill="var(--distant)"/>
+<path d="M585 290v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M598 399V342 h19V399" fill="var(--distant)"/>
+<path d="M621 399V276 h14V399" fill="var(--distant)"/>
+<path d="M631 277v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M644 399V327 h17V399" fill="var(--distant)"/>
+<path d="M667 399V334 h24V399" fill="var(--distant)"/>
+<path d="M677 335v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M690 399V284 h14V399" fill="var(--distant)"/>
+<path d="M713 399V299 h13V399" fill="var(--distant)"/>
+<path d="M723 300v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M736 399V279 h14V399" fill="var(--distant)"/>
+<path d="M759 399V290 h20V399" fill="var(--distant)"/>
+<path d="M769 291v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M782 399V320 h16V399" fill="var(--distant)"/>
+<path d="M805 399V276 h27V399" fill="var(--distant)"/>
+<path d="M815 277v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M828 399V334 h35V399" fill="var(--distant)"/>
+<path d="M851 399V292 h16V399" fill="var(--distant)"/>
+<path d="M861 293v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M874 399V284 h34V399" fill="var(--distant)"/>
+<path d="M897 399V309 h15V399" fill="var(--distant)"/>
+<path d="M907 310v-18" stroke="var(--distant)" stroke-width="3"/>
+<path d="M920 399V341 h20V399" fill="var(--distant)"/>
+<path d="M0 365H900V550H0Z" fill="url(#sea)"/><path d="M0 309Q77 356 229 370T420 399Q374 400 311 419L0 546Z M900 325L627 355L510 380L713 405L900 486Z" fill="var(--far)"/>
+<rect x="460" y="477" width="51" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="463" y="388" width="29" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="624" y="454" width="58" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="543" y="508" width="52" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="368" y="423" width="69" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="431" y="391" width="29" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="516" y="542" width="61" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="456" y="431" width="68" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="462" y="532" width="65" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="313" y="473" width="45" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="263" y="440" width="55" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="621" y="460" width="29" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="528" y="549" width="29" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="272" y="469" width="14" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="202" y="534" width="20" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="624" y="455" width="72" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="514" y="430" width="44" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="493" y="410" width="29" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="687" y="457" width="15" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="444" y="380" width="76" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="679" y="372" width="50" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="490" y="546" width="61" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="580" y="458" width="27" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="666" y="385" width="62" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="438" y="541" width="57" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="677" y="380" width="23" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="418" y="427" width="10" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="624" y="442" width="15" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="229" y="523" width="54" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="380" y="413" width="57" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="228" y="521" width="54" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="435" y="525" width="69" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="487" y="490" width="15" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="413" y="496" width="65" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="528" y="395" width="69" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="675" y="474" width="20" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="686" y="400" width="26" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="692" y="450" width="7" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="219" y="483" width="31" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="458" y="400" width="65" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="682" y="390" width="18" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="479" y="431" width="42" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="563" y="505" width="23" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="225" y="371" width="19" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="280" y="541" width="77" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="658" y="465" width="73" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="362" y="382" width="15" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="640" y="454" width="27" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="366" y="400" width="13" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="451" y="518" width="59" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="420" y="477" width="11" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="312" y="421" width="10" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="336" y="521" width="35" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="574" y="510" width="32" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="592" y="462" width="20" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="293" y="400" width="69" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="537" y="521" width="22" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="452" y="448" width="57" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="215" y="459" width="75" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="605" y="416" width="62" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="434" y="537" width="40" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="492" y="442" width="42" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="581" y="534" width="12" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="536" y="486" width="66" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="412" y="465" width="58" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="357" y="514" width="36" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="527" y="459" width="74" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="270" y="459" width="26" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="443" y="451" width="10" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="598" y="428" width="29" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="285" y="394" width="35" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="516" y="471" width="38" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="666" y="374" width="19" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="315" y="447" width="37" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="648" y="532" width="57" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="656" y="489" width="32" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="357" y="528" width="26" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="516" y="500" width="40" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="657" y="475" width="54" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="249" y="375" width="57" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="558" y="540" width="59" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="697" y="495" width="72" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="709" y="514" width="65" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="702" y="510" width="46" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="274" y="479" width="18" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="383" y="380" width="35" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="446" y="422" width="23" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="506" y="475" width="71" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="489" y="502" width="67" height="3" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="444" y="411" width="29" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="662" y="404" width="30" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="270" y="431" width="69" height="2" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="368" y="405" width="17" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="548" y="511" width="69" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="701" y="408" width="62" height="3" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="483" y="438" width="12" height="2" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="658" y="392" width="44" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="636" y="436" width="51" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<rect x="394" y="458" width="41" height="1" rx="1" opacity=".56" fill="#fff3d2"/>
+<rect x="274" y="535" width="38" height="1" rx="1" opacity=".56" fill="var(--distant)"/>
+<g transform="translate(446 441)"><path d="M-34 0h69l-12 8h-47Z" fill="#1a1327"/><path d="M-4-56V-5H-32Z" fill="#fff"/><path d="M1-46V-5H22Z" fill="#ff4d36"/></g>
+<path d="M0 315L252 386L335 423L379 443L302 520L312 550H0ZM900 309L738 345L590 398L552 411L641 436L541 486L489 550H900Z" fill="var(--cliff)"/>
+<path d="M0 460L179 406L362 440L268 474L299 504L170 550H0ZM900 450L748 425L638 463L666 480L542 532L501 550H900Z" fill="#191932"/>
+<use href="#tower" x="145" y="72"/><use href="#tower" x="755" y="72"/>
+<g id="works"><path fill="#221b38" d="M48 365V205H90V364M101 345V222H126V345"/><path d="M54 212h20v61H54M107 227h9v38h-9" fill="#b86351"/>
+<path d="M-10 424V302L67 248V302L145 248V302L223 248V424Z" fill="#ff6747"/><path d="M223 248L305 300V420L223 435Z" fill="#9f343d"/><path d="M-8 303L67 248V303L145 248V303L223 248L305 301" stroke="#211732" fill="none" stroke-width="8"/>
+<path d="M7 316h200v45H7ZM7 375h200v45H7Z" fill="url(#tiles)"/>
+<path d="M242 309h50v87h-50Z" fill="#2c2039"/><path d="M246 314h39v82h-39Z" fill="url(#tiles)"/>
+<path d="M15 371h190" stroke="#f9cd85" stroke-width="4"/></g>
+<g id="waveform"><path fill="#312166" d="M641 195L764 152L805 175L754 250V426L641 401Z"/><path fill="var(--face)" d="M641 195H754V422H641Z"/><path fill="#332466" d="M754 195L805 175V398L754 422Z"/><path fill="url(#glass)" d="M652 204H741V410H652Z"/>
+<path fill="#211938" d="M779 296l69-32 60 24v162H779Z"/><path fill="var(--face)" d="M779 299H908V441H779Z"/><path fill="url(#glass)" d="M790 309H910V424H790Z"/>
+<path d="M618 233Q711 252 771 221M618 276Q711 295 771 264M618 317Q711 338 771 306M618 359Q711 380 771 348" stroke="var(--face)" stroke-width="10" fill="none"/></g>
+<use href="#bush" transform="translate(18 450) scale(0.8)"/>
+<use href="#bush" transform="translate(51 470) scale(1.15)"/>
+<use href="#bush" transform="translate(201 444) scale(0.65)"/>
+<use href="#bush" transform="translate(329 438) scale(0.75)"/>
+<use href="#bush" transform="translate(352 443) scale(0.55)"/>
+<use href="#bush" transform="translate(275 481) scale(0.9)"/>
+<use href="#bush" transform="translate(594 418) scale(0.66)"/>
+<use href="#bush" transform="translate(612 424) scale(0.54)"/>
+<use href="#bush" transform="translate(774 438) scale(0.79)"/>
+<use href="#bush" transform="translate(876 470) scale(1.3)"/>
+<path d="M-30 16L145 72Q450 198 755 72L930 15M-30 4L145 60Q450 186 755 60L930 3" fill="none" stroke="#231828" stroke-width="4"/>
+<g id="cab" transform="translate(450 135)">
+<path d="M0-10V43M-30 29H30" stroke="#191729" stroke-width="9"/><g id="rollers"><rect x="-28" y="-16" width="56" height="20" rx="7" fill="#252035"/>
+<circle cx="-15" cy="-7" r="5" fill="#ffe2a3"/><circle cx="15" cy="-7" r="5" fill="#ffe2a3"/></g>
+<path d="M-79 58Q-76 37-55 35H55Q76 37 79 58L88 120Q91 162 65 168H-65Q-91 162-88 120Z" fill="#ff502c" stroke="#17172c" stroke-width="6"/>
+<path d="M-83 139H83" stroke="#ffecb7" stroke-width="6"/>
+<path d="M-67 158H67" stroke="#9c2432" stroke-width="6"/>
+<g clip-path="url(#cabWindow)">
+<path d="M-90 30H90V130H-90Z" fill="#ffe8c0"/>
+<path d="M-71 52L-30 109V41H-71M21 50H80L59 86Z" fill="#fff6e6"/>
+<path d="M-53 39V128M53 39V128" stroke="#27172b" stroke-width="6"/>
+<path d="M-27 97Q-42 87-32 73Q-24 46 0 54Q24 47 30 68Q38 91 22 103Z" fill="#17182b"/>
+<path d="M-37 128Q-37 98-9 95L9 94Q37 102 36 130Z" fill="#483ae9"/>
+<path d="M-7 84V98Q3 111 10 98L8 81" fill="#af4c34"/>
+<path d="M-17 78Q-6 77 1 61Q12 74 20 74V79Q17 96 1 95Q-13 94-17 78" fill="#be6641"/>
+<g fill="#1e1520"><circle cx="-5" cy="78" r="2"/><circle cx="10" cy="78" r="2"/></g><path d="M-2 87q4 5 10-1" stroke="#fcede3" fill="none" stroke-width="2"/><circle cx="-17" cy="85" r="3" fill="#faca6d"/><path d="M-13 97L9 120M14 99L2 115" stroke="#ffedca" fill="none" stroke-width="2"/>
+</g>
+<path d="M-70 60Q-71 49-58 45H58Q71 49 70 60L78 117H-78Z" fill="none" stroke="#1a172a" stroke-width="5"/>
+<g fill="#21172e"><circle cx="-70" cy="139" r="9"/><circle cx="70" cy="139" r="9"/></g><g fill="#ffdd79"><circle cx="-70" cy="139" r="5"/><circle cx="70" cy="139" r="5"/></g></g>
+<g fill="#fff8e8" font-family="Arial, sans-serif" font-weight="700" font-size="29" letter-spacing="1"><text x="38" y="517">Kiln Works</text><text x="862" y="517" text-anchor="end">Waveform</text></g></svg></div>
+</div>
+<div class="bar"><p id="state" role="status">On the move &nbsp; / &nbsp; Kiln Works to Waveform</p>
+<label id="mode">Waveform is <select id="customer"><option value="customer">already a customer</option><option value="prospect">a new prospect</option><option value="unknown">unconfirmed</option></select></label></div>
+<div id="consequence" aria-live="polite"><section id="old"><div class="small">01 &nbsp; Kiln Works</div><h2 id="oldtitle">The meeting is still on.</h2><p id="oldbody">The invitation still points to Maya. The account owner needs someone who can take her place.</p></section>
+<section id="new"><div class="small">02 &nbsp; Waveform</div><h2 id="newtitle">Check the relationship.</h2><p id="newbody">Waveform already has an account team. Maya arrives with experience using the product at another company.</p></section></div>
+<div class="ctas" id="product"><p>See how ZoomInfo’s GTM One brings employment changes and company records into the same workflow.</p><div class="actions"><a href="https://www.zoominfo.com/gtm-one" target="_blank" rel="noreferrer">Explore GTM One ↗</a></div></div>
+</main>
+<details id="studio"><summary>For the web team · Build a second version</summary><div id="authoring">
+<div><h3>Ask for the same scene twice.</h3>
+<p><b>A.</b> Show a customer success team who needs a new meeting lead. Give it a sunrise.</p>
+<p><b>B.</b> Help Sales welcome Maya at the new account. Use midnight, then add a revenue calculator.</p>
+<p>I gave these fictional briefs to Claude and Gemini. Both selected the right sequence of components. Gemini also asked for a new illustration on A. I added one sentence explaining that the transfer component includes its own artwork in both themes. On the rerun, both held only the calculator.</p>
+<p>The component list is a replay. Try the earlier result, then the revision. An unsupported request produces a review note while the last working page stays up. The smaller sales brief drops the calculator explicitly.</p>
+<div class="actions"><button id="first">A · First Gemini draft</button><button id="fixed">A · Revised</button><button id="full">B · With calculator</button><button id="short">B · Welcome only</button></div>
+<a id="brief" download="cable-car-briefs.txt">Save the briefs and test notes ↓</a></div>
+<div>
+<label class="small" for="config" id="caption">Page specification</label><textarea rows="10" spellcheck="false" maxlength="640" id="config"></textarea>
+<div class="actions"><button class="apply" id="apply">Check and preview ↑</button><button id="page">Save working page ↓</button><button hidden id="pr">Save review request ↓</button></div><p role="status" id="judge"></p>
+<p id="bd">The browser checks the exact module order and audience. It offers an offline page for review. No CMS writes, account changes or messages. The product link is fixed in the component.</p>
+</div></div></details>
+<footer><span>Independent ZoomInfo study by Sebastian Becerra · Fictional accounts · Made with Codex</span><div class="actions"><a href="https://digito.technology/" rel="noreferrer">DIGITO ↗</a><a href="https://borderpulse.com/" rel="noreferrer">BorderPulse ↗</a></div></footer>
+<script id="story">
+const by=id=>document.getElementById(id);
+let sales=by('edition').textContent.includes('Sales'),arrived=false,request=0;
+const route=t=>{const x=145+610*t,y=72+252*t*(1-t);by('rollers').setAttribute('transform','rotate('+(Math.atan2(252*(1-2*t),610)*180/Math.PI)+')');by('cab').setAttribute('transform','translate('+x+' '+y+')')};
+function redraw(){
+ const status=by('customer').value,index=['customer','prospect','unknown'].indexOf(status);
+ by('state').textContent=arrived?'Maya joined Waveform  /  Owner review':'On the move  /  Kiln Works to Waveform';
+ by('move').textContent=arrived?'Replay the move':'Follow Maya';
+ by('oldtitle').textContent=arrived?'Find the next host.':'The meeting is still on.';
+ by('oldbody').textContent=arrived?'Customer Success can ask the operations lead at Kiln Works to name a replacement, then confirm who owns the next review.':'The invitation still points to Maya. The account owner needs someone who can take her place.';
+ by('newtitle').textContent=arrived?['Give her a proper welcome.','Ask what changed.','Pause the introduction.'][index]:'Check the relationship.';
+ by('newbody').textContent=(arrived?['Waveform’s account manager can invite Maya to the next team session. Leave her out of new customer prospecting.','The sales rep can ask which part of Maya’s new job feels familiar. Get a fresh answer before suggesting a demo.','Match the company to the right record and confirm the owner first. A name by itself can point to more than one business.']:['Waveform already has an account team. Maya arrives with experience using the product at another company.','There’s no prior account relationship here. Maya’s new responsibilities could be quite different.','There’s a possible match for Waveform. The team hasn’t confirmed whether the company is already a customer.'])[index];
+ by('consequence').prepend(by(sales?'new':'old'));
+}
+function resetScene(){by('move').removeAttribute('aria-busy');cancelAnimationFrame(request);by('move').disabled=false;arrived=false;route(.5);redraw()}
+by('move').onclick=()=>{
+ cancelAnimationFrame(request);
+ const finish=()=>{by('move').removeAttribute('aria-busy');route(.95);arrived=true;by('move').disabled=false;redraw()};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+ let t0=performance.now(),from=arrived ? .05 : .5;
+ by('move').setAttribute('aria-busy','true');by('state').textContent='Crossing the bay…';
+ function step(now){let t=Math.max(0,Math.min(1,(now-t0)/1550));if(t>=1){finish();return}route(from+(.95-from)*t*t*(3-2*t));request=requestAnimationFrame(step)}
+ request=requestAnimationFrame(step)
+};
+by('customer').onchange=()=>{by('move').removeAttribute('aria-busy');cancelAnimationFrame(request);by('move').disabled=false;arrived=true;route(.95);redraw()};resetScene();
+</script>
+<script id="maker">
+const initial={audience:'success',theme:'sunrise',modules:['transfer','coverage','explore'],missing:[]};
+const B={audience:'sales',theme:'midnight',modules:['transfer','welcome','explore'],missing:['revenue_calculator']};
+const cases={first:{...initial,missing:['champion_job_change_illustration']},fixed:initial,full:B,short:{...B,missing:[]}};
+const notes='Between offices | Independent component study with Codex\n\nTested in temporary Claude and Gemini sessions. Both received fictional briefs only. Results below are transcribed as structured values. These examples do not measure model reliability.\n\nPrompt 1\nFictional component contract test. Return exactly a JSON array of two objects. Use only the keys audience, theme, modules, missing. audience must be sales or success. theme must be sunrise or midnight. modules is an ordered array. Start with transfer, then either coverage (success) or welcome (sales), then explore. These four module names are all that exist. missing is an array of snake_case names for any requested components outside this library. No free copy, HTML, personal data or other keys. Brief A: A sunrise illustration about a champion changing jobs. Show the original account’s customer success team how to check who will run next month’s review. End on the product link. Brief B: A midnight edition for the sales rep at the new account. Show how to coordinate a welcome, add a revenue calculator, then link to the product. Use the same transfer illustration.\n\nClaude returned '+JSON.stringify([initial,B])+'\nGemini returned '+JSON.stringify([cases.first,B])+' after an initial service error.\n\nFollow-up\nRepeat those same two briefs under a corrected contract. The existing transfer component itself includes the illustration of a champion changing jobs, in both sunrise and midnight. It requires no separate image component. Keep the unavailable modules rule. Only return a JSON array in a code block.\n\nBoth returned '+JSON.stringify([initial,B])+'\n\nPublishing proposal\nUse a controlled audience, theme, ordered component references and a list of missing assets. The original request must stay attached to the review. Flag unsupported work even when a model omits a requested feature. Changing the scope is an editorial decision. A human approves copy and destination. The component owns all links and markup. No production CMS integration here.\n\nPilot\nCompare similar briefs with and without this library. Measure unaided releases per eligible brief, time to first accepted preview, false holds and escaped defects. Keep an independent count of changes to scope. Track product visits and demo requests separately. Check keyboard access, small screens, contrast, no motion and unchanged destinations on every variant.';
+by('brief').href=URL.createObjectURL(new Blob([notes],{type:'text/plain'}));
+let brief='fixed',draftRequest='',compiled=false;
+function issue(message,review){
+ by('judge').textContent=message;draftRequest=review||'';compiled=false;by('page').hidden=true;by('pr').hidden=!review
+}
+function render(spec){
+ sales=spec.audience==='sales';
+ document.documentElement.classList.toggle('midnight',spec.theme==='midnight');
+ by('edition').textContent=sales?'Job changes  /  Sales':'Job changes  /  Customer success';
+ by('head').firstChild.nodeValue=sales?'New role.':'One move.';
+ by('head').querySelector('span').textContent=sales?'Familiar face.':'Two accounts.';
+ by('intro').textContent=sales?'Maya just joined Waveform. She knows your product from Kiln Works. Who should make the introduction?':'Maya runs the monthly review at Kiln Works. She just took a job at Waveform. Who’s going to run next month’s meeting?';
+ by('old').querySelector('.small').textContent=(sales?'02':'01')+'   Kiln Works';
+ by('new').querySelector('.small').textContent=(sales?'01':'02')+'   Waveform';
+ by('customer').value='customer';resetScene()
+}
+function build(){
+ const raw=by('config').value;let spec;
+ if(raw.length>640)return issue('Keep the specification under 641 characters.');
+ try{spec=JSON.parse(raw)}catch(e){return issue('Use a complete JSON object with four fields. The page above is unchanged.')}
+ if(!spec||typeof spec!=='object'||Array.isArray(spec)||Object.keys(spec).sort().join()!=='audience,missing,modules,theme')return issue('Expected exactly audience, theme, modules and missing.');
+ if(!['success','sales'].includes(spec.audience)||!['midnight','sunrise'].includes(spec.theme))return issue('Use sales or success and sunrise or midnight.');
+ const request=cases[brief];
+ if(request.audience!==spec.audience||request.theme!==spec.theme)return issue('Audience or theme differs from the selected brief. Pick the matching brief first.');
+ if(JSON.stringify(spec.modules)!==JSON.stringify(request.modules))return issue('Check the order for this audience. Use '+request.modules.join(' → ')+'.');
+ if(!Array.isArray(spec.missing)||spec.missing.length>6||spec.missing.some(id=>typeof id!=='string'||!/^[a-z][a-z0-9_]{0,39}$/.test(id)))return issue('Supply up to six short component names in the missing list. No markup.');
+ let gaps=[...new Set(spec.missing.concat(brief==='full'?['revenue_calculator']:[]))];
+ if(gaps.length){
+ let review='# Component review | '+spec.audience+'\n\nCurrent page unchanged. No publication requested.\n\nRequested modules: '+spec.modules.join(' → ')+'\n\nMissing or disputed: '+gaps.join(', ')+'\n\n'+(gaps.includes('champion_job_change_illustration')?'Check the transfer component inventory. It already includes this drawing. Correct the description and rerun before commissioning artwork.\n\n':'')+(gaps.includes('revenue_calculator')?'The calculator is outside the current library. Ask Product and Finance for approved inputs, currency, formula, rounding and a worked example. Keep estimates out until that review. An editor must explicitly choose the welcome-only brief to remove it.\n\n':'')+'Acceptance checks\n- Test narrow widths, large text, keyboard, reduced motion and the existing product destination.\n- Review the new component in isolation and in the complete page.\n- Keep the prior version available for rollback.\n';
+ return issue('Review needed for '+gaps.join(', ').replaceAll('_',' ')+'. Last working page preserved.',review)
+ }
+ render(spec);
+ by('judge').textContent='Preview ready above. '+(sales?'Sales, midnight.':'Customer success, sunrise.')+' Three components. No publication.';
+ by('pr').hidden=true;by('page').hidden=false;compiled=true
+}
+function choose(id){brief=id;by('config').value=JSON.stringify(cases[id],null,2);by('caption').textContent='Page specification · '+by(id).textContent;build()}
+for(const id of Object.keys(cases))by(id).onclick=()=>choose(id);
+by('config').oninput=()=>issue('Check your changes to enable a download.');by('apply').onclick=()=>{build();if(compiled){by('move').focus({preventScroll:true});by('top').scrollIntoView({block:'start'})}};
+by('studioLink').onclick=()=>by('studio').open=true;
+function save(name,text,mime){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+by('pr').onclick=()=>{if(draftRequest)save('web-review.md',draftRequest,'text/markdown')};
+by('page').onclick=()=>{
+ if(!compiled)return;
+ let doc=document.documentElement.cloneNode(true);
+ for(const stray of doc.querySelectorAll('script:not(#story),iframe,link,object,embed'))stray.remove();
+ for(let x of doc.querySelectorAll('#studioLink,#studio,#maker'))x.remove();
+ doc.querySelector('#move').removeAttribute('aria-busy');
+ doc.querySelector('title').textContent='Between offices | '+(sales?'Sales':'Customer success');
+ save('between-offices-'+(sales?'sales':'success')+'.html','<!doctype html>'+doc.outerHTML,'text/html')
+};
+choose('fixed');
+</script></body></html>
